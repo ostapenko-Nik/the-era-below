@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "lostworld:tide_heart"
+    },
+    "title": {
+      "translate": "advancement.lostworld.tide_heart"
+    },
+    "description": {
+      "translate": "advancement.lostworld.tide_heart.text"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "lostworld:tide_heart"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "lostworld:riddles"
+}

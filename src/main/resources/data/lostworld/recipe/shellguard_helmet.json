@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "TTT",
+    "PAP"
+  ],
+  "key": {
+    "T": {
+      "item": "lostworld:trilobite_plate"
+    },
+    "P": {
+      "item": "lostworld:pearl"
+    },
+    "A": {
+      "item": "lostworld:ammonite_shell"
+    }
+  },
+  "result": {
+    "id": "lostworld:shellguard_helmet",
+    "count": 1
+  }
+}

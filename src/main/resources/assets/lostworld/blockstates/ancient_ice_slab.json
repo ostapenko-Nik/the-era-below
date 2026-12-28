@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "lostworld:block/ancient_ice_slab"
+    },
+    "type=top": {
+      "model": "lostworld:block/ancient_ice_slab_top"
+    },
+    "type=double": {
+      "model": "lostworld:block/ancient_ice"
+    }
+  }
+}

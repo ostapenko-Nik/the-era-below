@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smoking",
+  "category": "food",
+  "ingredient": {
+    "item": "lostworld:dino_meat"
+  },
+  "result": {
+    "id": "lostworld:cooked_dino_meat"
+  },
+  "experience": 0.4,
+  "cookingtime": 100
+}

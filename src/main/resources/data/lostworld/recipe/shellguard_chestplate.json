@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "A A",
+    "TJT",
+    "TTT"
+  ],
+  "key": {
+    "T": {
+      "item": "lostworld:trilobite_plate"
+    },
+    "J": {
+      "item": "lostworld:jaw_plate"
+    },
+    "A": {
+      "item": "lostworld:ammonite_shell"
+    }
+  },
+  "result": {
+    "id": "lostworld:shellguard_chestplate",
+    "count": 1
+  }
+}

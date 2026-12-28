@@ -1,0 +1,31 @@
+{
+  "display": {
+    "icon": {
+      "id": "lostworld:smoldering_fang"
+    },
+    "title": {
+      "translate": "advancement.lostworld.ashfang"
+    },
+    "description": {
+      "translate": "advancement.lostworld.ashfang.text"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "lostworld:ashfang"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "parent": "lostworld:amberite"
+}

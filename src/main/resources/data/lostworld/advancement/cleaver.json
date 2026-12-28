@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "lostworld:abyss_cleaver"
+    },
+    "title": {
+      "translate": "advancement.lostworld.cleaver"
+    },
+    "description": {
+      "translate": "advancement.lostworld.cleaver.text"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "lostworld:abyss_cleaver"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "lostworld:ashfang"
+}

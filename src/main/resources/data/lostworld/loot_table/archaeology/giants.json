@@ -1,0 +1,182 @@
+{
+  "type": "minecraft:archaeology",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "lostworld:fossil_skull",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "lostworld:species": "lostworld:tyrannosaur"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "lostworld:fossil_skull",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "lostworld:species": "lostworld:triceratops"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "lostworld:fossil_skull",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "lostworld:species": "lostworld:stegosaurus"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "lostworld:fossil_skull",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "lostworld:species": "lostworld:brachiosaurus"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "lostworld:fossil_skull",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "lostworld:species": "lostworld:ankylosaurus"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "lostworld:fossil_skull",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "lostworld:species": "lostworld:dakotaraptor"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "lostworld:fossil_skull",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "lostworld:species": "lostworld:pteranodon"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "lostworld:fossil_skull",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "lostworld:species": "lostworld:mammoth"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "lostworld:fossil_skull",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "lostworld:species": "lostworld:plesiosaur"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "lostworld:fossil_skull",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "lostworld:species": "lostworld:mosasaur"
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "lostworld:fossil_spine",
+          "weight": 4,
+          "functions": []
+        },
+        {
+          "type": "minecraft:item",
+          "name": "lostworld:fossil_ribs",
+          "weight": 4,
+          "functions": []
+        },
+        {
+          "type": "minecraft:item",
+          "name": "lostworld:fossil_limbs",
+          "weight": 4,
+          "functions": []
+        },
+        {
+          "type": "minecraft:item",
+          "name": "lostworld:fossil_tail",
+          "weight": 4,
+          "functions": []
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:bone",
+          "weight": 5,
+          "functions": []
+        },
+        {
+          "type": "minecraft:item",
+          "name": "lostworld:raw_amberite",
+          "weight": 3,
+          "functions": []
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:emerald",
+          "weight": 2,
+          "functions": []
+        }
+      ]
+    }
+  ]
+}

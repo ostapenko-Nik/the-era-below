@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "HHH",
+    "X X",
+    "H H"
+  ],
+  "key": {
+    "H": {
+      "item": "lostworld:dino_hide"
+    },
+    "X": {
+      "item": "minecraft:gold_ingot"
+    }
+  },
+  "result": {
+    "id": "lostworld:rider_leggings",
+    "count": 1
+  }
+}

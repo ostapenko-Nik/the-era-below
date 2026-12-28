@@ -1,0 +1,15 @@
+.gradle/
+build/
+run/
+run-*/
+.jdk/
+.jdk-tmp/
+jdk.zip
+__pycache__/
+*.log
+.idea/
+.vscode/
+.claude/
+
+# Рабочие заметки автора, в публикацию не идут
+/PLAN*.md

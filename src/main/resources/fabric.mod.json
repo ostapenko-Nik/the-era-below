@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "lostworld",
+  "version": "${version}",
+  "name": "The Era Below",
+  "description": "A gigantic dinosaur cavern hidden under an ancient glacier.",
+  "icon": "assets/lostworld/icon.png",
+  "authors": [],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.lostworld.LostWorld"],
+    "client": ["com.lostworld.client.LostWorldClient"]
+  },
+  "mixins": [
+    "lostworld.mixins.json",
+    { "config": "lostworld.client.mixins.json", "environment": "client" }
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

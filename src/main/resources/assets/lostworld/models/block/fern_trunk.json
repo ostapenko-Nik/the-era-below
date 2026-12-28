@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "lostworld:block/fern_trunk_top",
+    "side": "lostworld:block/fern_trunk"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "has_precipitation": false,
+  "temperature": 0.5,
+  "downfall": 0.5,
+  "effects": {
+    "fog_color": 792866,
+    "sky_color": 0,
+    "water_color": 2785168,
+    "water_fog_color": 534063,
+    "grass_color": 6199936,
+    "foliage_color": 6199936,
+    "ambient_sound": "lostworld:ambient.sea_drone",
+    "mood_sound": {
+      "sound": "minecraft:ambient.cave",
+      "tick_delay": 9000,
+      "block_search_extent": 8,
+      "offset": 2.0
+    },
+    "additions_sound": {
+      "sound": "lostworld:ambient.chasm_echo",
+      "tick_chance": 0.0015
+    },
+    "music": {
+      "sound": "lostworld:music.sea",
+      "min_delay": 1200,
+      "max_delay": 5000,
+      "replace_current_music": false
+    }
+  },
+  "carvers": {},
+  "features": [],
+  "creature_spawn_probability": 0.0,
+  "spawn_costs": {},
+  "spawners": {
+    "monster": [],
+    "creature": [],
+    "ambient": [],
+    "axolotls": [],
+    "misc": [],
+    "water_creature": [],
+    "underground_water_creature": [
+      {
+        "type": "minecraft:glow_squid",
+        "weight": 10,
+        "minCount": 2,
+        "maxCount": 4
+      }
+    ],
+    "water_ambient": [
+      {
+        "type": "minecraft:cod",
+        "weight": 10,
+        "minCount": 3,
+        "maxCount": 6
+      },
+      {
+        "type": "minecraft:salmon",
+        "weight": 6,
+        "minCount": 2,
+        "maxCount": 4
+      }
+    ]
+  }
+}

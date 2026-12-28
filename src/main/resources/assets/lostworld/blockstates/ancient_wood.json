@@ -1,0 +1,70 @@
+{
+  "variants": {
+    "axis=y": [
+      {
+        "model": "lostworld:block/ancient_wood_0",
+        "weight": 3
+      },
+      {
+        "model": "lostworld:block/ancient_wood_1",
+        "weight": 1
+      },
+      {
+        "model": "lostworld:block/ancient_wood_2",
+        "weight": 3
+      },
+      {
+        "model": "lostworld:block/ancient_wood_3",
+        "weight": 1
+      }
+    ],
+    "axis=x": [
+      {
+        "model": "lostworld:block/ancient_wood_0",
+        "weight": 3,
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "lostworld:block/ancient_wood_1",
+        "weight": 1,
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "lostworld:block/ancient_wood_2",
+        "weight": 3,
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "lostworld:block/ancient_wood_3",
+        "weight": 1,
+        "x": 90,
+        "y": 90
+      }
+    ],
+    "axis=z": [
+      {
+        "model": "lostworld:block/ancient_wood_0",
+        "weight": 3,
+        "x": 90
+      },
+      {
+        "model": "lostworld:block/ancient_wood_1",
+        "weight": 1,
+        "x": 90
+      },
+      {
+        "model": "lostworld:block/ancient_wood_2",
+        "weight": 3,
+        "x": 90
+      },
+      {
+        "model": "lostworld:block/ancient_wood_3",
+        "weight": 1,
+        "x": 90
+      }
+    ]
+  }
+}

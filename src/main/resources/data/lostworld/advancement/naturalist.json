@@ -1,0 +1,110 @@
+{
+  "parent": "lostworld:root",
+  "display": {
+    "icon": {
+      "id": "lostworld:guide_book"
+    },
+    "title": {
+      "translate": "advancement.lostworld.naturalist"
+    },
+    "description": {
+      "translate": "advancement.lostworld.naturalist.text"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "tyrannosaur": {
+      "trigger": "minecraft:impossible"
+    },
+    "baryonyx": {
+      "trigger": "minecraft:impossible"
+    },
+    "dilophosaurus": {
+      "trigger": "minecraft:impossible"
+    },
+    "dakotaraptor": {
+      "trigger": "minecraft:impossible"
+    },
+    "guanlong": {
+      "trigger": "minecraft:impossible"
+    },
+    "troodon": {
+      "trigger": "minecraft:impossible"
+    },
+    "brachiosaurus": {
+      "trigger": "minecraft:impossible"
+    },
+    "diplodocus": {
+      "trigger": "minecraft:impossible"
+    },
+    "triceratops": {
+      "trigger": "minecraft:impossible"
+    },
+    "stegosaurus": {
+      "trigger": "minecraft:impossible"
+    },
+    "kentrosaurus": {
+      "trigger": "minecraft:impossible"
+    },
+    "ankylosaurus": {
+      "trigger": "minecraft:impossible"
+    },
+    "iguanodon": {
+      "trigger": "minecraft:impossible"
+    },
+    "pachycephalosaurus": {
+      "trigger": "minecraft:impossible"
+    },
+    "archaeopteryx": {
+      "trigger": "minecraft:impossible"
+    },
+    "pteranodon": {
+      "trigger": "minecraft:impossible"
+    },
+    "mammoth": {
+      "trigger": "minecraft:impossible"
+    },
+    "plesiosaur": {
+      "trigger": "minecraft:impossible"
+    },
+    "ichthyosaur": {
+      "trigger": "minecraft:impossible"
+    },
+    "harker": {
+      "trigger": "minecraft:impossible"
+    },
+    "mosasaur": {
+      "trigger": "minecraft:impossible"
+    },
+    "ashfang": {
+      "trigger": "minecraft:impossible"
+    },
+    "moss_matriarch": {
+      "trigger": "minecraft:impossible"
+    },
+    "rootmaw": {
+      "trigger": "minecraft:impossible"
+    },
+    "dunkleosteus": {
+      "trigger": "minecraft:impossible"
+    },
+    "archelon": {
+      "trigger": "minecraft:impossible"
+    },
+    "giant_squid": {
+      "trigger": "minecraft:impossible"
+    },
+    "ammonite": {
+      "trigger": "minecraft:impossible"
+    },
+    "trilobite": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "loot": [
+      "lostworld:grant_charm"
+    ],
+    "experience": 300
+  }
+}

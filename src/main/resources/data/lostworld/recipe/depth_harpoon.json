@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " AB",
+    " SA",
+    "S  "
+  ],
+  "key": {
+    "A": {
+      "item": "lostworld:amberite_ingot"
+    },
+    "B": {
+      "item": "lostworld:squid_beak"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "id": "lostworld:depth_harpoon",
+    "count": 1
+  }
+}

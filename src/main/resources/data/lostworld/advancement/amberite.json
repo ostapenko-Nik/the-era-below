@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "lostworld:amberite_ingot"
+    },
+    "title": {
+      "translate": "advancement.lostworld.amberite"
+    },
+    "description": {
+      "translate": "advancement.lostworld.amberite.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "lostworld:amberite_ingot"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "lostworld:root"
+}

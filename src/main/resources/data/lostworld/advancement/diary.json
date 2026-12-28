@@ -1,0 +1,35 @@
+{
+  "parent": "lostworld:sea",
+  "display": {
+    "icon": {
+      "id": "lostworld:torn_page"
+    },
+    "title": {
+      "translate": "advancement.lostworld.diary"
+    },
+    "description": {
+      "translate": "advancement.lostworld.diary.text"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "page1": {
+      "trigger": "minecraft:impossible"
+    },
+    "page2": {
+      "trigger": "minecraft:impossible"
+    },
+    "page3": {
+      "trigger": "minecraft:impossible"
+    },
+    "page4": {
+      "trigger": "minecraft:impossible"
+    },
+    "page5": {
+      "trigger": "minecraft:impossible"
+    },
+    "page6": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

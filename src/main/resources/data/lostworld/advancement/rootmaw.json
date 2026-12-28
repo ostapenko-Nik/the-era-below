@@ -1,0 +1,31 @@
+{
+  "display": {
+    "icon": {
+      "id": "lostworld:rootmaw_bulb"
+    },
+    "title": {
+      "translate": "advancement.lostworld.rootmaw"
+    },
+    "description": {
+      "translate": "advancement.lostworld.rootmaw.text"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "lostworld:rootmaw"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "parent": "lostworld:root"
+}

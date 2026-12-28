@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "up=true": {
+      "model": "lostworld:block/undertow"
+    },
+    "up=false": {
+      "model": "lostworld:block/undertow_down"
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "lostworld:block/fern_fronds_0"
+      },
+      {
+        "model": "lostworld:block/fern_fronds_0",
+        "y": 90
+      },
+      {
+        "model": "lostworld:block/fern_fronds_0",
+        "y": 180
+      },
+      {
+        "model": "lostworld:block/fern_fronds_0",
+        "y": 270
+      },
+      {
+        "model": "lostworld:block/fern_fronds_1"
+      },
+      {
+        "model": "lostworld:block/fern_fronds_1",
+        "y": 90
+      },
+      {
+        "model": "lostworld:block/fern_fronds_1",
+        "y": 180
+      },
+      {
+        "model": "lostworld:block/fern_fronds_1",
+        "y": 270
+      },
+      {
+        "model": "lostworld:block/fern_fronds_2"
+      },
+      {
+        "model": "lostworld:block/fern_fronds_2",
+        "y": 90
+      },
+      {
+        "model": "lostworld:block/fern_fronds_2",
+        "y": 180
+      },
+      {
+        "model": "lostworld:block/fern_fronds_2",
+        "y": 270
+      }
+    ]
+  }
+}

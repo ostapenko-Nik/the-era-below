@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "lostworld:block/beam_lens",
+    "side": "lostworld:block/sunken_bricks",
+    "top": "lostworld:block/sunken_bricks"
+  }
+}

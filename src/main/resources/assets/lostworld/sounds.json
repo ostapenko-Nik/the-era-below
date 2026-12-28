@@ -1,0 +1,341 @@
+{
+  "entity.harker.click": {
+    "subtitle": "subtitles.lostworld.entity.harker.click",
+    "sounds": [
+      {
+        "name": "lostworld:entity/harker/click1"
+      },
+      {
+        "name": "lostworld:entity/harker/click2"
+      },
+      {
+        "name": "lostworld:entity/harker/click3"
+      }
+    ]
+  },
+  "entity.harker.scream": {
+    "subtitle": "subtitles.lostworld.entity.harker.scream",
+    "sounds": [
+      {
+        "name": "lostworld:entity/harker/scream1"
+      },
+      {
+        "name": "lostworld:entity/harker/scream2"
+      }
+    ]
+  },
+  "entity.harker.hurt": {
+    "subtitle": "subtitles.lostworld.entity.harker.hurt",
+    "sounds": [
+      {
+        "name": "lostworld:entity/harker/hurt1"
+      },
+      {
+        "name": "lostworld:entity/harker/hurt2"
+      }
+    ]
+  },
+  "entity.plesiosaur.song": {
+    "subtitle": "subtitles.lostworld.entity.plesiosaur.song",
+    "sounds": [
+      {
+        "name": "lostworld:entity/plesiosaur/song1"
+      },
+      {
+        "name": "lostworld:entity/plesiosaur/song2"
+      },
+      {
+        "name": "lostworld:entity/plesiosaur/song3"
+      }
+    ]
+  },
+  "entity.plesiosaur.hurt": {
+    "subtitle": "subtitles.lostworld.entity.plesiosaur.hurt",
+    "sounds": [
+      {
+        "name": "lostworld:entity/plesiosaur/hurt1"
+      },
+      {
+        "name": "lostworld:entity/plesiosaur/hurt2"
+      }
+    ]
+  },
+  "entity.mosasaur.call": {
+    "subtitle": "subtitles.lostworld.entity.mosasaur.call",
+    "sounds": [
+      {
+        "name": "lostworld:entity/mosasaur/call1"
+      },
+      {
+        "name": "lostworld:entity/mosasaur/call2"
+      }
+    ]
+  },
+  "entity.mosasaur.roar": {
+    "subtitle": "subtitles.lostworld.entity.mosasaur.roar",
+    "sounds": [
+      {
+        "name": "lostworld:entity/mosasaur/roar1"
+      },
+      {
+        "name": "lostworld:entity/mosasaur/roar2"
+      }
+    ]
+  },
+  "entity.alpha.roar": {
+    "subtitle": "subtitles.lostworld.entity.alpha.roar",
+    "sounds": [
+      {
+        "name": "lostworld:entity/alpha/roar1"
+      },
+      {
+        "name": "lostworld:entity/alpha/roar2"
+      }
+    ]
+  },
+  "entity.giant.step": {
+    "subtitle": "subtitles.lostworld.entity.giant.step",
+    "sounds": [
+      {
+        "name": "lostworld:entity/giant/step1",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "lostworld:entity/giant/step2",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "lostworld:entity/giant/step3",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "lostworld:entity/giant/step4",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "item.lure.horn": {
+    "subtitle": "subtitles.lostworld.item.lure.horn",
+    "sounds": [
+      {
+        "name": "lostworld:item/lure/horn",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "entity.plesiosaur.choir": {
+    "subtitle": "subtitles.lostworld.entity.plesiosaur.choir",
+    "sounds": [
+      {
+        "name": "lostworld:entity/plesiosaur/choir",
+        "attenuation_distance": 96
+      }
+    ]
+  },
+  "entity.giant_squid.call": {
+    "subtitle": "subtitles.lostworld.entity.giant_squid.call",
+    "sounds": [
+      {
+        "name": "lostworld:entity/giant_squid/call1",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "lostworld:entity/giant_squid/call2",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "entity.giant_squid.grab": {
+    "subtitle": "subtitles.lostworld.entity.giant_squid.grab",
+    "sounds": [
+      {
+        "name": "lostworld:entity/giant_squid/grab1"
+      },
+      {
+        "name": "lostworld:entity/giant_squid/grab2"
+      }
+    ]
+  },
+  "block.seal.open": {
+    "subtitle": "subtitles.lostworld.block.seal.open",
+    "sounds": [
+      {
+        "name": "lostworld:block/seal/open",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "ambient.pressure": {
+    "subtitle": "subtitles.lostworld.ambient.pressure",
+    "sounds": [
+      {
+        "name": "lostworld:ambient/pressure",
+        "volume": 0.8
+      }
+    ]
+  },
+  "block.trap.snap": {
+    "subtitle": "subtitles.lostworld.block.trap.snap",
+    "sounds": [
+      {
+        "name": "lostworld:block/trap/snap"
+      }
+    ]
+  },
+  "entity.ashfang.storm": {
+    "subtitle": "subtitles.lostworld.entity.ashfang.storm",
+    "sounds": [
+      {
+        "name": "lostworld:entity/ashfang/storm",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "entity.ashfang.horn_crack": {
+    "subtitle": "subtitles.lostworld.entity.ashfang.horn_crack",
+    "sounds": [
+      {
+        "name": "lostworld:entity/ashfang/horn_crack",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "ambient.distant_roar": {
+    "subtitle": "subtitles.lostworld.ambient.distant_roar",
+    "sounds": [
+      {
+        "name": "lostworld:ambient/distant_roar1",
+        "volume": 0.7
+      },
+      {
+        "name": "lostworld:ambient/distant_roar2",
+        "volume": 0.7
+      },
+      {
+        "name": "lostworld:ambient/distant_roar3",
+        "volume": 0.7
+      }
+    ]
+  },
+  "ambient.chasm_echo": {
+    "sounds": [
+      {
+        "name": "lostworld:ambient/chasm_echo1",
+        "volume": 0.7
+      },
+      {
+        "name": "lostworld:ambient/chasm_echo2",
+        "volume": 0.7
+      },
+      {
+        "name": "lostworld:ambient/chasm_echo3",
+        "volume": 0.7
+      }
+    ]
+  },
+  "ambient.sea_drone": {
+    "sounds": [
+      {
+        "name": "lostworld:ambient/sea_drone",
+        "volume": 0.5,
+        "stream": true
+      }
+    ]
+  },
+  "ambient.spore_rustle": {
+    "sounds": [
+      {
+        "name": "lostworld:ambient/spore_rustle1",
+        "volume": 0.6
+      },
+      {
+        "name": "lostworld:ambient/spore_rustle2",
+        "volume": 0.6
+      },
+      {
+        "name": "lostworld:ambient/spore_rustle3",
+        "volume": 0.6
+      }
+    ]
+  },
+  "ambient.bone_wind": {
+    "sounds": [
+      {
+        "name": "lostworld:ambient/bone_wind1",
+        "volume": 0.6
+      },
+      {
+        "name": "lostworld:ambient/bone_wind2",
+        "volume": 0.6
+      }
+    ]
+  },
+  "music.jungle": {
+    "sounds": [
+      {
+        "name": "lostworld:music/jungle",
+        "stream": true,
+        "volume": 0.6
+      },
+      {
+        "name": "lostworld:music/jungle2",
+        "stream": true,
+        "volume": 0.6
+      }
+    ]
+  },
+  "music.chasm": {
+    "sounds": [
+      {
+        "name": "lostworld:music/chasm",
+        "stream": true,
+        "volume": 0.65
+      }
+    ]
+  },
+  "music.fire": {
+    "sounds": [
+      {
+        "name": "lostworld:music/fire",
+        "stream": true,
+        "volume": 0.6
+      }
+    ]
+  },
+  "music.glacier": {
+    "sounds": [
+      {
+        "name": "lostworld:music/glacier",
+        "stream": true,
+        "volume": 0.6
+      }
+    ]
+  },
+  "music.sea": {
+    "sounds": [
+      {
+        "name": "lostworld:music/sea",
+        "stream": true,
+        "volume": 0.6
+      }
+    ]
+  },
+  "music.thicket": {
+    "sounds": [
+      {
+        "name": "lostworld:music/thicket",
+        "stream": true,
+        "volume": 0.6
+      }
+    ]
+  },
+  "music.boss": {
+    "sounds": [
+      {
+        "name": "lostworld:music/boss",
+        "stream": true,
+        "volume": 0.7
+      }
+    ]
+  }
+}

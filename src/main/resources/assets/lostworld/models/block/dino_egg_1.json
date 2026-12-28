@@ -1,0 +1,7 @@
+{
+  "parent": "lostworld:block/dino_egg",
+  "textures": {
+    "all": "lostworld:block/dino_egg_1",
+    "particle": "lostworld:block/dino_egg_1"
+  }
+}

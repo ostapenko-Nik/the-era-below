@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "lostworld:block/ancient_ice",
+    "top": "lostworld:block/ancient_ice",
+    "side": "lostworld:block/ancient_ice"
+  }
+}

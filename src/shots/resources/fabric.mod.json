@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "id": "lostworld_shots",
+  "version": "1",
+  "environment": "client",
+  "entrypoints": { "client": ["com.lostworld.shots.ShotBot"] }
+}

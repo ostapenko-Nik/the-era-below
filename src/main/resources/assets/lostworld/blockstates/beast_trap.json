@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "open=true": {
+      "model": "lostworld:block/beast_trap"
+    },
+    "open=false": {
+      "model": "lostworld:block/beast_trap_shut"
+    }
+  }
+}

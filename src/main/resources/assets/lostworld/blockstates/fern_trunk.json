@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "lostworld:block/fern_trunk"
+    },
+    "axis=x": {
+      "model": "lostworld:block/fern_trunk",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z": {
+      "model": "lostworld:block/fern_trunk",
+      "x": 90
+    }
+  }
+}

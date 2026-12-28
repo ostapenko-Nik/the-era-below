@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "lostworld:amberite_block"
+    }
+  ],
+  "result": {
+    "id": "lostworld:amberite_ingot",
+    "count": 9
+  }
+}
