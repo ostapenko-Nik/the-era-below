@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "lostworld:trophy"
+    },
+    "title": {
+      "translate": "advancement.lostworld.alpha"
+    },
+    "description": {
+      "translate": "advancement.lostworld.alpha.text"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "lostworld:trophy"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "lostworld:root"
+}

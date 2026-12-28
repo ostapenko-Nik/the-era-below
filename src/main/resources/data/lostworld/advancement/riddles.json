@@ -1,0 +1,23 @@
+{
+  "parent": "lostworld:sea",
+  "display": {
+    "icon": {
+      "id": "lostworld:stone_eye"
+    },
+    "title": {
+      "translate": "advancement.lostworld.riddles"
+    },
+    "description": {
+      "translate": "advancement.lostworld.riddles.text"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "levers": {
+      "trigger": "minecraft:impossible"
+    },
+    "light": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "display": {
+    "icon": {
+      "id": "lostworld:matriarch_heart"
+    },
+    "title": {
+      "translate": "advancement.lostworld.matriarch"
+    },
+    "description": {
+      "translate": "advancement.lostworld.matriarch.text"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "lostworld:moss_matriarch"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "parent": "lostworld:root"
+}

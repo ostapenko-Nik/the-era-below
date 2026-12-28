@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "com.lostworld.client.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["ClientAdvancementsAccessor", "EntityRenderDispatcherMixin", "FogDistanceMixin", "FogRendererMixin", "GameRendererMixin", "HumanoidModelMixin", "MinecraftMixin", "ItemInHandRendererMixin", "LevelRendererMixin", "LightTextureMixin", "PlayerMixin"],
+  "injectors": { "defaultRequire": 0 }
+}

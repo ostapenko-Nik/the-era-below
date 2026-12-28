@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "CGC",
+    " A "
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:string"
+    },
+    "C": {
+      "item": "minecraft:charcoal"
+    },
+    "G": {
+      "item": "minecraft:gunpowder"
+    },
+    "A": {
+      "item": "lostworld:ash_block"
+    }
+  },
+  "result": {
+    "id": "lostworld:smoke_bomb",
+    "count": 4
+  }
+}

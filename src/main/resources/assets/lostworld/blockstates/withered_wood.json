@@ -1,0 +1,55 @@
+{
+  "variants": {
+    "axis=y": [
+      {
+        "model": "lostworld:block/withered_wood_0",
+        "weight": 3
+      },
+      {
+        "model": "lostworld:block/withered_wood_1",
+        "weight": 3
+      },
+      {
+        "model": "lostworld:block/withered_wood_2",
+        "weight": 3
+      }
+    ],
+    "axis=x": [
+      {
+        "model": "lostworld:block/withered_wood_0",
+        "weight": 3,
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "lostworld:block/withered_wood_1",
+        "weight": 3,
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "lostworld:block/withered_wood_2",
+        "weight": 3,
+        "x": 90,
+        "y": 90
+      }
+    ],
+    "axis=z": [
+      {
+        "model": "lostworld:block/withered_wood_0",
+        "weight": 3,
+        "x": 90
+      },
+      {
+        "model": "lostworld:block/withered_wood_1",
+        "weight": 3,
+        "x": 90
+      },
+      {
+        "model": "lostworld:block/withered_wood_2",
+        "weight": 3,
+        "x": 90
+      }
+    ]
+  }
+}

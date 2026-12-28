@@ -1,0 +1,65 @@
+package com.lostworld.client;
+
+import com.lostworld.LostWorld;
+import com.lostworld.client.model.DinoModel;
+import com.lostworld.entity.Boss;
+import com.lostworld.entity.Dinosaur;
+import com.mojang.blaze3d.vertex.PoseStack;
+
+import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.MobRenderer;
+import net.minecraft.client.renderer.entity.layers.RenderLayer;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.FastColor;
+import net.minecraft.util.Mth;
+
+public class DinosaurRenderer<T extends Dinosaur> extends MobRenderer<T, DinoModel<T>> {
+	private final ResourceLocation texture;
+	private final ResourceLocation alpha;
+	private final ResourceLocation barding;
+	private final float scale;
+
+	public DinosaurRenderer(EntityRendererProvider.Context context, DinoModel<T> model, String name, float scale, float shadow, boolean glows) {
+		super(context, model, shadow);
+		this.texture = LostWorld.id("textures/entity/" + name + ".png");
+		this.alpha = LostWorld.id("textures/entity/" + name + "_alpha.png");
+		this.barding = LostWorld.id("textures/entity/" + name + "_armor.png");
+		this.scale = scale;
+		addLayer(new GearLayer<>(this, barding));
+		if (glows) {
+			RenderType glow = RenderType.eyes(LostWorld.id("textures/entity/" + name + "_glow.png"));
+			addLayer(new RenderLayer<T, DinoModel<T>>(this) {
+				@Override
+				public void render(PoseStack pose, MultiBufferSource buffers, int light, T entity, float walk, float speed, float partial, float age, float yaw, float pitch) {
+					// Embers and spores pulse, faster when the beast is angry.
+					boolean angry = entity instanceof Boss boss && boss.enraged();
+					if (entity instanceof com.lostworld.entity.Ashfang lord && lord.hidden()) {
+						angry = false;
+					}
+					int level = (int) (255 * (angry ? 0.85F + 0.15F * Mth.sin(age * 0.4F) : 0.6F + 0.2F * Mth.sin(age * 0.09F)));
+					getParentModel().renderToBuffer(pose, buffers.getBuffer(glow), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, FastColor.ARGB32.color(255, level, level, level));
+				}
+			});
+		}
+	}
+
+	@Override
+	protected void scale(T entity, PoseStack pose, float partialTick) {
+		pose.scale(scale, scale, scale);
+	}
+
+	@Override
+	public ResourceLocation getTextureLocation(T entity) {
+		return entity.alpha() ? alpha : texture;
+	}
+
+	/** Under its ash storm the lord of fire is hardly more than a shape. */
+	@Override
+	protected RenderType getRenderType(T entity, boolean visible, boolean ghost, boolean outline) {
+		return entity instanceof com.lostworld.entity.Ashfang lord && lord.hidden() && visible ? RenderType.entityTranslucent(texture) : super.getRenderType(entity, visible, ghost, outline);
+	}
+}

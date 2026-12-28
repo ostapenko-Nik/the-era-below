@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "lostworld:block/stone_eye"
+    },
+    "lit=true": {
+      "model": "lostworld:block/stone_eye_lit"
+    }
+  }
+}

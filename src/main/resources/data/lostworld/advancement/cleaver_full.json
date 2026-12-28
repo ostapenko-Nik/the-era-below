@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "id": "lostworld:abyss_cleaver"
+    },
+    "title": {
+      "translate": "advancement.lostworld.cleaver_full"
+    },
+    "description": {
+      "translate": "advancement.lostworld.cleaver_full.text"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "lostworld:abyss_cleaver",
+            "components": {
+              "lostworld:forged": 5
+            }
+          }
+        ]
+      }
+    }
+  },
+  "parent": "lostworld:cleaver"
+}

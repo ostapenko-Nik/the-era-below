@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "AAA",
+    "AAA",
+    "AAA"
+  ],
+  "key": {
+    "A": {
+      "item": "lostworld:amberite_ingot"
+    }
+  },
+  "result": {
+    "id": "lostworld:amberite_block",
+    "count": 1
+  }
+}

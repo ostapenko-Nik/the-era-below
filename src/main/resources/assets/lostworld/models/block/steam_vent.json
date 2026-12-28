@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_top",
+  "textures": {
+    "top": "lostworld:block/steam_vent_top",
+    "side": "lostworld:block/steam_vent_side"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "H H",
+    "AMA",
+    "HHH"
+  ],
+  "key": {
+    "H": {
+      "item": "lostworld:dino_hide"
+    },
+    "A": {
+      "item": "lostworld:amberite_ingot"
+    },
+    "M": {
+      "item": "lostworld:matriarch_heart"
+    }
+  },
+  "result": {
+    "id": "lostworld:pathfinder_chestplate",
+    "count": 1
+  }
+}

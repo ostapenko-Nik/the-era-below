@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "lostworld:block/smoker_side",
+    "bottom": "lostworld:block/smoker_side",
+    "top": "lostworld:block/smoker_top"
+  }
+}

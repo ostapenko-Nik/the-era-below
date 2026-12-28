@@ -1,0 +1,20 @@
+{
+  "parent": "lostworld:sea",
+  "display": {
+    "icon": {
+      "id": "lostworld:conch"
+    },
+    "title": {
+      "translate": "advancement.lostworld.song"
+    },
+    "description": {
+      "translate": "advancement.lostworld.song.text"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "id": "lostworld:dino_egg"
+    },
+    "title": {
+      "translate": "advancement.lostworld.root"
+    },
+    "description": {
+      "translate": "advancement.lostworld.root.text"
+    },
+    "frame": "task",
+    "background": "minecraft:textures/block/moss_block.png"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "#lostworld:cavern"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

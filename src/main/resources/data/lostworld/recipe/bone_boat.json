@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "B B",
+    "BHB",
+    "HHH"
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:bone"
+    },
+    "H": {
+      "item": "lostworld:dino_hide"
+    }
+  },
+  "result": {
+    "id": "lostworld:bone_boat",
+    "count": 1
+  }
+}

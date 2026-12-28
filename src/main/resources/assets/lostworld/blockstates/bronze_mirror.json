@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "turned=false": {
+      "model": "lostworld:block/bronze_mirror"
+    },
+    "turned=true": {
+      "model": "lostworld:block/bronze_mirror_turned"
+    }
+  }
+}

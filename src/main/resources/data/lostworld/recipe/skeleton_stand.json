@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "DDD",
+    " A ",
+    "DDD"
+  ],
+  "key": {
+    "D": {
+      "item": "minecraft:polished_deepslate"
+    },
+    "A": {
+      "item": "lostworld:amberite_ingot"
+    }
+  },
+  "result": {
+    "id": "lostworld:skeleton_stand",
+    "count": 1
+  }
+}

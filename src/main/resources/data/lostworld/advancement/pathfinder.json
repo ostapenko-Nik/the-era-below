@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "lostworld:pathfinder_chestplate"
+    },
+    "title": {
+      "translate": "advancement.lostworld.pathfinder"
+    },
+    "description": {
+      "translate": "advancement.lostworld.pathfinder.text"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "lostworld:pathfinder_helmet"
+          },
+          {
+            "items": "lostworld:pathfinder_chestplate"
+          },
+          {
+            "items": "lostworld:pathfinder_leggings"
+          },
+          {
+            "items": "lostworld:pathfinder_boots"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "lostworld:matriarch"
+}

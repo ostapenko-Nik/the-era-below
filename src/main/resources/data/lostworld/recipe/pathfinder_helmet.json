@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "HHH",
+    "AGA"
+  ],
+  "key": {
+    "H": {
+      "item": "lostworld:dino_hide"
+    },
+    "A": {
+      "item": "lostworld:amberite_ingot"
+    },
+    "G": {
+      "item": "minecraft:glass_pane"
+    }
+  },
+  "result": {
+    "id": "lostworld:pathfinder_helmet",
+    "count": 1
+  }
+}

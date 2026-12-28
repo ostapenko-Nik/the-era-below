@@ -1,0 +1,29 @@
+{
+  "values": [
+    "#minecraft:leaves",
+    "lostworld:fern_trunk",
+    "lostworld:giant_fern",
+    "minecraft:brown_mushroom_block",
+    "minecraft:red_mushroom_block",
+    "minecraft:mushroom_stem",
+    "minecraft:vine",
+    "minecraft:cave_vines",
+    "minecraft:cave_vines_plant",
+    "minecraft:moss_carpet",
+    "minecraft:flowering_azalea",
+    "minecraft:azalea",
+    "minecraft:big_dripleaf",
+    "minecraft:big_dripleaf_stem",
+    "minecraft:lily_pad",
+    "minecraft:mangrove_roots",
+    "minecraft:stripped_jungle_log",
+    "minecraft:bamboo",
+    "minecraft:snow",
+    "minecraft:powder_snow",
+    "minecraft:dead_bush",
+    "lostworld:glowcap",
+    "lostworld:duskcap",
+    "lostworld:glowcap_stem",
+    "lostworld:spore_tuft"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "HHH",
+    "A A",
+    "H H"
+  ],
+  "key": {
+    "H": {
+      "item": "lostworld:dino_hide"
+    },
+    "A": {
+      "item": "lostworld:amberite_ingot"
+    }
+  },
+  "result": {
+    "id": "lostworld:pathfinder_leggings",
+    "count": 1
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "hatch=0": {
+      "model": "lostworld:block/dino_egg"
+    },
+    "hatch=1": {
+      "model": "lostworld:block/dino_egg_1"
+    },
+    "hatch=2": {
+      "model": "lostworld:block/dino_egg_2"
+    }
+  }
+}

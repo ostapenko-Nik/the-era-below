@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "look=0": {
+      "model": "lostworld:block/ancient_ice"
+    },
+    "look=1": {
+      "model": "minecraft:block/packed_ice"
+    },
+    "look=2": {
+      "model": "minecraft:block/blue_ice"
+    }
+  }
+}

@@ -1,0 +1,1242 @@
+[
+  {
+    "id": "path",
+    "icon": "minecraft:compass",
+    "entries": [
+      {
+        "id": "path_start",
+        "icon": "minecraft:iron_pickaxe",
+        "pages": [
+          [
+            "text",
+            "path_start.1"
+          ],
+          [
+            "text",
+            "path_start.2"
+          ]
+        ]
+      },
+      {
+        "id": "path_amber",
+        "icon": "lostworld:amberite_ingot",
+        "pages": [
+          [
+            "text",
+            "path_amber.1"
+          ],
+          [
+            "recipe",
+            "lostworld:rope_hook,lostworld:amberite_pickaxe"
+          ]
+        ]
+      },
+      {
+        "id": "path_armor",
+        "icon": "lostworld:pathfinder_helmet",
+        "pages": [
+          [
+            "text",
+            "path_armor.1"
+          ],
+          [
+            "recipe",
+            "lostworld:pathfinder_helmet,lostworld:pathfinder_boots"
+          ]
+        ]
+      },
+      {
+        "id": "path_rootmaw",
+        "icon": "lostworld:rootmaw_bulb",
+        "pages": [
+          [
+            "text",
+            "path_rootmaw.1"
+          ],
+          [
+            "recipe",
+            "lostworld:grapple"
+          ]
+        ]
+      },
+      {
+        "id": "path_sky",
+        "icon": "lostworld:grapple",
+        "pages": [
+          [
+            "text",
+            "path_sky.1"
+          ],
+          [
+            "entity",
+            "lostworld:pteranodon"
+          ]
+        ]
+      },
+      {
+        "id": "path_matriarch",
+        "icon": "lostworld:matriarch_heart",
+        "pages": [
+          [
+            "text",
+            "path_matriarch.1"
+          ],
+          [
+            "recipe",
+            "lostworld:pathfinder_chestplate,lostworld:pathfinder_leggings"
+          ]
+        ]
+      },
+      {
+        "id": "path_ashfang",
+        "icon": "lostworld:smoldering_fang",
+        "pages": [
+          [
+            "text",
+            "path_ashfang.1"
+          ],
+          [
+            "text",
+            "path_ashfang.2"
+          ]
+        ]
+      },
+      {
+        "id": "path_cleaver",
+        "icon": "lostworld:abyss_cleaver",
+        "pages": [
+          [
+            "text",
+            "path_cleaver.1"
+          ],
+          [
+            "items",
+            "lostworld:amberite_block=forge.1,lostworld:smoldering_fang=forge.2,lostworld:rootmaw_bulb=forge.3,lostworld:matriarch_heart=forge.4"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "world",
+    "icon": "lostworld:sunlit_ice",
+    "entries": [
+      {
+        "id": "entrance",
+        "icon": "lostworld:ancient_ice",
+        "pages": [
+          [
+            "text",
+            "entrance.1"
+          ],
+          [
+            "text",
+            "entrance.2"
+          ]
+        ]
+      },
+      {
+        "id": "map",
+        "icon": "lostworld:cavern_map",
+        "pages": [
+          [
+            "text",
+            "map.1"
+          ],
+          [
+            "recipe",
+            "lostworld:cavern_map"
+          ],
+          [
+            "text",
+            "map.2"
+          ]
+        ]
+      },
+      {
+        "id": "glacier",
+        "icon": "lostworld:clear_ice",
+        "pages": [
+          [
+            "text",
+            "glacier.1"
+          ],
+          [
+            "text",
+            "glacier.2"
+          ],
+          [
+            "text",
+            "glacier.3"
+          ]
+        ]
+      },
+      {
+        "id": "jungle",
+        "icon": "lostworld:giant_fern",
+        "pages": [
+          [
+            "text",
+            "jungle.1"
+          ],
+          [
+            "text",
+            "jungle.2"
+          ]
+        ]
+      },
+      {
+        "id": "chasm",
+        "icon": "lostworld:crumbling_basalt",
+        "pages": [
+          [
+            "text",
+            "chasm.1"
+          ],
+          [
+            "text",
+            "chasm.2"
+          ]
+        ]
+      },
+      {
+        "id": "maze",
+        "icon": "minecraft:bone_block",
+        "pages": [
+          [
+            "text",
+            "maze.1"
+          ],
+          [
+            "text",
+            "maze.2"
+          ]
+        ]
+      },
+      {
+        "id": "springs",
+        "icon": "lostworld:steam_vent",
+        "pages": [
+          [
+            "text",
+            "springs.1"
+          ]
+        ]
+      },
+      {
+        "id": "lava",
+        "icon": "lostworld:fire_vent",
+        "pages": [
+          [
+            "text",
+            "lava.1"
+          ],
+          [
+            "text",
+            "lava.2"
+          ]
+        ]
+      },
+      {
+        "id": "wild",
+        "icon": "lostworld:dino_meat",
+        "pages": [
+          [
+            "text",
+            "wild.1"
+          ],
+          [
+            "text",
+            "wild.2"
+          ]
+        ]
+      },
+      {
+        "id": "danger",
+        "icon": "lostworld:snapper_plant",
+        "pages": [
+          [
+            "text",
+            "danger.1"
+          ],
+          [
+            "text",
+            "danger.2"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "depths",
+    "icon": "lostworld:glowcap",
+    "entries": [
+      {
+        "id": "sinkhole",
+        "icon": "minecraft:heart_of_the_sea",
+        "pages": [
+          [
+            "text",
+            "sinkhole.1"
+          ],
+          [
+            "text",
+            "sinkhole.2"
+          ]
+        ]
+      },
+      {
+        "id": "sea",
+        "icon": "lostworld:bone_boat",
+        "pages": [
+          [
+            "text",
+            "sea.1"
+          ],
+          [
+            "recipe",
+            "lostworld:bone_boat"
+          ]
+        ]
+      },
+      {
+        "id": "chart",
+        "icon": "lostworld:sea_chart",
+        "pages": [
+          [
+            "text",
+            "chart.1"
+          ],
+          [
+            "recipe",
+            "lostworld:sea_chart"
+          ]
+        ]
+      },
+      {
+        "id": "thicket",
+        "icon": "lostworld:spore_tuft",
+        "pages": [
+          [
+            "text",
+            "thicket.1"
+          ],
+          [
+            "text",
+            "thicket.2"
+          ]
+        ]
+      },
+      {
+        "id": "graveyard",
+        "icon": "minecraft:brush",
+        "pages": [
+          [
+            "text",
+            "graveyard.1"
+          ],
+          [
+            "recipe",
+            "lostworld:skeleton_stand"
+          ]
+        ]
+      },
+      {
+        "id": "caves",
+        "icon": "lostworld:clear_ice",
+        "pages": [
+          [
+            "text",
+            "caves.1"
+          ]
+        ]
+      },
+      {
+        "id": "reef",
+        "icon": "lostworld:rose_glowcoral",
+        "pages": [
+          [
+            "text",
+            "reef.1"
+          ]
+        ]
+      },
+      {
+        "id": "abyss",
+        "icon": "lostworld:smoker",
+        "pages": [
+          [
+            "text",
+            "abyss.1"
+          ],
+          [
+            "text",
+            "abyss.2"
+          ]
+        ]
+      },
+      {
+        "id": "city",
+        "icon": "lostworld:stone_eye",
+        "pages": [
+          [
+            "text",
+            "city.1"
+          ],
+          [
+            "text",
+            "city.2"
+          ],
+          [
+            "recipe",
+            "lostworld:bronze_mirror"
+          ]
+        ]
+      },
+      {
+        "id": "song",
+        "icon": "lostworld:conch",
+        "pages": [
+          [
+            "text",
+            "song.1"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "animals",
+    "icon": "lostworld:dino_egg",
+    "entries": [
+      {
+        "id": "alphas",
+        "icon": "lostworld:trophy",
+        "pages": [
+          [
+            "text",
+            "alphas.1"
+          ],
+          [
+            "text",
+            "alphas.2"
+          ]
+        ]
+      },
+      {
+        "id": "tyrannosaur",
+        "icon": "lostworld:tyrannosaur_spawn_egg",
+        "pages": [
+          [
+            "text",
+            "tyrannosaur.1"
+          ],
+          [
+            "entity",
+            "lostworld:tyrannosaur"
+          ]
+        ]
+      },
+      {
+        "id": "baryonyx",
+        "icon": "lostworld:baryonyx_spawn_egg",
+        "pages": [
+          [
+            "text",
+            "baryonyx.1"
+          ],
+          [
+            "entity",
+            "lostworld:baryonyx"
+          ]
+        ]
+      },
+      {
+        "id": "dilophosaurus",
+        "icon": "lostworld:dilophosaurus_spawn_egg",
+        "pages": [
+          [
+            "text",
+            "dilophosaurus.1"
+          ],
+          [
+            "entity",
+            "lostworld:dilophosaurus"
+          ]
+        ]
+      },
+      {
+        "id": "dakotaraptor",
+        "icon": "lostworld:dakotaraptor_spawn_egg",
+        "pages": [
+          [
+            "text",
+            "dakotaraptor.1"
+          ],
+          [
+            "entity",
+            "lostworld:dakotaraptor"
+          ]
+        ]
+      },
+      {
+        "id": "guanlong",
+        "icon": "lostworld:guanlong_spawn_egg",
+        "pages": [
+          [
+            "text",
+            "guanlong.1"
+          ],
+          [
+            "entity",
+            "lostworld:guanlong"
+          ]
+        ]
+      },
+      {
+        "id": "troodon",
+        "icon": "lostworld:troodon_spawn_egg",
+        "pages": [
+          [
+            "text",
+            "troodon.1"
+          ],
+          [
+            "entity",
+            "lostworld:troodon"
+          ]
+        ]
+      },
+      {
+        "id": "brachiosaurus",
+        "icon": "lostworld:brachiosaurus_spawn_egg",
+        "pages": [
+          [
+            "text",
+            "brachiosaurus.1"
+          ],
+          [
+            "entity",
+            "lostworld:brachiosaurus"
+          ]
+        ]
+      },
+      {
+        "id": "diplodocus",
+        "icon": "lostworld:diplodocus_spawn_egg",
+        "pages": [
+          [
+            "text",
+            "diplodocus.1"
+          ],
+          [
+            "entity",
+            "lostworld:diplodocus"
+          ]
+        ]
+      },
+      {
+        "id": "triceratops",
+        "icon": "lostworld:triceratops_spawn_egg",
+        "pages": [
+          [
+            "text",
+            "triceratops.1"
+          ],
+          [
+            "entity",
+            "lostworld:triceratops"
+          ]
+        ]
+      },
+      {
+        "id": "stegosaurus",
+        "icon": "lostworld:stegosaurus_spawn_egg",
+        "pages": [
+          [
+            "text",
+            "stegosaurus.1"
+          ],
+          [
+            "entity",
+            "lostworld:stegosaurus"
+          ]
+        ]
+      },
+      {
+        "id": "kentrosaurus",
+        "icon": "lostworld:kentrosaurus_spawn_egg",
+        "pages": [
+          [
+            "text",
+            "kentrosaurus.1"
+          ],
+          [
+            "entity",
+            "lostworld:kentrosaurus"
+          ]
+        ]
+      },
+      {
+        "id": "ankylosaurus",
+        "icon": "lostworld:ankylosaurus_spawn_egg",
+        "pages": [
+          [
+            "text",
+            "ankylosaurus.1"
+          ],
+          [
+            "entity",
+            "lostworld:ankylosaurus"
+          ]
+        ]
+      },
+      {
+        "id": "iguanodon",
+        "icon": "lostworld:iguanodon_spawn_egg",
+        "pages": [
+          [
+            "text",
+            "iguanodon.1"
+          ],
+          [
+            "entity",
+            "lostworld:iguanodon"
+          ]
+        ]
+      },
+      {
+        "id": "pachycephalosaurus",
+        "icon": "lostworld:pachycephalosaurus_spawn_egg",
+        "pages": [
+          [
+            "text",
+            "pachycephalosaurus.1"
+          ],
+          [
+            "entity",
+            "lostworld:pachycephalosaurus"
+          ]
+        ]
+      },
+      {
+        "id": "archaeopteryx",
+        "icon": "lostworld:archaeopteryx_spawn_egg",
+        "pages": [
+          [
+            "text",
+            "archaeopteryx.1"
+          ],
+          [
+            "entity",
+            "lostworld:archaeopteryx"
+          ]
+        ]
+      },
+      {
+        "id": "pteranodon",
+        "icon": "lostworld:pteranodon_spawn_egg",
+        "pages": [
+          [
+            "text",
+            "pteranodon.1"
+          ],
+          [
+            "entity",
+            "lostworld:pteranodon"
+          ],
+          [
+            "text",
+            "pteranodon.2"
+          ],
+          [
+            "text",
+            "pteranodon.3"
+          ]
+        ]
+      },
+      {
+        "id": "mammoth",
+        "icon": "lostworld:mammoth_spawn_egg",
+        "pages": [
+          [
+            "text",
+            "mammoth.1"
+          ],
+          [
+            "entity",
+            "lostworld:mammoth"
+          ]
+        ]
+      },
+      {
+        "id": "plesiosaur",
+        "icon": "lostworld:plesiosaur_spawn_egg",
+        "pages": [
+          [
+            "text",
+            "plesiosaur.1"
+          ],
+          [
+            "entity",
+            "lostworld:plesiosaur"
+          ]
+        ]
+      },
+      {
+        "id": "ichthyosaur",
+        "icon": "lostworld:ichthyosaur_spawn_egg",
+        "pages": [
+          [
+            "text",
+            "ichthyosaur.1"
+          ],
+          [
+            "entity",
+            "lostworld:ichthyosaur"
+          ]
+        ]
+      },
+      {
+        "id": "harker",
+        "icon": "lostworld:harker_spawn_egg",
+        "pages": [
+          [
+            "text",
+            "harker.1"
+          ],
+          [
+            "entity",
+            "lostworld:harker"
+          ]
+        ]
+      },
+      {
+        "id": "dunkleosteus",
+        "icon": "lostworld:dunkleosteus_spawn_egg",
+        "pages": [
+          [
+            "text",
+            "dunkleosteus.1"
+          ],
+          [
+            "entity",
+            "lostworld:dunkleosteus"
+          ]
+        ]
+      },
+      {
+        "id": "archelon",
+        "icon": "lostworld:archelon_spawn_egg",
+        "pages": [
+          [
+            "text",
+            "archelon.1"
+          ],
+          [
+            "entity",
+            "lostworld:archelon"
+          ]
+        ]
+      },
+      {
+        "id": "giant_squid",
+        "icon": "lostworld:giant_squid_spawn_egg",
+        "pages": [
+          [
+            "text",
+            "giant_squid.1"
+          ],
+          [
+            "entity",
+            "lostworld:giant_squid"
+          ]
+        ]
+      },
+      {
+        "id": "ammonite",
+        "icon": "lostworld:ammonite_spawn_egg",
+        "pages": [
+          [
+            "text",
+            "ammonite.1"
+          ],
+          [
+            "entity",
+            "lostworld:ammonite"
+          ]
+        ]
+      },
+      {
+        "id": "trilobite",
+        "icon": "lostworld:trilobite_spawn_egg",
+        "pages": [
+          [
+            "text",
+            "trilobite.1"
+          ],
+          [
+            "entity",
+            "lostworld:trilobite"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "companions",
+    "icon": "lostworld:beast_saddle",
+    "entries": [
+      {
+        "id": "young",
+        "icon": "lostworld:dino_egg",
+        "pages": [
+          [
+            "text",
+            "young.1"
+          ],
+          [
+            "text",
+            "young.2"
+          ]
+        ]
+      },
+      {
+        "id": "winning",
+        "icon": "lostworld:beast_trap",
+        "pages": [
+          [
+            "text",
+            "winning.1"
+          ],
+          [
+            "recipe",
+            "lostworld:beast_trap,lostworld:lure"
+          ]
+        ]
+      },
+      {
+        "id": "trust",
+        "icon": "lostworld:dino_meat",
+        "pages": [
+          [
+            "text",
+            "trust.1"
+          ],
+          [
+            "text",
+            "trust.2"
+          ]
+        ]
+      },
+      {
+        "id": "riding",
+        "icon": "lostworld:beast_saddle",
+        "pages": [
+          [
+            "text",
+            "riding.1"
+          ],
+          [
+            "recipe",
+            "lostworld:beast_saddle,lostworld:pack_bags"
+          ],
+          [
+            "text",
+            "riding.2"
+          ],
+          [
+            "recipe",
+            "lostworld:barding"
+          ]
+        ]
+      },
+      {
+        "id": "skills",
+        "icon": "lostworld:smoldering_fang",
+        "pages": [
+          [
+            "text",
+            "skills.1"
+          ],
+          [
+            "text",
+            "skills.2"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bosses",
+    "icon": "lostworld:smoldering_fang",
+    "entries": [
+      {
+        "id": "ashfang",
+        "icon": "lostworld:smoldering_fang",
+        "pages": [
+          [
+            "text",
+            "ashfang.1"
+          ],
+          [
+            "entity",
+            "lostworld:ashfang"
+          ],
+          [
+            "text",
+            "ashfang.2"
+          ],
+          [
+            "text",
+            "ashfang.3"
+          ]
+        ]
+      },
+      {
+        "id": "moss_matriarch",
+        "icon": "lostworld:matriarch_heart",
+        "pages": [
+          [
+            "text",
+            "moss_matriarch.1"
+          ],
+          [
+            "entity",
+            "lostworld:moss_matriarch"
+          ],
+          [
+            "text",
+            "moss_matriarch.2"
+          ]
+        ]
+      },
+      {
+        "id": "rootmaw",
+        "icon": "lostworld:rootmaw_bulb",
+        "pages": [
+          [
+            "text",
+            "rootmaw.1"
+          ],
+          [
+            "entity",
+            "lostworld:rootmaw"
+          ],
+          [
+            "text",
+            "rootmaw.2"
+          ]
+        ]
+      },
+      {
+        "id": "mosasaur",
+        "icon": "lostworld:mosasaur_fang",
+        "pages": [
+          [
+            "text",
+            "mosasaur.1"
+          ],
+          [
+            "entity",
+            "lostworld:mosasaur"
+          ],
+          [
+            "text",
+            "mosasaur.2"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "resources",
+    "icon": "lostworld:raw_amberite",
+    "entries": [
+      {
+        "id": "amberite",
+        "icon": "lostworld:deepslate_amberite_ore",
+        "pages": [
+          [
+            "text",
+            "amberite.1"
+          ],
+          [
+            "recipe",
+            "lostworld:amberite_ingot_smelting,lostworld:amberite_block"
+          ]
+        ]
+      },
+      {
+        "id": "prey",
+        "icon": "lostworld:dino_hide",
+        "pages": [
+          [
+            "items",
+            "lostworld:dino_hide=prey.hide,lostworld:dino_meat=prey.meat,lostworld:cooked_dino_meat=prey.cooked,lostworld:dino_egg=prey.egg"
+          ],
+          [
+            "recipe",
+            "lostworld:cooked_dino_meat_smelting"
+          ]
+        ]
+      },
+      {
+        "id": "trophies",
+        "icon": "lostworld:matriarch_heart",
+        "pages": [
+          [
+            "items",
+            "lostworld:smoldering_fang=trophy.fang,lostworld:matriarch_heart=trophy.heart,lostworld:rootmaw_bulb=trophy.bulb"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gear",
+    "icon": "lostworld:abyss_cleaver",
+    "entries": [
+      {
+        "id": "tools",
+        "icon": "lostworld:amberite_pickaxe",
+        "pages": [
+          [
+            "text",
+            "tools.1"
+          ],
+          [
+            "recipe",
+            "lostworld:amberite_sword,lostworld:amberite_pickaxe"
+          ],
+          [
+            "recipe",
+            "lostworld:amberite_axe"
+          ]
+        ]
+      },
+      {
+        "id": "cleaver",
+        "icon": "lostworld:abyss_cleaver",
+        "pages": [
+          [
+            "text",
+            "cleaver.1"
+          ],
+          [
+            "items",
+            "lostworld:amberite_block=forge.1,lostworld:smoldering_fang=forge.2,lostworld:rootmaw_bulb=forge.3,lostworld:matriarch_heart=forge.4"
+          ]
+        ]
+      },
+      {
+        "id": "grapple",
+        "icon": "lostworld:grapple",
+        "pages": [
+          [
+            "text",
+            "grapple.1"
+          ],
+          [
+            "recipe",
+            "lostworld:grapple"
+          ]
+        ]
+      },
+      {
+        "id": "rope",
+        "icon": "lostworld:rope_hook",
+        "pages": [
+          [
+            "text",
+            "rope.1"
+          ],
+          [
+            "recipe",
+            "lostworld:rope_hook"
+          ]
+        ]
+      },
+      {
+        "id": "bombs",
+        "icon": "lostworld:spore_bomb",
+        "pages": [
+          [
+            "text",
+            "bombs.1"
+          ],
+          [
+            "recipe",
+            "lostworld:spore_bomb"
+          ]
+        ]
+      },
+      {
+        "id": "armor",
+        "icon": "lostworld:pathfinder_chestplate",
+        "pages": [
+          [
+            "text",
+            "armor.1"
+          ],
+          [
+            "recipe",
+            "lostworld:pathfinder_helmet,lostworld:pathfinder_chestplate"
+          ],
+          [
+            "recipe",
+            "lostworld:pathfinder_leggings,lostworld:pathfinder_boots"
+          ]
+        ]
+      },
+      {
+        "id": "shadow",
+        "icon": "lostworld:shadow_chestplate",
+        "pages": [
+          [
+            "text",
+            "shadow.1"
+          ],
+          [
+            "recipe",
+            "lostworld:shadow_helmet,lostworld:shadow_chestplate"
+          ],
+          [
+            "recipe",
+            "lostworld:shadow_leggings,lostworld:shadow_boots"
+          ]
+        ]
+      },
+      {
+        "id": "rider",
+        "icon": "lostworld:rider_chestplate",
+        "pages": [
+          [
+            "text",
+            "rider.1"
+          ],
+          [
+            "recipe",
+            "lostworld:rider_helmet,lostworld:rider_chestplate"
+          ],
+          [
+            "recipe",
+            "lostworld:rider_leggings,lostworld:rider_boots"
+          ]
+        ]
+      },
+      {
+        "id": "firewalker",
+        "icon": "lostworld:firewalker_chestplate",
+        "pages": [
+          [
+            "text",
+            "firewalker.1"
+          ],
+          [
+            "recipe",
+            "lostworld:firewalker_helmet,lostworld:firewalker_chestplate"
+          ],
+          [
+            "recipe",
+            "lostworld:firewalker_leggings,lostworld:firewalker_boots"
+          ]
+        ]
+      },
+      {
+        "id": "shellguard",
+        "icon": "lostworld:shellguard_chestplate",
+        "pages": [
+          [
+            "text",
+            "shellguard.1"
+          ],
+          [
+            "recipe",
+            "lostworld:shellguard_helmet,lostworld:shellguard_chestplate"
+          ],
+          [
+            "recipe",
+            "lostworld:shellguard_leggings,lostworld:shellguard_boots"
+          ]
+        ]
+      },
+      {
+        "id": "glider",
+        "icon": "lostworld:bone_glider",
+        "pages": [
+          [
+            "text",
+            "glider.1"
+          ],
+          [
+            "recipe",
+            "lostworld:bone_glider"
+          ]
+        ]
+      },
+      {
+        "id": "smoke",
+        "icon": "lostworld:smoke_bomb",
+        "pages": [
+          [
+            "text",
+            "smoke.1"
+          ],
+          [
+            "recipe",
+            "lostworld:smoke_bomb"
+          ]
+        ]
+      },
+      {
+        "id": "harpoon",
+        "icon": "lostworld:depth_harpoon",
+        "pages": [
+          [
+            "text",
+            "harpoon.1"
+          ],
+          [
+            "recipe",
+            "lostworld:depth_harpoon"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "loot",
+    "icon": "minecraft:chest",
+    "entries": [
+      {
+        "id": "chests",
+        "icon": "minecraft:chest",
+        "pages": [
+          [
+            "text",
+            "chests.1"
+          ],
+          [
+            "text",
+            "chests.2"
+          ]
+        ]
+      },
+      {
+        "id": "museum",
+        "icon": "lostworld:display_case",
+        "pages": [
+          [
+            "text",
+            "museum.1"
+          ],
+          [
+            "recipe",
+            "lostworld:display_case,lostworld:skeleton_stand"
+          ]
+        ]
+      }
+    ]
+  }
+]

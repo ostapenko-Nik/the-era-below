@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=lower": {
+      "model": "lostworld:block/giant_fern_bottom"
+    },
+    "half=upper": {
+      "model": "lostworld:block/giant_fern_top"
+    }
+  }
+}

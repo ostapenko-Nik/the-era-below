@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "A A",
+    "H H"
+  ],
+  "key": {
+    "H": {
+      "item": "lostworld:dino_hide"
+    },
+    "A": {
+      "item": "lostworld:amberite_ingot"
+    }
+  },
+  "result": {
+    "id": "lostworld:pathfinder_boots",
+    "count": 1
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "lostworld:smoker"
+    },
+    "title": {
+      "translate": "advancement.lostworld.abyss"
+    },
+    "description": {
+      "translate": "advancement.lostworld.abyss.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "biomes": "lostworld:abyss",
+              "position": {
+                "y": {
+                  "max": -8
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "parent": "lostworld:sea"
+}

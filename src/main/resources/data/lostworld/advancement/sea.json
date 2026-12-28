@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "id": "lostworld:glowcap"
+    },
+    "title": {
+      "translate": "advancement.lostworld.sea"
+    },
+    "description": {
+      "translate": "advancement.lostworld.sea.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "lostworld:hushed_sea"
+      }
+    }
+  },
+  "parent": "lostworld:root"
+}

@@ -1,0 +1,31 @@
+{
+  "display": {
+    "icon": {
+      "id": "lostworld:silent_membrane"
+    },
+    "title": {
+      "translate": "advancement.lostworld.harker"
+    },
+    "description": {
+      "translate": "advancement.lostworld.harker.text"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "lostworld:harker"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "parent": "lostworld:sea"
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "T T",
+    "A A"
+  ],
+  "key": {
+    "T": {
+      "item": "lostworld:trilobite_plate"
+    },
+    "A": {
+      "item": "lostworld:ammonite_shell"
+    }
+  },
+  "result": {
+    "id": "lostworld:shellguard_boots",
+    "count": 1
+  }
+}

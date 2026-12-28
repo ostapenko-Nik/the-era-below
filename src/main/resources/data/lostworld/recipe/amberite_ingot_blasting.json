@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "ingredient": {
+    "item": "lostworld:raw_amberite"
+  },
+  "result": {
+    "id": "lostworld:amberite_ingot"
+  },
+  "experience": 1.2,
+  "cookingtime": 100
+}

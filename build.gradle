@@ -1,0 +1,80 @@
+plugins {
+    id 'fabric-loom' version '1.11.8'
+}
+
+version = project.mod_version
+group = 'com.lostworld'
+
+base { archivesName = 'the-era-below' }
+
+sourceSets {
+    // Development-only robot that opens a world and takes the screenshots in docs/. Never packed into the jar.
+    shots
+}
+
+loom {
+    splitEnvironmentSourceSets()
+    mods {
+        lostworld {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.client
+        }
+        shots {
+            sourceSet sourceSets.shots
+        }
+    }
+    runs {
+        shaders {
+            client()
+            name 'Shaders'
+            runDir 'run-shaders'
+            vmArg '-Xmx5G'
+        }
+        shots {
+            client()
+            name 'Screenshots'
+            source sourceSets.shots
+            runDir 'run-shots'
+            vmArg '-Xmx5G'
+            vmArg "-Dshots.seed=${findProperty('shotsSeed') ?: 20090701}"
+            vmArg "-Dshots.x=${findProperty('shotsX') ?: 0}"
+            vmArg "-Dshots.z=${findProperty('shotsZ') ?: 0}"
+            programArgs '--width', findProperty('shotsW') ?: '1280', '--height', findProperty('shotsH') ?: '720'
+        }
+    }
+}
+
+configurations {
+    shotsImplementation.extendsFrom clientImplementation, implementation
+}
+
+repositories {
+    maven { url = 'https://repo1.maven.org/maven2/' }
+}
+
+dependencies {
+    shotsImplementation sourceSets.main.output
+    shotsImplementation sourceSets.client.output
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') { expand 'version': project.version }
+}
+
+afterEvaluate {
+    sourceSets.shots.compileClasspath += sourceSets.client.compileClasspath
+    sourceSets.shots.runtimeClasspath += sourceSets.client.runtimeClasspath
+}
+
+tasks.withType(JavaCompile).configureEach { it.options.release = 21 }
+
+java {
+    withSourcesJar()
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
