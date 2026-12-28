@@ -306,7 +306,7 @@ final class Hydrology {
 		for (int i = -1; i <= 1; i++) {
 			for (int j = -1; j <= 1; j++) {
 				for (Sample s : buckets.getOrDefault(key(bx + i, bz + j), List.of())) {
-					double dist = Math.hypot(x + 0.5 - s.x, z + 0.5 - s.z);
+					double dist = Noise.hypot(x + 0.5 - s.x, z + 0.5 - s.z);
 					if (dist - s.half < best) {
 						best = dist - s.half;
 						near = s;

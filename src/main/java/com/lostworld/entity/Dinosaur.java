@@ -77,6 +77,10 @@ public abstract class Dinosaur extends PathfinderMob implements PlayerRideableJu
 	private int stuck;
 	private int buried;
 	private int still;
+	/** How long it has been pushing against something without getting on. */
+	private int snagged;
+	/** Squeezes past trunks for this many more ticks. */
+	private int squeeze;
 	/** The boxes of a long body; null for all the rest. */
 	final HullShapes.Shape shape = Hull.shape(this);
 	private final Rivalry rivalry = new Rivalry(this);
@@ -207,9 +211,21 @@ public abstract class Dinosaur extends PathfinderMob implements PlayerRideableJu
 
 	@Override
 	public void travel(Vec3 input) {
-		if (!frozen()) {
+		if (!frozen() && !resting(input)) {
 			super.travel(input);
 		}
+	}
+
+	/** Whoever is held up by a ledge clambers a block higher than in stride. */
+	@Override
+	public float maxUpStep() {
+		return super.maxUpStep() + (getNavigation() instanceof DinoNavigation way && way.blocked() ? 1 : 0);
+	}
+
+	/** Stands still on firm ground. Moving a large body means a look at hundreds of blocks, so one that goes nowhere only does it now and then. */
+	private boolean resting(Vec3 input) {
+		return !level().isClientSide && (tickCount + getId()) % 5 != 0 && onGround() && input.lengthSqr() < 1e-8 && getDeltaMovement().horizontalDistanceSqr() < 1e-6 && getDeltaMovement().y <= 0
+			&& !isInWater() && !isInLava() && !isVehicle() && !isPassenger();
 	}
 
 	@Override
@@ -738,6 +754,47 @@ public abstract class Dinosaur extends PathfinderMob implements PlayerRideableJu
 		return false;
 	}
 
+	/** True while trunks and branches give way to it, see BlockStateBaseMixin. */
+	public boolean squeezing() {
+		return squeeze > 0;
+	}
+
+	/** Wood in or right next to the body, above its feet. */
+	private boolean amongTrunks(double reach) {
+		AABB box = getBoundingBox();
+		for (BlockPos pos : BlockPos.betweenClosed(Mth.floor(box.minX - reach), Mth.floor(box.minY + 0.6), Mth.floor(box.minZ - reach), Mth.floor(box.maxX + reach), Mth.floor(box.maxY), Mth.floor(box.maxZ + reach))) {
+			if (level().getBlockState(pos).is(net.minecraft.tags.BlockTags.LOGS)) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/** Lets it push between the trunks that hold it. False if it is not wood that does. */
+	protected boolean squeeze() {
+		if (isVehicle() || !amongTrunks(0.2)) {
+			return false;
+		}
+		squeeze = 40;
+		return true;
+	}
+
+	/** Pressing against a tree for a second and a half is enough: it shoulders its way past. */
+	private void unsnag() {
+		if (squeeze > 0) {
+			// Not before the whole body is out of the wood again.
+			if (--squeeze == 0 && amongTrunks(-0.1)) {
+				squeeze = 10;
+			}
+			return;
+		}
+		snagged = horizontalCollision && getNavigation().isInProgress() && getDeltaMovement().horizontalDistanceSqr() < 0.0025 ? snagged + 1 : Math.max(0, snagged - 1);
+		if (snagged > 30) {
+			snagged = 0;
+			squeeze();
+		}
+	}
+
 	/** Twice in a row inside solid blocks, or walking on the spot for a while: get out of there. */
 	private void freeYourself() {
 		if ((tickCount + getId()) % 40 != 0) {
@@ -760,6 +817,10 @@ public abstract class Dinosaur extends PathfinderMob implements PlayerRideableJu
 			still += wants ? 7 : 1;
 		}
 		boolean perched = walks() && onGround() && treeTop(getOnPos());
+		if (buried == 1 && squeeze()) {
+			// Grown into a tree, or born in one: out of it on its own feet.
+			return;
+		}
 		if (buried >= 2 || walks() && !(isNoAi()) && still >= (perched ? 6 : 36)) {
 			// Each failure in a row looks further away, so the top of the same rock is not chosen forever.
 			relocate(buried >= 2 ? 2 : 5 + stuck * 5);
@@ -855,6 +916,7 @@ public abstract class Dinosaur extends PathfinderMob implements PlayerRideableJu
 
 	private void advance() {
 		freeYourself();
+		unsnag();
 		rivalry.tick();
 		bond.tick();
 		guardNest();

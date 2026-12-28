@@ -25,7 +25,7 @@ public final class SeaShape {
 
 	public record Place(int x, int z) {
 		public double to(double px, double pz) {
-			return Math.hypot(px - x, pz - z);
+			return Noise.hypot(px - x, pz - z);
 		}
 	}
 

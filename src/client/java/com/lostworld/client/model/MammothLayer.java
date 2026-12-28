@@ -18,7 +18,9 @@ public final class MammothLayer {
 		PartDefinition back = back(body);
 		PartDefinition neck1 = neck1(body);
 		PartDefinition head = head(neck1);
+		PartDefinition head_mouth = head_mouth(head);
 		PartDefinition jaw = jaw(head);
+		PartDefinition jaw_mouth = jaw_mouth(jaw);
 		PartDefinition trunk1 = trunk1(head);
 		PartDefinition trunk2 = trunk2(trunk1);
 		PartDefinition trunk3 = trunk3(trunk2);
@@ -95,13 +97,22 @@ public final class MammothLayer {
 			.texOffs(0, 62).addBox(-4.0F, -9.35F, -7.6F, 8.0F, 3.5F, 7.0F)
 			.texOffs(0, 82).addBox(-2.75F, -10.05F, -6.6F, 5.5F, 1.5F, 5.0F)
 			.texOffs(202, 62).addBox(-3.25F, -1.65F, -10.0F, 6.5F, 6.5F, 3.0F)
-			.texOffs(148, 82).addBox(-2.0F, -11.65F, -6.8F, 4.0F, 2.5F, 1.0F)
-			.texOffs(136, 82).addBox(-2.5F, -11.55F, -4.6F, 5.0F, 2.5F, 1.0F)
+			.texOffs(190, 82).addBox(-2.0F, -11.65F, -6.8F, 4.0F, 2.5F, 1.0F)
+			.texOffs(166, 82).addBox(-2.5F, -11.55F, -4.6F, 5.0F, 2.5F, 1.0F)
 			.texOffs(223, 48).addBox(-5.1F, 1.6F, -7.0F, 1.0F, 6.0F, 6.0F)
 			.texOffs(237, 48).addBox(4.1F, 1.6F, -7.0F, 1.0F, 6.0F, 6.0F)
-			.texOffs(158, 82).addBox(-5.0F, -2.4F, -7.4F, 1.0F, 1.5F, 1.5F)
-			.texOffs(163, 82).addBox(4.0F, -2.4F, -7.4F, 1.0F, 1.5F, 1.5F),
+			.texOffs(209, 82).addBox(-5.0F, -2.4F, -7.4F, 1.0F, 1.5F, 1.5F)
+			.texOffs(214, 82).addBox(4.0F, -2.4F, -7.4F, 1.0F, 1.5F, 1.5F),
 			PartPose.offsetAndRotation(0.0F, -2.5F, -4.0F, 0.06F, 0.0F, 0.0F));
+	}
+
+	private static PartDefinition head_mouth(PartDefinition parent) {
+		return parent.addOrReplaceChild("head_mouth", CubeListBuilder.create()
+			.texOffs(47, 89).addBox(-2.0F, 4.6F, -7.5F, 4.0F, 0.5F, 0.5F)
+			.texOffs(136, 82).addBox(-2.0F, 3.75F, -6.6F, 4.0F, 0.5F, 3.5F)
+			.texOffs(31, 89).addBox(1.25F, 3.9F, -5.65F, 1.0F, 1.0F, 1.0F)
+			.texOffs(35, 89).addBox(-2.25F, 3.9F, -5.65F, 1.0F, 1.0F, 1.0F),
+			PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
 	}
 
 	private static PartDefinition jaw(PartDefinition parent) {
@@ -109,6 +120,18 @@ public final class MammothLayer {
 			.texOffs(204, 73).addBox(-2.5F, -0.05F, -5.0F, 5.0F, 2.5F, 5.0F)
 			.texOffs(119, 82).addBox(-1.75F, 1.3F, -4.4F, 3.5F, 5.0F, 1.0F),
 			PartPose.offsetAndRotation(0.0F, 4.0F, -3.0F, 0.05F, 0.0F, 0.0F));
+	}
+
+	private static PartDefinition jaw_mouth(PartDefinition parent) {
+		return parent.addOrReplaceChild("jaw_mouth", CubeListBuilder.create()
+			.texOffs(56, 89).addBox(-2.0F, -0.3F, -4.5F, 4.0F, 0.5F, 0.5F)
+			.texOffs(151, 82).addBox(-2.0F, -0.3F, -3.6F, 4.0F, 0.5F, 3.5F)
+			.texOffs(178, 82).addBox(-2.25F, -2.112F, -1.7F, 4.5F, 2.5F, 1.5F)
+			.texOffs(200, 82).addBox(-1.25F, -0.95F, -3.1F, 2.5F, 1.0F, 2.0F)
+			.texOffs(25, 89).addBox(-1.0F, -0.6F, -4.2F, 2.0F, 0.5F, 1.0F)
+			.texOffs(39, 89).addBox(1.25F, -0.95F, -2.65F, 1.0F, 1.0F, 1.0F)
+			.texOffs(43, 89).addBox(-2.25F, -0.95F, -2.65F, 1.0F, 1.0F, 1.0F),
+			PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
 	}
 
 	private static PartDefinition trunk1(PartDefinition parent) {
@@ -246,9 +269,9 @@ public final class MammothLayer {
 	private static PartDefinition leg_fr4(PartDefinition parent) {
 		return parent.addOrReplaceChild("leg_fr4", CubeListBuilder.create()
 			.texOffs(92, 62).addBox(-3.5F, -0.45F, -3.6F, 7.0F, 2.5F, 7.0F)
-			.texOffs(168, 82).addBox(-2.61F, 0.45F, -4.2F, 1.5F, 1.5F, 1.0F)
-			.texOffs(173, 82).addBox(-0.75F, 0.45F, -4.2F, 1.5F, 1.5F, 1.0F)
-			.texOffs(178, 82).addBox(1.11F, 0.45F, -4.2F, 1.5F, 1.5F, 1.0F),
+			.texOffs(219, 82).addBox(-2.61F, 0.45F, -4.2F, 1.5F, 1.5F, 1.0F)
+			.texOffs(224, 82).addBox(-0.75F, 0.45F, -4.2F, 1.5F, 1.5F, 1.0F)
+			.texOffs(229, 82).addBox(1.11F, 0.45F, -4.2F, 1.5F, 1.5F, 1.0F),
 			PartPose.offsetAndRotation(0.0F, 1.0F, 0.0F, 0.0F, 0.0F, 0.0F));
 	}
 
@@ -273,9 +296,9 @@ public final class MammothLayer {
 	private static PartDefinition leg_fl4(PartDefinition parent) {
 		return parent.addOrReplaceChild("leg_fl4", CubeListBuilder.create()
 			.texOffs(120, 62).addBox(-3.5F, -0.45F, -3.6F, 7.0F, 2.5F, 7.0F)
-			.texOffs(183, 82).addBox(-2.61F, 0.45F, -4.2F, 1.5F, 1.5F, 1.0F)
-			.texOffs(188, 82).addBox(-0.75F, 0.45F, -4.2F, 1.5F, 1.5F, 1.0F)
-			.texOffs(193, 82).addBox(1.11F, 0.45F, -4.2F, 1.5F, 1.5F, 1.0F),
+			.texOffs(234, 82).addBox(-2.61F, 0.45F, -4.2F, 1.5F, 1.5F, 1.0F)
+			.texOffs(239, 82).addBox(-0.75F, 0.45F, -4.2F, 1.5F, 1.5F, 1.0F)
+			.texOffs(244, 82).addBox(1.11F, 0.45F, -4.2F, 1.5F, 1.5F, 1.0F),
 			PartPose.offsetAndRotation(0.0F, 1.0F, 0.0F, 0.0F, 0.0F, 0.0F));
 	}
 
@@ -300,9 +323,9 @@ public final class MammothLayer {
 	private static PartDefinition leg_br4(PartDefinition parent) {
 		return parent.addOrReplaceChild("leg_br4", CubeListBuilder.create()
 			.texOffs(148, 62).addBox(-3.25F, -0.45F, -3.4F, 6.5F, 2.5F, 7.0F)
-			.texOffs(198, 82).addBox(-2.49F, 0.45F, -4.0F, 1.5F, 1.5F, 1.0F)
-			.texOffs(203, 82).addBox(-0.75F, 0.45F, -4.0F, 1.5F, 1.5F, 1.0F)
-			.texOffs(208, 82).addBox(0.99F, 0.45F, -4.0F, 1.5F, 1.5F, 1.0F),
+			.texOffs(249, 82).addBox(-2.49F, 0.45F, -4.0F, 1.5F, 1.5F, 1.0F)
+			.texOffs(0, 89).addBox(-0.75F, 0.45F, -4.0F, 1.5F, 1.5F, 1.0F)
+			.texOffs(5, 89).addBox(0.99F, 0.45F, -4.0F, 1.5F, 1.5F, 1.0F),
 			PartPose.offsetAndRotation(0.0F, 1.0F, 0.0F, 0.0F, 0.0F, 0.0F));
 	}
 
@@ -327,9 +350,9 @@ public final class MammothLayer {
 	private static PartDefinition leg_bl4(PartDefinition parent) {
 		return parent.addOrReplaceChild("leg_bl4", CubeListBuilder.create()
 			.texOffs(175, 62).addBox(-3.25F, -0.45F, -3.4F, 6.5F, 2.5F, 7.0F)
-			.texOffs(213, 82).addBox(-2.49F, 0.45F, -4.0F, 1.5F, 1.5F, 1.0F)
-			.texOffs(218, 82).addBox(-0.75F, 0.45F, -4.0F, 1.5F, 1.5F, 1.0F)
-			.texOffs(223, 82).addBox(0.99F, 0.45F, -4.0F, 1.5F, 1.5F, 1.0F),
+			.texOffs(10, 89).addBox(-2.49F, 0.45F, -4.0F, 1.5F, 1.5F, 1.0F)
+			.texOffs(15, 89).addBox(-0.75F, 0.45F, -4.0F, 1.5F, 1.5F, 1.0F)
+			.texOffs(20, 89).addBox(0.99F, 0.45F, -4.0F, 1.5F, 1.5F, 1.0F),
 			PartPose.offsetAndRotation(0.0F, 1.0F, 0.0F, 0.0F, 0.0F, 0.0F));
 	}
 }

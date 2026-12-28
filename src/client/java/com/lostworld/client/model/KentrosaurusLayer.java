@@ -18,7 +18,9 @@ public final class KentrosaurusLayer {
 		PartDefinition neck1 = neck1(body);
 		PartDefinition neck2 = neck2(neck1);
 		PartDefinition head = head(neck2);
+		PartDefinition head_mouth = head_mouth(head);
 		PartDefinition jaw = jaw(head);
+		PartDefinition jaw_mouth = jaw_mouth(jaw);
 		PartDefinition tail1 = tail1(body);
 		PartDefinition tail2 = tail2(tail1);
 		PartDefinition tail3 = tail3(tail2);
@@ -80,30 +82,30 @@ public final class KentrosaurusLayer {
 			.texOffs(117, 53).addBox(-2.0F, -9.825F, -2.34F, 4.0F, 2.0F, 5.0F)
 			.texOffs(135, 53).addBox(-2.0F, -9.318F, 2.34F, 4.0F, 2.0F, 5.0F)
 			.texOffs(170, 53).addBox(-1.75F, -8.29F, 7.02F, 3.5F, 2.0F, 5.0F)
-			.texOffs(112, 68).addBox(1.3F, -6.148F, -12.042F, 1.0F, 1.5F, 2.0F)
+			.texOffs(169, 68).addBox(1.3F, -6.148F, -12.042F, 1.0F, 1.5F, 2.0F)
 			.texOffs(20, 68).addBox(1.3F, -7.658F, -12.68F, 1.0F, 2.0F, 3.5F)
-			.texOffs(118, 68).addBox(1.3F, -8.588F, -12.109F, 1.0F, 1.5F, 2.0F)
-			.texOffs(214, 68).addBox(1.3F, -9.018F, -11.571F, 1.0F, 1.0F, 1.0F)
-			.texOffs(124, 68).addBox(-2.3F, -6.148F, -12.042F, 1.0F, 1.5F, 2.0F)
+			.texOffs(175, 68).addBox(1.3F, -8.588F, -12.109F, 1.0F, 1.5F, 2.0F)
+			.texOffs(48, 74).addBox(1.3F, -9.018F, -11.571F, 1.0F, 1.0F, 1.0F)
+			.texOffs(181, 68).addBox(-2.3F, -6.148F, -12.042F, 1.0F, 1.5F, 2.0F)
 			.texOffs(29, 68).addBox(-2.3F, -7.658F, -12.68F, 1.0F, 2.0F, 3.5F)
-			.texOffs(130, 68).addBox(-2.3F, -8.588F, -12.109F, 1.0F, 1.5F, 2.0F)
-			.texOffs(218, 68).addBox(-2.3F, -9.018F, -11.571F, 1.0F, 1.0F, 1.0F)
-			.texOffs(56, 68).addBox(1.5F, -8.473F, -8.006F, 1.0F, 2.0F, 3.0F)
+			.texOffs(187, 68).addBox(-2.3F, -8.588F, -12.109F, 1.0F, 1.5F, 2.0F)
+			.texOffs(52, 74).addBox(-2.3F, -9.018F, -11.571F, 1.0F, 1.0F, 1.0F)
+			.texOffs(65, 68).addBox(1.5F, -8.473F, -8.006F, 1.0F, 2.0F, 3.0F)
 			.texOffs(90, 61).addBox(1.5F, -10.424F, -8.868F, 1.0F, 2.5F, 4.5F)
-			.texOffs(64, 68).addBox(1.5F, -11.517F, -8.097F, 1.0F, 1.5F, 3.0F)
-			.texOffs(136, 68).addBox(1.5F, -12.435F, -7.371F, 1.0F, 1.5F, 1.5F)
-			.texOffs(72, 68).addBox(-2.5F, -8.473F, -8.006F, 1.0F, 2.0F, 3.0F)
+			.texOffs(73, 68).addBox(1.5F, -11.517F, -8.097F, 1.0F, 1.5F, 3.0F)
+			.texOffs(223, 68).addBox(1.5F, -12.435F, -7.371F, 1.0F, 1.5F, 1.5F)
+			.texOffs(81, 68).addBox(-2.5F, -8.473F, -8.006F, 1.0F, 2.0F, 3.0F)
 			.texOffs(101, 61).addBox(-2.5F, -10.424F, -8.868F, 1.0F, 2.5F, 4.5F)
-			.texOffs(80, 68).addBox(-2.5F, -11.517F, -8.097F, 1.0F, 1.5F, 3.0F)
-			.texOffs(141, 68).addBox(-2.5F, -12.435F, -7.371F, 1.0F, 1.5F, 1.5F)
-			.texOffs(88, 68).addBox(1.5F, -9.746F, -3.562F, 1.0F, 2.0F, 3.0F)
+			.texOffs(89, 68).addBox(-2.5F, -11.517F, -8.097F, 1.0F, 1.5F, 3.0F)
+			.texOffs(228, 68).addBox(-2.5F, -12.435F, -7.371F, 1.0F, 1.5F, 1.5F)
+			.texOffs(97, 68).addBox(1.5F, -9.746F, -3.562F, 1.0F, 2.0F, 3.0F)
 			.texOffs(75, 53).addBox(1.5F, -12.136F, -4.52F, 1.0F, 3.0F, 5.0F)
-			.texOffs(38, 68).addBox(1.5F, -13.156F, -3.663F, 1.0F, 1.5F, 3.5F)
-			.texOffs(146, 68).addBox(1.5F, -14.176F, -2.857F, 1.0F, 1.5F, 1.5F)
-			.texOffs(96, 68).addBox(-2.5F, -9.746F, -3.562F, 1.0F, 2.0F, 3.0F)
+			.texOffs(47, 68).addBox(1.5F, -13.156F, -3.663F, 1.0F, 1.5F, 3.5F)
+			.texOffs(233, 68).addBox(1.5F, -14.176F, -2.857F, 1.0F, 1.5F, 1.5F)
+			.texOffs(105, 68).addBox(-2.5F, -9.746F, -3.562F, 1.0F, 2.0F, 3.0F)
 			.texOffs(87, 53).addBox(-2.5F, -12.136F, -4.52F, 1.0F, 3.0F, 5.0F)
-			.texOffs(47, 68).addBox(-2.5F, -13.156F, -3.663F, 1.0F, 1.5F, 3.5F)
-			.texOffs(151, 68).addBox(-2.5F, -14.176F, -2.857F, 1.0F, 1.5F, 1.5F),
+			.texOffs(56, 68).addBox(-2.5F, -13.156F, -3.663F, 1.0F, 1.5F, 3.5F)
+			.texOffs(238, 68).addBox(-2.5F, -14.176F, -2.857F, 1.0F, 1.5F, 1.5F),
 			PartPose.offsetAndRotation(0.0F, 2.265F, 0.0F, 0.12F, 0.0F, 0.0F));
 	}
 
@@ -123,16 +125,37 @@ public final class KentrosaurusLayer {
 		return parent.addOrReplaceChild("head", CubeListBuilder.create()
 			.texOffs(179, 41).addBox(-2.0F, -3.6F, -4.0F, 4.0F, 4.0F, 5.0F)
 			.texOffs(187, 53).addBox(-1.5F, -2.15F, -7.6F, 3.0F, 2.5F, 4.0F)
-			.texOffs(104, 68).addBox(-1.0F, -1.7F, -9.0F, 2.0F, 2.0F, 2.0F)
-			.texOffs(156, 68).addBox(-2.3F, -2.8F, -2.6F, 1.0F, 1.5F, 1.5F)
-			.texOffs(161, 68).addBox(1.3F, -2.8F, -2.6F, 1.0F, 1.5F, 1.5F),
+			.texOffs(153, 68).addBox(-1.0F, -1.7F, -9.0F, 2.0F, 2.0F, 2.0F)
+			.texOffs(243, 68).addBox(-2.3F, -2.8F, -2.6F, 1.0F, 1.5F, 1.5F)
+			.texOffs(248, 68).addBox(1.3F, -2.8F, -2.6F, 1.0F, 1.5F, 1.5F),
 			PartPose.offsetAndRotation(0.0F, -4.0F, 0.0F, -1.1F, 0.0F, 0.0F));
+	}
+
+	private static PartDefinition head_mouth(PartDefinition parent) {
+		return parent.addOrReplaceChild("head_mouth", CubeListBuilder.create()
+			.texOffs(113, 68).addBox(-0.75F, 0.1F, -7.5F, 1.5F, 0.5F, 3.5F)
+			.texOffs(123, 68).addBox(-0.75F, 0.15F, -3.6F, 1.5F, 0.5F, 3.5F)
+			.texOffs(193, 68).addBox(0.5F, 0.3F, -5.0F, 0.5F, 1.0F, 2.5F)
+			.texOffs(199, 68).addBox(-1.0F, 0.3F, -5.0F, 0.5F, 1.0F, 2.5F),
+			PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
 	}
 
 	private static PartDefinition jaw(PartDefinition parent) {
 		return parent.addOrReplaceChild("jaw", CubeListBuilder.create()
 			.texOffs(112, 41).addBox(-1.25F, 0.05F, -8.0F, 2.5F, 1.5F, 8.0F),
 			PartPose.offsetAndRotation(0.0F, 0.6F, 0.0F, 0.06F, 0.0F, 0.0F));
+	}
+
+	private static PartDefinition jaw_mouth(PartDefinition parent) {
+		return parent.addOrReplaceChild("jaw_mouth", CubeListBuilder.create()
+			.texOffs(133, 68).addBox(-0.75F, -0.2F, -7.5F, 1.5F, 0.5F, 3.5F)
+			.texOffs(143, 68).addBox(-0.75F, -0.2F, -3.6F, 1.5F, 0.5F, 3.5F)
+			.texOffs(38, 68).addBox(-1.0F, -2.962F, -2.419F, 2.0F, 3.5F, 2.5F)
+			.texOffs(161, 68).addBox(-0.5F, -0.85F, -4.96F, 1.0F, 1.0F, 3.0F)
+			.texOffs(217, 68).addBox(-0.5F, -0.5F, -6.72F, 1.0F, 0.5F, 2.0F)
+			.texOffs(205, 68).addBox(0.5F, -0.85F, -5.0F, 0.5F, 1.0F, 2.5F)
+			.texOffs(211, 68).addBox(-1.0F, -0.85F, -5.0F, 0.5F, 1.0F, 2.5F),
+			PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
 	}
 
 	private static PartDefinition tail1(PartDefinition parent) {
@@ -181,9 +204,9 @@ public final class KentrosaurusLayer {
 	private static PartDefinition leg_fr4(PartDefinition parent) {
 		return parent.addOrReplaceChild("leg_fr4", CubeListBuilder.create()
 			.texOffs(133, 41).addBox(-2.5F, -0.05F, -4.608F, 5.0F, 2.0F, 6.5F)
-			.texOffs(166, 68).addBox(-2.151F, 0.35F, -5.408F, 1.0F, 1.5F, 1.0F)
-			.texOffs(170, 68).addBox(-0.5F, 0.35F, -5.408F, 1.0F, 1.5F, 1.0F)
-			.texOffs(174, 68).addBox(1.151F, 0.35F, -5.408F, 1.0F, 1.5F, 1.0F),
+			.texOffs(0, 74).addBox(-2.151F, 0.35F, -5.408F, 1.0F, 1.5F, 1.0F)
+			.texOffs(4, 74).addBox(-0.5F, 0.35F, -5.408F, 1.0F, 1.5F, 1.0F)
+			.texOffs(8, 74).addBox(1.151F, 0.35F, -5.408F, 1.0F, 1.5F, 1.0F),
 			PartPose.offsetAndRotation(0.0F, 2.8F, 0.0F, 0.0F, 0.0F, 0.0F));
 	}
 
@@ -209,9 +232,9 @@ public final class KentrosaurusLayer {
 	private static PartDefinition leg_br4(PartDefinition parent) {
 		return parent.addOrReplaceChild("leg_br4", CubeListBuilder.create()
 			.texOffs(60, 41).addBox(-2.75F, -0.05F, -5.12F, 5.5F, 2.0F, 7.5F)
-			.texOffs(178, 68).addBox(-2.335F, 0.35F, -5.92F, 1.0F, 1.5F, 1.0F)
-			.texOffs(182, 68).addBox(-0.5F, 0.35F, -5.92F, 1.0F, 1.5F, 1.0F)
-			.texOffs(186, 68).addBox(1.335F, 0.35F, -5.92F, 1.0F, 1.5F, 1.0F),
+			.texOffs(12, 74).addBox(-2.335F, 0.35F, -5.92F, 1.0F, 1.5F, 1.0F)
+			.texOffs(16, 74).addBox(-0.5F, 0.35F, -5.92F, 1.0F, 1.5F, 1.0F)
+			.texOffs(20, 74).addBox(1.335F, 0.35F, -5.92F, 1.0F, 1.5F, 1.0F),
 			PartPose.offsetAndRotation(0.0F, 2.8F, 0.0F, -0.0F, 0.0F, 0.0F));
 	}
 
@@ -237,9 +260,9 @@ public final class KentrosaurusLayer {
 	private static PartDefinition leg_fl4(PartDefinition parent) {
 		return parent.addOrReplaceChild("leg_fl4", CubeListBuilder.create()
 			.texOffs(156, 41).addBox(-2.5F, -0.05F, -4.608F, 5.0F, 2.0F, 6.5F)
-			.texOffs(190, 68).addBox(-2.151F, 0.35F, -5.408F, 1.0F, 1.5F, 1.0F)
-			.texOffs(194, 68).addBox(-0.5F, 0.35F, -5.408F, 1.0F, 1.5F, 1.0F)
-			.texOffs(198, 68).addBox(1.151F, 0.35F, -5.408F, 1.0F, 1.5F, 1.0F),
+			.texOffs(24, 74).addBox(-2.151F, 0.35F, -5.408F, 1.0F, 1.5F, 1.0F)
+			.texOffs(28, 74).addBox(-0.5F, 0.35F, -5.408F, 1.0F, 1.5F, 1.0F)
+			.texOffs(32, 74).addBox(1.151F, 0.35F, -5.408F, 1.0F, 1.5F, 1.0F),
 			PartPose.offsetAndRotation(0.0F, 2.8F, 0.0F, 0.0F, 0.0F, 0.0F));
 	}
 
@@ -265,9 +288,9 @@ public final class KentrosaurusLayer {
 	private static PartDefinition leg_bl4(PartDefinition parent) {
 		return parent.addOrReplaceChild("leg_bl4", CubeListBuilder.create()
 			.texOffs(86, 41).addBox(-2.75F, -0.05F, -5.12F, 5.5F, 2.0F, 7.5F)
-			.texOffs(202, 68).addBox(-2.335F, 0.35F, -5.92F, 1.0F, 1.5F, 1.0F)
-			.texOffs(206, 68).addBox(-0.5F, 0.35F, -5.92F, 1.0F, 1.5F, 1.0F)
-			.texOffs(210, 68).addBox(1.335F, 0.35F, -5.92F, 1.0F, 1.5F, 1.0F),
+			.texOffs(36, 74).addBox(-2.335F, 0.35F, -5.92F, 1.0F, 1.5F, 1.0F)
+			.texOffs(40, 74).addBox(-0.5F, 0.35F, -5.92F, 1.0F, 1.5F, 1.0F)
+			.texOffs(44, 74).addBox(1.335F, 0.35F, -5.92F, 1.0F, 1.5F, 1.0F),
 			PartPose.offsetAndRotation(0.0F, 2.8F, 0.0F, -0.0F, 0.0F, 0.0F));
 	}
 

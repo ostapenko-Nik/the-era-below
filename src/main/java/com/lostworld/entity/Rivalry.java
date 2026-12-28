@@ -209,6 +209,8 @@ public final class Rivalry {
 		}
 		Dinosaur best = null;
 		double closest = 1e9;
+		// The own herd is the same whoever stands opposite. Counted once, and only if there is somebody to weigh it against.
+		double own = -1;
 		for (Dinosaur other : self.level().getEntitiesOfClass(Dinosaur.class, self.getBoundingBox().inflate(SIGHT, 14, SIGHT), one -> one != self && one.isAlive() && !one.frozen() && !(one instanceof Boss) && !one.isVehicle())) {
 			if (!self.canAttack(other)) {
 				continue;
@@ -220,12 +222,16 @@ public final class Rivalry {
 			if (!prey && !rival && !equal) {
 				continue;
 			}
-			// Hunters pick off one animal, so its herd counts for less than it would in open battle.
-			if (!equal && side(1) < other.rivalry().side(0.3) * (prey ? 0.7 : 0.9)) {
+			double distance = self.distanceTo(other) * (prey ? 0.6 : 1);
+			if (distance >= closest) {
 				continue;
 			}
-			double distance = self.distanceTo(other) * (prey ? 0.6 : 1);
-			if (distance < closest && self.getSensing().hasLineOfSight(other)) {
+			own = own < 0 ? side(1) : own;
+			// Hunters pick off one animal, so its herd counts for less than it would in open battle.
+			if (!equal && own < other.rivalry().side(0.3) * (prey ? 0.7 : 0.9)) {
+				continue;
+			}
+			if (self.getSensing().hasLineOfSight(other)) {
 				closest = distance;
 				best = other;
 			}

@@ -18,7 +18,9 @@ public final class TroodonLayer {
 		PartDefinition neck1 = neck1(body);
 		PartDefinition neck2 = neck2(neck1);
 		PartDefinition head = head(neck2);
+		PartDefinition head_mouth = head_mouth(head);
 		PartDefinition jaw = jaw(head);
+		PartDefinition jaw_mouth = jaw_mouth(jaw);
 		PartDefinition tail1 = tail1(body);
 		PartDefinition tail2 = tail2(tail1);
 		PartDefinition tail3 = tail3(tail2);
@@ -62,25 +64,40 @@ public final class TroodonLayer {
 			.texOffs(0, 43).addBox(-2.25F, -4.16F, -2.97F, 4.5F, 4.0F, 5.5F)
 			.texOffs(39, 43).addBox(-1.75F, -4.9F, -2.7F, 3.5F, 5.0F, 4.5F)
 			.texOffs(20, 43).addBox(-1.5F, -3.131F, -9.1F, 3.0F, 3.0F, 6.5F)
-			.texOffs(61, 53).addBox(-1.0F, -0.2F, -8.7F, 2.0F, 1.0F, 5.0F)
-			.texOffs(90, 61).addBox(0.38F, -1.8F, -8.1F, 1.0F, 1.0F, 1.5F)
-			.texOffs(95, 61).addBox(-1.38F, -1.8F, -8.1F, 1.0F, 1.0F, 1.5F)
-			.texOffs(75, 53).addBox(-0.75F, -0.45F, -8.1F, 1.5F, 0.5F, 5.5F)
-			.texOffs(100, 61).addBox(-2.6F, -3.744F, -2.376F, 1.0F, 1.5F, 1.5F)
-			.texOffs(105, 61).addBox(1.6F, -3.744F, -2.376F, 1.0F, 1.5F, 1.5F)
-			.texOffs(109, 53).addBox(1.012F, -4.704F, -3.024F, 1.5F, 1.5F, 2.5F)
-			.texOffs(117, 53).addBox(-2.512F, -4.704F, -3.024F, 1.5F, 1.5F, 2.5F)
-			.texOffs(42, 61).addBox(1.75F, -4.1F, -3.4F, 1.0F, 2.0F, 2.0F)
-			.texOffs(48, 61).addBox(-2.75F, -4.1F, -3.4F, 1.0F, 2.0F, 2.0F),
+			.texOffs(56, 53).addBox(-1.0F, -0.2F, -8.7F, 2.0F, 1.0F, 5.0F)
+			.texOffs(17, 65).addBox(1.1F, -2.471F, -8.4F, 0.5F, 1.0F, 1.0F)
+			.texOffs(20, 65).addBox(-1.6F, -2.471F, -8.4F, 0.5F, 1.0F, 1.0F)
+			.texOffs(7, 65).addBox(-2.6F, -3.744F, -2.376F, 1.0F, 1.5F, 1.5F)
+			.texOffs(12, 65).addBox(1.6F, -3.744F, -2.376F, 1.0F, 1.5F, 1.5F)
+			.texOffs(20, 61).addBox(1.012F, -4.704F, -3.024F, 1.5F, 1.5F, 2.5F)
+			.texOffs(28, 61).addBox(-2.512F, -4.704F, -3.024F, 1.5F, 1.5F, 2.5F)
+			.texOffs(78, 61).addBox(1.75F, -4.1F, -3.4F, 1.0F, 2.0F, 2.0F)
+			.texOffs(84, 61).addBox(-2.75F, -4.1F, -3.4F, 1.0F, 2.0F, 2.0F),
 			PartPose.offsetAndRotation(0.0F, -4.0F, 0.0F, -0.3F, 0.0F, 0.0F));
+	}
+
+	private static PartDefinition head_mouth(PartDefinition parent) {
+		return parent.addOrReplaceChild("head_mouth", CubeListBuilder.create()
+			.texOffs(70, 53).addBox(-1.0F, -0.381F, -8.0F, 2.0F, 0.5F, 5.0F)
+			.texOffs(0, 61).addBox(-1.0F, -0.15F, -2.6F, 2.0F, 0.5F, 3.0F),
+			PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
 	}
 
 	private static PartDefinition jaw(PartDefinition parent) {
 		return parent.addOrReplaceChild("jaw", CubeListBuilder.create()
 			.texOffs(36, 32).addBox(-1.5F, 0.59F, -9.5F, 3.0F, 1.5F, 9.0F)
-			.texOffs(31, 53).addBox(-0.75F, -0.15F, -9.1F, 1.5F, 0.5F, 6.5F)
-			.texOffs(89, 53).addBox(-0.75F, -0.4F, -9.1F, 1.5F, 1.0F, 4.5F),
+			.texOffs(98, 53).addBox(-0.75F, -0.4F, -9.1F, 1.5F, 1.0F, 4.5F),
 			PartPose.offsetAndRotation(0.0F, 0.2F, 1.0F, 0.14F, 0.0F, 0.0F));
+	}
+
+	private static PartDefinition jaw_mouth(PartDefinition parent) {
+		return parent.addOrReplaceChild("jaw_mouth", CubeListBuilder.create()
+			.texOffs(84, 53).addBox(-1.0F, 0.34F, -9.0F, 2.0F, 0.5F, 5.0F)
+			.texOffs(10, 61).addBox(-1.0F, 0.34F, -3.6F, 2.0F, 0.5F, 3.0F)
+			.texOffs(31, 53).addBox(-1.25F, -2.996F, -2.938F, 2.5F, 4.0F, 3.0F)
+			.texOffs(110, 53).addBox(-0.75F, -0.31F, -5.89F, 1.5F, 1.0F, 3.5F)
+			.texOffs(0, 65).addBox(-0.5F, 0.04F, -7.98F, 1.0F, 0.5F, 2.5F),
+			PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
 	}
 
 	private static PartDefinition tail1(PartDefinition parent) {
@@ -111,16 +128,16 @@ public final class TroodonLayer {
 	private static PartDefinition arm_r1(PartDefinition parent) {
 		return parent.addOrReplaceChild("arm_r1", CubeListBuilder.create()
 			.texOffs(19, 53).addBox(-0.75F, -1.0F, -0.75F, 1.5F, 6.0F, 1.5F)
-			.texOffs(47, 53).addBox(-0.25F, -0.2F, 0.4F, 0.5F, 4.0F, 3.0F),
+			.texOffs(42, 53).addBox(-0.25F, -0.2F, 0.4F, 0.5F, 4.0F, 3.0F),
 			PartPose.offsetAndRotation(-2.7F, -2.57F, -7.0F, 0.5F, 0.0F, 0.0F));
 	}
 
 	private static PartDefinition arm_r2(PartDefinition parent) {
 		return parent.addOrReplaceChild("arm_r2", CubeListBuilder.create()
-			.texOffs(101, 53).addBox(-0.5F, 0.0F, -0.5F, 1.0F, 4.0F, 1.0F)
-			.texOffs(66, 61).addBox(-0.99F, 3.75F, -0.6F, 1.0F, 2.5F, 1.0F)
-			.texOffs(70, 61).addBox(-0.5F, 3.75F, -0.6F, 1.0F, 2.5F, 1.0F)
-			.texOffs(74, 61).addBox(-0.01F, 3.75F, -0.6F, 1.0F, 2.5F, 1.0F)
+			.texOffs(120, 53).addBox(-0.5F, 0.0F, -0.5F, 1.0F, 4.0F, 1.0F)
+			.texOffs(102, 61).addBox(-0.99F, 3.75F, -0.6F, 1.0F, 2.5F, 1.0F)
+			.texOffs(106, 61).addBox(-0.5F, 3.75F, -0.6F, 1.0F, 2.5F, 1.0F)
+			.texOffs(110, 61).addBox(-0.01F, 3.75F, -0.6F, 1.0F, 2.5F, 1.0F)
 			.texOffs(96, 32).addBox(-0.25F, -0.5F, -0.3F, 0.5F, 6.0F, 4.5F),
 			PartPose.offsetAndRotation(0.0F, 5.0F, 0.0F, -1.25F, 0.0F, 0.0F));
 	}
@@ -147,26 +164,26 @@ public final class TroodonLayer {
 	private static PartDefinition leg_r4(PartDefinition parent) {
 		return parent.addOrReplaceChild("leg_r4", CubeListBuilder.create()
 			.texOffs(103, 43).addBox(-2.0F, -0.05F, -3.68F, 4.0F, 2.0F, 5.5F)
-			.texOffs(0, 61).addBox(-1.819F, 0.35F, -6.18F, 1.0F, 1.5F, 2.5F)
-			.texOffs(7, 61).addBox(-0.5F, 0.35F, -6.18F, 1.0F, 1.5F, 2.5F)
-			.texOffs(14, 61).addBox(0.819F, 0.35F, -6.18F, 1.0F, 1.5F, 2.5F)
-			.texOffs(54, 61).addBox(1.0F, -2.15F, -3.3F, 1.0F, 1.5F, 2.0F),
+			.texOffs(36, 61).addBox(-1.819F, 0.35F, -6.18F, 1.0F, 1.5F, 2.5F)
+			.texOffs(43, 61).addBox(-0.5F, 0.35F, -6.18F, 1.0F, 1.5F, 2.5F)
+			.texOffs(50, 61).addBox(0.819F, 0.35F, -6.18F, 1.0F, 1.5F, 2.5F)
+			.texOffs(90, 61).addBox(1.0F, -2.15F, -3.3F, 1.0F, 1.5F, 2.0F),
 			PartPose.offsetAndRotation(0.0F, 7.0F, 0.0F, 0.34F, 0.0F, 0.0F));
 	}
 
 	private static PartDefinition arm_l1(PartDefinition parent) {
 		return parent.addOrReplaceChild("arm_l1", CubeListBuilder.create()
 			.texOffs(25, 53).addBox(-0.75F, -1.0F, -0.75F, 1.5F, 6.0F, 1.5F)
-			.texOffs(54, 53).addBox(-0.25F, -0.2F, 0.4F, 0.5F, 4.0F, 3.0F),
+			.texOffs(49, 53).addBox(-0.25F, -0.2F, 0.4F, 0.5F, 4.0F, 3.0F),
 			PartPose.offsetAndRotation(2.7F, -2.57F, -7.0F, 0.5F, 0.0F, 0.0F));
 	}
 
 	private static PartDefinition arm_l2(PartDefinition parent) {
 		return parent.addOrReplaceChild("arm_l2", CubeListBuilder.create()
-			.texOffs(105, 53).addBox(-0.5F, 0.0F, -0.5F, 1.0F, 4.0F, 1.0F)
-			.texOffs(78, 61).addBox(-0.99F, 3.75F, -0.6F, 1.0F, 2.5F, 1.0F)
-			.texOffs(82, 61).addBox(-0.5F, 3.75F, -0.6F, 1.0F, 2.5F, 1.0F)
-			.texOffs(86, 61).addBox(-0.01F, 3.75F, -0.6F, 1.0F, 2.5F, 1.0F)
+			.texOffs(124, 53).addBox(-0.5F, 0.0F, -0.5F, 1.0F, 4.0F, 1.0F)
+			.texOffs(114, 61).addBox(-0.99F, 3.75F, -0.6F, 1.0F, 2.5F, 1.0F)
+			.texOffs(118, 61).addBox(-0.5F, 3.75F, -0.6F, 1.0F, 2.5F, 1.0F)
+			.texOffs(122, 61).addBox(-0.01F, 3.75F, -0.6F, 1.0F, 2.5F, 1.0F)
 			.texOffs(106, 32).addBox(-0.25F, -0.5F, -0.3F, 0.5F, 6.0F, 4.5F),
 			PartPose.offsetAndRotation(0.0F, 5.0F, 0.0F, -1.25F, 0.0F, 0.0F));
 	}
@@ -193,10 +210,10 @@ public final class TroodonLayer {
 	private static PartDefinition leg_l4(PartDefinition parent) {
 		return parent.addOrReplaceChild("leg_l4", CubeListBuilder.create()
 			.texOffs(0, 53).addBox(-2.0F, -0.05F, -3.68F, 4.0F, 2.0F, 5.5F)
-			.texOffs(21, 61).addBox(-1.819F, 0.35F, -6.18F, 1.0F, 1.5F, 2.5F)
-			.texOffs(28, 61).addBox(-0.5F, 0.35F, -6.18F, 1.0F, 1.5F, 2.5F)
-			.texOffs(35, 61).addBox(0.819F, 0.35F, -6.18F, 1.0F, 1.5F, 2.5F)
-			.texOffs(60, 61).addBox(-2.0F, -2.15F, -3.3F, 1.0F, 1.5F, 2.0F),
+			.texOffs(57, 61).addBox(-1.819F, 0.35F, -6.18F, 1.0F, 1.5F, 2.5F)
+			.texOffs(64, 61).addBox(-0.5F, 0.35F, -6.18F, 1.0F, 1.5F, 2.5F)
+			.texOffs(71, 61).addBox(0.819F, 0.35F, -6.18F, 1.0F, 1.5F, 2.5F)
+			.texOffs(96, 61).addBox(-2.0F, -2.15F, -3.3F, 1.0F, 1.5F, 2.0F),
 			PartPose.offsetAndRotation(0.0F, 7.0F, 0.0F, 0.34F, 0.0F, 0.0F));
 	}
 }

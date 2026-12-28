@@ -22,7 +22,9 @@ public final class DiplodocusLayer {
 		PartDefinition neck5 = neck5(neck4);
 		PartDefinition neck6 = neck6(neck5);
 		PartDefinition head = head(neck6);
+		PartDefinition head_mouth = head_mouth(head);
 		PartDefinition jaw = jaw(head);
+		PartDefinition jaw_mouth = jaw_mouth(jaw);
 		PartDefinition tail1 = tail1(body);
 		PartDefinition tail2 = tail2(tail1);
 		PartDefinition tail3 = tail3(tail2);
@@ -61,12 +63,12 @@ public final class DiplodocusLayer {
 			.texOffs(72, 85).addBox(-2.5F, -11.808F, -3.06F, 5.0F, 2.5F, 6.5F)
 			.texOffs(95, 85).addBox(-2.25F, -11.187F, 3.06F, 4.5F, 2.5F, 6.5F)
 			.texOffs(138, 85).addBox(-2.0F, -10.02F, 9.18F, 4.0F, 2.0F, 6.5F)
-			.texOffs(244, 85).addBox(-0.5F, -10.483F, -14.0F, 1.0F, 2.5F, 2.0F)
-			.texOffs(250, 85).addBox(-0.5F, -11.85F, -9.0F, 1.0F, 2.5F, 2.0F)
-			.texOffs(0, 95).addBox(-0.5F, -12.6F, -4.0F, 1.0F, 2.5F, 2.0F)
-			.texOffs(6, 95).addBox(-0.5F, -13.35F, 1.0F, 1.0F, 2.5F, 2.0F)
-			.texOffs(12, 95).addBox(-0.5F, -12.767F, 6.0F, 1.0F, 2.5F, 2.0F)
-			.texOffs(18, 95).addBox(-0.5F, -12.267F, 11.0F, 1.0F, 2.5F, 2.0F),
+			.texOffs(70, 95).addBox(-0.5F, -10.483F, -14.0F, 1.0F, 2.5F, 2.0F)
+			.texOffs(76, 95).addBox(-0.5F, -11.85F, -9.0F, 1.0F, 2.5F, 2.0F)
+			.texOffs(82, 95).addBox(-0.5F, -12.6F, -4.0F, 1.0F, 2.5F, 2.0F)
+			.texOffs(88, 95).addBox(-0.5F, -13.35F, 1.0F, 1.0F, 2.5F, 2.0F)
+			.texOffs(94, 95).addBox(-0.5F, -12.767F, 6.0F, 1.0F, 2.5F, 2.0F)
+			.texOffs(100, 95).addBox(-0.5F, -12.267F, 11.0F, 1.0F, 2.5F, 2.0F),
 			PartPose.offsetAndRotation(0.0F, -4.767F, 0.0F, 0.05F, 0.0F, 0.0F));
 	}
 
@@ -110,12 +112,23 @@ public final class DiplodocusLayer {
 		return parent.addOrReplaceChild("head", CubeListBuilder.create()
 			.texOffs(28, 85).addBox(-2.25F, -4.0F, -4.6F, 4.5F, 4.0F, 6.0F)
 			.texOffs(159, 85).addBox(-2.0F, -2.7F, -9.4F, 4.0F, 3.0F, 5.5F)
-			.texOffs(232, 85).addBox(-1.25F, -4.5F, -4.0F, 2.5F, 1.0F, 3.5F)
-			.texOffs(48, 95).addBox(-2.6F, -3.4F, -2.6F, 1.0F, 1.5F, 1.5F)
-			.texOffs(53, 95).addBox(1.6F, -3.4F, -2.6F, 1.0F, 1.5F, 1.5F)
-			.texOffs(122, 95).addBox(0.4F, -2.9F, -7.4F, 1.0F, 0.5F, 1.0F)
-			.texOffs(126, 95).addBox(-1.4F, -2.9F, -7.4F, 1.0F, 0.5F, 1.0F),
+			.texOffs(26, 95).addBox(-1.25F, -4.5F, -4.0F, 2.5F, 1.0F, 3.5F)
+			.texOffs(171, 95).addBox(-2.6F, -3.4F, -2.6F, 1.0F, 1.5F, 1.5F)
+			.texOffs(176, 95).addBox(1.6F, -3.4F, -2.6F, 1.0F, 1.5F, 1.5F)
+			.texOffs(7, 100).addBox(0.4F, -2.8F, -7.4F, 1.0F, 0.5F, 1.0F)
+			.texOffs(11, 100).addBox(-1.4F, -2.8F, -7.4F, 1.0F, 0.5F, 1.0F),
 			PartPose.offsetAndRotation(0.0F, -8.0F, 0.0F, -1.35F, 0.0F, 0.0F));
+	}
+
+	private static PartDefinition head_mouth(PartDefinition parent) {
+		return parent.addOrReplaceChild("head_mouth", CubeListBuilder.create()
+			.texOffs(106, 95).addBox(-1.25F, 0.05F, -8.3F, 2.5F, 0.5F, 3.5F)
+			.texOffs(15, 100).addBox(-1.25F, 0.05F, -4.6F, 2.5F, 0.5F, 0.5F)
+			.texOffs(0, 95).addBox(-1.25F, -0.25F, -3.9F, 2.5F, 0.5F, 4.0F)
+			.texOffs(38, 95).addBox(1.0F, 0.2F, -8.2F, 0.5F, 1.0F, 3.5F)
+			.texOffs(46, 95).addBox(-1.5F, 0.2F, -8.2F, 0.5F, 1.0F, 3.5F)
+			.texOffs(245, 95).addBox(-1.5F, 0.2F, -8.5F, 3.0F, 1.0F, 0.5F),
+			PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
 	}
 
 	private static PartDefinition jaw(PartDefinition parent) {
@@ -124,19 +137,33 @@ public final class DiplodocusLayer {
 			PartPose.offsetAndRotation(0.0F, 0.4F, 0.0F, 0.06F, 0.0F, 0.0F));
 	}
 
+	private static PartDefinition jaw_mouth(PartDefinition parent) {
+		return parent.addOrReplaceChild("jaw_mouth", CubeListBuilder.create()
+			.texOffs(118, 95).addBox(-1.25F, -0.2F, -8.3F, 2.5F, 0.5F, 3.5F)
+			.texOffs(21, 100).addBox(-1.25F, -0.2F, -4.6F, 2.5F, 0.5F, 0.5F)
+			.texOffs(13, 95).addBox(-1.25F, -0.2F, -3.9F, 2.5F, 0.5F, 4.0F)
+			.texOffs(232, 85).addBox(-1.5F, -3.464F, -2.822F, 3.0F, 4.0F, 3.0F)
+			.texOffs(130, 95).addBox(-1.0F, -0.85F, -5.456F, 2.0F, 1.0F, 3.0F)
+			.texOffs(164, 95).addBox(-0.75F, -0.5F, -7.392F, 1.5F, 0.5F, 2.0F)
+			.texOffs(54, 95).addBox(1.0F, -0.85F, -8.2F, 0.5F, 1.0F, 3.5F)
+			.texOffs(62, 95).addBox(-1.5F, -0.85F, -8.2F, 0.5F, 1.0F, 3.5F)
+			.texOffs(0, 100).addBox(-1.5F, -0.85F, -8.5F, 3.0F, 1.0F, 0.5F),
+			PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+	}
+
 	private static PartDefinition tail1(PartDefinition parent) {
 		return parent.addOrReplaceChild("tail1", CubeListBuilder.create()
 			.texOffs(35, 27).addBox(-3.75F, -4.5F, -1.0F, 7.5F, 9.0F, 13.0F)
-			.texOffs(24, 95).addBox(-0.5F, -6.84F, 2.0F, 1.0F, 2.0F, 2.0F)
-			.texOffs(30, 95).addBox(-0.5F, -6.44F, 7.0F, 1.0F, 2.0F, 2.0F),
+			.texOffs(140, 95).addBox(-0.5F, -6.84F, 2.0F, 1.0F, 2.0F, 2.0F)
+			.texOffs(146, 95).addBox(-0.5F, -6.44F, 7.0F, 1.0F, 2.0F, 2.0F),
 			PartPose.offsetAndRotation(0.0F, -3.0F, 16.0F, -0.21F, 0.0F, 0.0F));
 	}
 
 	private static PartDefinition tail2(PartDefinition parent) {
 		return parent.addOrReplaceChild("tail2", CubeListBuilder.create()
 			.texOffs(142, 27).addBox(-3.0F, -3.75F, -1.0F, 6.0F, 7.5F, 13.0F)
-			.texOffs(36, 95).addBox(-0.5F, -5.44F, 2.0F, 1.0F, 2.0F, 2.0F)
-			.texOffs(42, 95).addBox(-0.5F, -5.04F, 7.0F, 1.0F, 2.0F, 2.0F),
+			.texOffs(152, 95).addBox(-0.5F, -5.44F, 2.0F, 1.0F, 2.0F, 2.0F)
+			.texOffs(158, 95).addBox(-0.5F, -5.04F, 7.0F, 1.0F, 2.0F, 2.0F),
 			PartPose.offsetAndRotation(0.0F, 0.0F, 12.0F, 0.04F, 0.0F, 0.0F));
 	}
 
@@ -198,10 +225,10 @@ public final class DiplodocusLayer {
 	private static PartDefinition leg_fr4(PartDefinition parent) {
 		return parent.addOrReplaceChild("leg_fr4", CubeListBuilder.create()
 			.texOffs(224, 70).addBox(-3.0F, -0.05F, -5.472F, 6.0F, 2.0F, 8.0F)
-			.texOffs(58, 95).addBox(-2.706F, 0.35F, -6.272F, 1.0F, 1.5F, 1.0F)
-			.texOffs(62, 95).addBox(-1.235F, 0.35F, -6.272F, 1.0F, 1.5F, 1.0F)
-			.texOffs(66, 95).addBox(0.235F, 0.35F, -6.272F, 1.0F, 1.5F, 1.0F)
-			.texOffs(70, 95).addBox(1.706F, 0.35F, -6.272F, 1.0F, 1.5F, 1.0F),
+			.texOffs(181, 95).addBox(-2.706F, 0.35F, -6.272F, 1.0F, 1.5F, 1.0F)
+			.texOffs(185, 95).addBox(-1.235F, 0.35F, -6.272F, 1.0F, 1.5F, 1.0F)
+			.texOffs(189, 95).addBox(0.235F, 0.35F, -6.272F, 1.0F, 1.5F, 1.0F)
+			.texOffs(193, 95).addBox(1.706F, 0.35F, -6.272F, 1.0F, 1.5F, 1.0F),
 			PartPose.offsetAndRotation(0.0F, 3.5F, 0.0F, 0.0F, 0.0F, 0.0F));
 	}
 
@@ -227,10 +254,10 @@ public final class DiplodocusLayer {
 	private static PartDefinition leg_br4(PartDefinition parent) {
 		return parent.addOrReplaceChild("leg_br4", CubeListBuilder.create()
 			.texOffs(139, 70).addBox(-3.25F, -0.05F, -6.08F, 6.5F, 2.0F, 8.5F)
-			.texOffs(74, 95).addBox(-2.951F, 0.35F, -6.88F, 1.0F, 1.5F, 1.0F)
-			.texOffs(78, 95).addBox(-1.317F, 0.35F, -6.88F, 1.0F, 1.5F, 1.0F)
-			.texOffs(82, 95).addBox(0.317F, 0.35F, -6.88F, 1.0F, 1.5F, 1.0F)
-			.texOffs(86, 95).addBox(1.951F, 0.35F, -6.88F, 1.0F, 1.5F, 1.0F),
+			.texOffs(197, 95).addBox(-2.951F, 0.35F, -6.88F, 1.0F, 1.5F, 1.0F)
+			.texOffs(201, 95).addBox(-1.317F, 0.35F, -6.88F, 1.0F, 1.5F, 1.0F)
+			.texOffs(205, 95).addBox(0.317F, 0.35F, -6.88F, 1.0F, 1.5F, 1.0F)
+			.texOffs(209, 95).addBox(1.951F, 0.35F, -6.88F, 1.0F, 1.5F, 1.0F),
 			PartPose.offsetAndRotation(0.0F, 3.5F, 0.0F, -0.0F, 0.0F, 0.0F));
 	}
 
@@ -256,10 +283,10 @@ public final class DiplodocusLayer {
 	private static PartDefinition leg_fl4(PartDefinition parent) {
 		return parent.addOrReplaceChild("leg_fl4", CubeListBuilder.create()
 			.texOffs(0, 85).addBox(-3.0F, -0.05F, -5.472F, 6.0F, 2.0F, 8.0F)
-			.texOffs(90, 95).addBox(-2.706F, 0.35F, -6.272F, 1.0F, 1.5F, 1.0F)
-			.texOffs(94, 95).addBox(-1.235F, 0.35F, -6.272F, 1.0F, 1.5F, 1.0F)
-			.texOffs(98, 95).addBox(0.235F, 0.35F, -6.272F, 1.0F, 1.5F, 1.0F)
-			.texOffs(102, 95).addBox(1.706F, 0.35F, -6.272F, 1.0F, 1.5F, 1.0F),
+			.texOffs(213, 95).addBox(-2.706F, 0.35F, -6.272F, 1.0F, 1.5F, 1.0F)
+			.texOffs(217, 95).addBox(-1.235F, 0.35F, -6.272F, 1.0F, 1.5F, 1.0F)
+			.texOffs(221, 95).addBox(0.235F, 0.35F, -6.272F, 1.0F, 1.5F, 1.0F)
+			.texOffs(225, 95).addBox(1.706F, 0.35F, -6.272F, 1.0F, 1.5F, 1.0F),
 			PartPose.offsetAndRotation(0.0F, 3.5F, 0.0F, 0.0F, 0.0F, 0.0F));
 	}
 
@@ -285,10 +312,10 @@ public final class DiplodocusLayer {
 	private static PartDefinition leg_bl4(PartDefinition parent) {
 		return parent.addOrReplaceChild("leg_bl4", CubeListBuilder.create()
 			.texOffs(169, 70).addBox(-3.25F, -0.05F, -6.08F, 6.5F, 2.0F, 8.5F)
-			.texOffs(106, 95).addBox(-2.951F, 0.35F, -6.88F, 1.0F, 1.5F, 1.0F)
-			.texOffs(110, 95).addBox(-1.317F, 0.35F, -6.88F, 1.0F, 1.5F, 1.0F)
-			.texOffs(114, 95).addBox(0.317F, 0.35F, -6.88F, 1.0F, 1.5F, 1.0F)
-			.texOffs(118, 95).addBox(1.951F, 0.35F, -6.88F, 1.0F, 1.5F, 1.0F),
+			.texOffs(229, 95).addBox(-2.951F, 0.35F, -6.88F, 1.0F, 1.5F, 1.0F)
+			.texOffs(233, 95).addBox(-1.317F, 0.35F, -6.88F, 1.0F, 1.5F, 1.0F)
+			.texOffs(237, 95).addBox(0.317F, 0.35F, -6.88F, 1.0F, 1.5F, 1.0F)
+			.texOffs(241, 95).addBox(1.951F, 0.35F, -6.88F, 1.0F, 1.5F, 1.0F),
 			PartPose.offsetAndRotation(0.0F, 3.5F, 0.0F, -0.0F, 0.0F, 0.0F));
 	}
 }

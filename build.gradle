@@ -39,6 +39,10 @@ loom {
             vmArg "-Dshots.seed=${findProperty('shotsSeed') ?: 20090701}"
             vmArg "-Dshots.x=${findProperty('shotsX') ?: 0}"
             vmArg "-Dshots.z=${findProperty('shotsZ') ?: 0}"
+            // -Pjfr=file.jfr records a profile of the whole run.
+            if (findProperty('jfr')) {
+                vmArg "-XX:StartFlightRecording=filename=${findProperty('jfr')},settings=profile,dumponexit=true"
+            }
             programArgs '--width', findProperty('shotsW') ?: '1280', '--height', findProperty('shotsH') ?: '720'
         }
     }
@@ -69,6 +73,11 @@ processResources {
 afterEvaluate {
     sourceSets.shots.compileClasspath += sourceSets.client.compileClasspath
     sourceSets.shots.runtimeClasspath += sourceSets.client.runtimeClasspath
+}
+
+jar {
+    // The licence asks to go along with every copy.
+    from('LICENSE') { rename { "${it}_${base.archivesName.get()}" } }
 }
 
 tasks.withType(JavaCompile).configureEach { it.options.release = 21 }

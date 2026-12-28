@@ -175,7 +175,7 @@ final class Camp {
 		int r = (int) Math.ceil(radius + 1);
 		for (int a = -r; a <= r; a++) {
 			for (int c = -r; c <= r; c++) {
-				double d = Math.hypot(a, c) + 1.3 * (rand(a, 1, c) - 0.5);
+				double d = Noise.hypot(a, c) + 1.3 * (rand(a, 1, c) - 0.5);
 				if (d > radius) {
 					continue;
 				}

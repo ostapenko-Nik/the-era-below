@@ -18,7 +18,9 @@ public final class ArchaeopteryxLayer {
 		PartDefinition neck1 = neck1(body);
 		PartDefinition neck2 = neck2(neck1);
 		PartDefinition head = head(neck2);
+		PartDefinition head_mouth = head_mouth(head);
 		PartDefinition jaw = jaw(head);
+		PartDefinition jaw_mouth = jaw_mouth(jaw);
 		PartDefinition tail1 = tail1(body);
 		PartDefinition tail2 = tail2(tail1);
 		PartDefinition tail3 = tail3(tail2);
@@ -60,23 +62,38 @@ public final class ArchaeopteryxLayer {
 			.texOffs(98, 31).addBox(-2.0F, -3.3F, -2.53F, 4.0F, 3.0F, 4.5F)
 			.texOffs(0, 41).addBox(-1.5F, -4.0F, -2.3F, 3.0F, 4.0F, 4.0F)
 			.texOffs(38, 41).addBox(-1.0F, -2.178F, -7.3F, 2.0F, 2.0F, 5.0F)
-			.texOffs(114, 41).addBox(-0.75F, -0.3F, -6.9F, 1.5F, 1.0F, 4.0F)
-			.texOffs(107, 49).addBox(0.08F, -1.3F, -6.3F, 1.0F, 1.0F, 1.5F)
-			.texOffs(112, 49).addBox(-1.08F, -1.3F, -6.3F, 1.0F, 1.0F, 1.5F)
-			.texOffs(0, 49).addBox(-0.5F, -0.45F, -6.3F, 1.0F, 0.5F, 4.0F)
-			.texOffs(117, 49).addBox(-2.2F, -3.12F, -2.024F, 1.0F, 1.5F, 1.5F)
-			.texOffs(122, 49).addBox(1.2F, -3.12F, -2.024F, 1.0F, 1.5F, 1.5F)
-			.texOffs(19, 49).addBox(0.836F, -3.92F, -2.576F, 1.0F, 1.5F, 2.5F)
-			.texOffs(26, 49).addBox(-1.836F, -3.92F, -2.576F, 1.0F, 1.5F, 2.5F),
+			.texOffs(110, 41).addBox(-0.75F, -0.3F, -6.9F, 1.5F, 1.0F, 4.0F)
+			.texOffs(27, 53).addBox(0.6F, -1.738F, -6.6F, 0.5F, 1.0F, 1.0F)
+			.texOffs(30, 53).addBox(-1.1F, -1.738F, -6.6F, 0.5F, 1.0F, 1.0F)
+			.texOffs(12, 53).addBox(-2.2F, -3.12F, -2.024F, 1.0F, 1.5F, 1.5F)
+			.texOffs(17, 53).addBox(1.2F, -3.12F, -2.024F, 1.0F, 1.5F, 1.5F)
+			.texOffs(51, 49).addBox(0.836F, -3.92F, -2.576F, 1.0F, 1.5F, 2.5F)
+			.texOffs(58, 49).addBox(-1.836F, -3.92F, -2.576F, 1.0F, 1.5F, 2.5F),
 			PartPose.offsetAndRotation(0.0F, -3.0F, 0.0F, -0.2F, 0.0F, 0.0F));
+	}
+
+	private static PartDefinition head_mouth(PartDefinition parent) {
+		return parent.addOrReplaceChild("head_mouth", CubeListBuilder.create()
+			.texOffs(0, 49).addBox(-0.5F, -0.428F, -6.2F, 1.0F, 0.5F, 3.5F)
+			.texOffs(27, 49).addBox(-0.5F, -0.25F, -2.3F, 1.0F, 0.5F, 3.0F),
+			PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
 	}
 
 	private static PartDefinition jaw(PartDefinition parent) {
 		return parent.addOrReplaceChild("jaw", CubeListBuilder.create()
 			.texOffs(37, 31).addBox(-1.0F, 0.858F, -7.7F, 2.0F, 1.0F, 7.5F)
-			.texOffs(90, 41).addBox(-0.5F, -0.15F, -7.3F, 1.0F, 0.5F, 5.0F)
-			.texOffs(10, 49).addBox(-0.5F, -0.05F, -7.3F, 1.0F, 0.5F, 3.5F),
+			.texOffs(9, 49).addBox(-0.5F, -0.05F, -7.3F, 1.0F, 0.5F, 3.5F),
 			PartPose.offsetAndRotation(0.0F, 0.2F, 1.0F, 0.14F, 0.0F, 0.0F));
+	}
+
+	private static PartDefinition jaw_mouth(PartDefinition parent) {
+		return parent.addOrReplaceChild("jaw_mouth", CubeListBuilder.create()
+			.texOffs(18, 49).addBox(-0.5F, 0.608F, -7.2F, 1.0F, 0.5F, 3.5F)
+			.texOffs(35, 49).addBox(-0.5F, 0.608F, -3.3F, 1.0F, 0.5F, 3.0F)
+			.texOffs(90, 41).addBox(-0.75F, -2.154F, -2.419F, 1.5F, 3.5F, 2.5F)
+			.texOffs(43, 49).addBox(-0.5F, -0.042F, -4.774F, 1.0F, 1.0F, 3.0F)
+			.texOffs(22, 53).addBox(-0.25F, 0.308F, -6.468F, 0.5F, 0.5F, 2.0F),
+			PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
 	}
 
 	private static PartDefinition tail1(PartDefinition parent) {
@@ -108,10 +125,10 @@ public final class ArchaeopteryxLayer {
 
 	private static PartDefinition arm_r2(PartDefinition parent) {
 		return parent.addOrReplaceChild("arm_r2", CubeListBuilder.create()
-			.texOffs(75, 49).addBox(-0.5F, 0.0F, -0.5F, 1.0F, 3.0F, 1.0F)
-			.texOffs(79, 49).addBox(-0.955F, 2.95F, -0.6F, 1.0F, 2.5F, 1.0F)
-			.texOffs(83, 49).addBox(-0.5F, 2.95F, -0.6F, 1.0F, 2.5F, 1.0F)
-			.texOffs(87, 49).addBox(-0.045F, 2.95F, -0.6F, 1.0F, 2.5F, 1.0F)
+			.texOffs(107, 49).addBox(-0.5F, 0.0F, -0.5F, 1.0F, 3.0F, 1.0F)
+			.texOffs(111, 49).addBox(-0.955F, 2.95F, -0.6F, 1.0F, 2.5F, 1.0F)
+			.texOffs(115, 49).addBox(-0.5F, 2.95F, -0.6F, 1.0F, 2.5F, 1.0F)
+			.texOffs(119, 49).addBox(-0.045F, 2.95F, -0.6F, 1.0F, 2.5F, 1.0F)
 			.texOffs(35, 0).addBox(-0.25F, -0.5F, -0.3F, 0.5F, 6.5F, 9.5F),
 			PartPose.offsetAndRotation(0.0F, 4.0F, 0.0F, -1.0F, 0.0F, 0.0F));
 	}
@@ -131,16 +148,16 @@ public final class ArchaeopteryxLayer {
 
 	private static PartDefinition leg_r3(PartDefinition parent) {
 		return parent.addOrReplaceChild("leg_r3", CubeListBuilder.create()
-			.texOffs(102, 41).addBox(-0.75F, -0.5F, -0.75F, 1.5F, 4.5F, 1.5F),
+			.texOffs(98, 41).addBox(-0.75F, -0.5F, -0.75F, 1.5F, 4.5F, 1.5F),
 			PartPose.offsetAndRotation(0.0F, 6.0F, 0.0F, -0.86F, 0.0F, 0.0F));
 	}
 
 	private static PartDefinition leg_r4(PartDefinition parent) {
 		return parent.addOrReplaceChild("leg_r4", CubeListBuilder.create()
 			.texOffs(62, 41).addBox(-1.5F, -0.05F, -2.72F, 3.0F, 2.0F, 4.0F)
-			.texOffs(33, 49).addBox(-1.475F, 0.35F, -5.22F, 1.0F, 1.5F, 2.5F)
-			.texOffs(40, 49).addBox(-0.5F, 0.35F, -5.22F, 1.0F, 1.5F, 2.5F)
-			.texOffs(47, 49).addBox(0.475F, 0.35F, -5.22F, 1.0F, 1.5F, 2.5F),
+			.texOffs(65, 49).addBox(-1.475F, 0.35F, -5.22F, 1.0F, 1.5F, 2.5F)
+			.texOffs(72, 49).addBox(-0.5F, 0.35F, -5.22F, 1.0F, 1.5F, 2.5F)
+			.texOffs(79, 49).addBox(0.475F, 0.35F, -5.22F, 1.0F, 1.5F, 2.5F),
 			PartPose.offsetAndRotation(0.0F, 4.0F, 0.0F, 0.34F, 0.0F, 0.0F));
 	}
 
@@ -153,10 +170,10 @@ public final class ArchaeopteryxLayer {
 
 	private static PartDefinition arm_l2(PartDefinition parent) {
 		return parent.addOrReplaceChild("arm_l2", CubeListBuilder.create()
-			.texOffs(91, 49).addBox(-0.5F, 0.0F, -0.5F, 1.0F, 3.0F, 1.0F)
-			.texOffs(95, 49).addBox(-0.955F, 2.95F, -0.6F, 1.0F, 2.5F, 1.0F)
-			.texOffs(99, 49).addBox(-0.5F, 2.95F, -0.6F, 1.0F, 2.5F, 1.0F)
-			.texOffs(103, 49).addBox(-0.045F, 2.95F, -0.6F, 1.0F, 2.5F, 1.0F)
+			.texOffs(123, 49).addBox(-0.5F, 0.0F, -0.5F, 1.0F, 3.0F, 1.0F)
+			.texOffs(0, 53).addBox(-0.955F, 2.95F, -0.6F, 1.0F, 2.5F, 1.0F)
+			.texOffs(4, 53).addBox(-0.5F, 2.95F, -0.6F, 1.0F, 2.5F, 1.0F)
+			.texOffs(8, 53).addBox(-0.045F, 2.95F, -0.6F, 1.0F, 2.5F, 1.0F)
 			.texOffs(55, 0).addBox(-0.25F, -0.5F, -0.3F, 0.5F, 6.5F, 9.5F),
 			PartPose.offsetAndRotation(0.0F, 4.0F, 0.0F, -1.0F, 0.0F, 0.0F));
 	}
@@ -176,16 +193,16 @@ public final class ArchaeopteryxLayer {
 
 	private static PartDefinition leg_l3(PartDefinition parent) {
 		return parent.addOrReplaceChild("leg_l3", CubeListBuilder.create()
-			.texOffs(108, 41).addBox(-0.75F, -0.5F, -0.75F, 1.5F, 4.5F, 1.5F),
+			.texOffs(104, 41).addBox(-0.75F, -0.5F, -0.75F, 1.5F, 4.5F, 1.5F),
 			PartPose.offsetAndRotation(0.0F, 6.0F, 0.0F, -0.86F, 0.0F, 0.0F));
 	}
 
 	private static PartDefinition leg_l4(PartDefinition parent) {
 		return parent.addOrReplaceChild("leg_l4", CubeListBuilder.create()
 			.texOffs(76, 41).addBox(-1.5F, -0.05F, -2.72F, 3.0F, 2.0F, 4.0F)
-			.texOffs(54, 49).addBox(-1.475F, 0.35F, -5.22F, 1.0F, 1.5F, 2.5F)
-			.texOffs(61, 49).addBox(-0.5F, 0.35F, -5.22F, 1.0F, 1.5F, 2.5F)
-			.texOffs(68, 49).addBox(0.475F, 0.35F, -5.22F, 1.0F, 1.5F, 2.5F),
+			.texOffs(86, 49).addBox(-1.475F, 0.35F, -5.22F, 1.0F, 1.5F, 2.5F)
+			.texOffs(93, 49).addBox(-0.5F, 0.35F, -5.22F, 1.0F, 1.5F, 2.5F)
+			.texOffs(100, 49).addBox(0.475F, 0.35F, -5.22F, 1.0F, 1.5F, 2.5F),
 			PartPose.offsetAndRotation(0.0F, 4.0F, 0.0F, 0.34F, 0.0F, 0.0F));
 	}
 }

@@ -139,7 +139,7 @@ final class SunkenCity {
 	// ---- streets -----------------------------------------------------------------------------------------------
 
 	private void pavement(int a, int c) {
-		double r = Math.hypot(a, c);
+		double r = Noise.hypot(a, c);
 		if (r > SeaShape.CITY_RADIUS) {
 			return;
 		}
@@ -234,7 +234,7 @@ final class SunkenCity {
 	private void tower(int ma, int mc) {
 		for (int i = -7; i <= 7; i++) {
 			for (int j = -7; j <= 7; j++) {
-				double r = Math.hypot(i, j);
+				double r = Noise.hypot(i, j);
 				if (r > 6.6) {
 					continue;
 				}

@@ -207,9 +207,9 @@ public final class Cavern {
 			Point p = toWorld(Math.cos(a) * r, Math.sin(a) * r);
 			int x = (int) Math.floor(p.x());
 			int z = (int) Math.floor(p.z());
-			boolean free = heat(x, z) < -45 && pillarDistance(x, z) > 34 && Math.hypot(x - shaft.x(), z - shaft.z()) > 60;
+			boolean free = heat(x, z) < -45 && pillarDistance(x, z) > 34 && Noise.hypot(x - shaft.x(), z - shaft.z()) > 60;
 			for (double[] other : springs) {
-				free &= Math.hypot(x - other[0], z - other[1]) > 130;
+				free &= Noise.hypot(x - other[0], z - other[1]) > 130;
 			}
 			if (!free) {
 				continue;
@@ -247,9 +247,9 @@ public final class Cavern {
 					double r = 0.7 * Math.sqrt(Noise.rand(seed, salt, 262, 0));
 					// The first ship lies in sight of the entrance.
 					Point p = salt <= 14 ? toWorld(plan.entrance.u() + Math.cos(a) * 0.17, plan.entrance.v() + Math.sin(a) * 0.17) : toWorld(Math.cos(a) * r, Math.sin(a) * r);
-					boolean free = Math.hypot(p.x() - shaft.x(), p.z() - shaft.z()) > 88 && wallDistance(p.x(), p.z()) < 0.8;
+					boolean free = Noise.hypot(p.x() - shaft.x(), p.z() - shaft.z()) > 88 && wallDistance(p.x(), p.z()) < 0.8;
 					for (Site other : sites) {
-						free &= Math.hypot(p.x() - other.x(), p.z() - other.z()) > room;
+						free &= Noise.hypot(p.x() - other.x(), p.z() - other.z()) > room;
 					}
 					if (!free) {
 						continue;
@@ -303,7 +303,7 @@ public final class Cavern {
 
 	/** Way in blocks from local coordinates to one of the great places. */
 	private static double way(double u, double v, Layout.Spot spot) {
-		return Math.hypot(u - spot.u(), v - spot.v()) * RADIUS;
+		return Noise.hypot(u - spot.u(), v - spot.v()) * RADIUS;
 	}
 
 	public double u(double x, double z) {
@@ -332,7 +332,7 @@ public final class Cavern {
 	public double pillarDistance(double x, double z) {
 		double best = 1e9;
 		for (double[] p : pillars) {
-			best = Math.min(best, Math.hypot(x - p[0], z - p[1]) - p[2]);
+			best = Math.min(best, Noise.hypot(x - p[0], z - p[1]) - p[2]);
 		}
 		return best;
 	}
@@ -348,7 +348,7 @@ public final class Cavern {
 	/** Place of a column at the rift, in blocks: {outwards from its middle line, along it from the skeleton bridge, along it from its nearer end}. */
 	double[] atRift(double x, double z) {
 		double turn = Math.IEEEremainder(Math.atan2(z - shaft.z(), x - shaft.x()) - riftAngle(), Math.PI * 2);
-		return new double[] {Math.hypot(x - shaft.x(), z - shaft.z()) - riftRadius(turn), turn * RIFT_RADIUS, (RIFT_ARC - Math.abs(turn)) * RIFT_RADIUS};
+		return new double[] {Noise.hypot(x - shaft.x(), z - shaft.z()) - riftRadius(turn), turn * RIFT_RADIUS, (RIFT_ARC - Math.abs(turn)) * RIFT_RADIUS};
 	}
 
 	/** The reverse of {@link #atRift}. */
@@ -380,7 +380,7 @@ public final class Cavern {
 		double rough = 1 + 0.16 * Noise.at(seed + 63, x * 0.016, z * 0.016) + 0.06 * Noise.at(seed + 64, x * 0.06, z * 0.06);
 		for (double[] hall : halls) {
 			// Smooth union: halls melt into each other instead of meeting in a sharp edge.
-			double other = Math.hypot(x - hall[0], z - hall[1]) / (hall[2] * rough);
+			double other = Noise.hypot(x - hall[0], z - hall[1]) / (hall[2] * rough);
 			double blend = Math.max(0, 0.22 - Math.abs(d - other)) / 0.22;
 			d = Math.min(d, other) - blend * blend * 0.055;
 		}
@@ -428,7 +428,7 @@ public final class Cavern {
 	double land(Column c, int x, int z) {
 		double d = wallDistance(x, z);
 		c.d = d;
-		c.shaftDist = Math.hypot(x - shaft.x(), z - shaft.z());
+		c.shaftDist = Noise.hypot(x - shaft.x(), z - shaft.z());
 		c.heat = heat(x, z);
 		if (d >= 1) {
 			return MID;
@@ -542,15 +542,16 @@ public final class Cavern {
 	}
 
 	public Column column(int x, int z) {
-		furnish();
 		Column c = new Column();
 		double h = land(c, x, z);
 		double d = c.d;
 		if (d >= 1) {
+			// Solid rock. No need to lay out the rivers for this: the game asks for biomes around strongholds all over the map.
 			c.floor = MID;
 			c.ceil = MID;
 			return c;
 		}
+		furnish();
 		h = water.apply(c, x, z, h);
 		if (d > 0.7) {
 			h = waterfalls(c, x, z, h);
@@ -567,7 +568,7 @@ public final class Cavern {
 
 		// Living rock columns joining floor and ceiling.
 		for (double[] p : pillars) {
-			double pd = Math.hypot(x - p[0], z - p[1]) - p[2];
+			double pd = Noise.hypot(x - p[0], z - p[1]) - p[2];
 			if (pd < 22) {
 				double r = pd + 2.5 * Noise.at(seed + 16, x * 0.09, z * 0.09);
 				if (r < 0) {
@@ -609,7 +610,7 @@ public final class Cavern {
 				double px = (cx + 0.2 + 0.6 * Noise.rand(seed, cx, 162, cz)) * size;
 				double pz = (cz + 0.2 + 0.6 * Noise.rand(seed, cx, 163, cz)) * size;
 				double radius = 26 + 22 * Noise.rand(seed, cx, 164, cz);
-				if (Math.hypot(px - shaft.x(), pz - shaft.z()) < radius + 90) {
+				if (Noise.hypot(px - shaft.x(), pz - shaft.z()) < radius + 90) {
 					continue;
 				}
 				double dx = x - px;
@@ -617,7 +618,7 @@ public final class Cavern {
 				double turn = Noise.rand(seed, cx, 165, cz) * Math.PI;
 				double a = dx * Math.cos(turn) + dz * Math.sin(turn);
 				double b = -dx * Math.sin(turn) + dz * Math.cos(turn);
-				double dist = Math.hypot(a * 0.72, b * 1.2) / radius;
+				double dist = Noise.hypot(a * 0.72, b * 1.2) / radius;
 				if (dist > 1.25) {
 					continue;
 				}
@@ -632,7 +633,7 @@ public final class Cavern {
 
 	/** Relief on top of the ice: pressure ridges, leaning seracs and horns, calmer around the entrance. */
 	double glacier(int x, int z, double d) {
-		double calm = Noise.smooth(20, 60, Math.hypot(x - shaft.x(), z - shaft.z())) * (1 - Noise.smooth(0.85, 1.0, d));
+		double calm = Noise.smooth(20, 60, Noise.hypot(x - shaft.x(), z - shaft.z())) * (1 - Noise.smooth(0.85, 1.0, d));
 		double wx = x + 14 * Noise.at(seed + 90, x * 0.015, z * 0.015);
 		double wz = z + 14 * Noise.at(seed + 91, x * 0.015, z * 0.015);
 		double ridge = Math.max(0, 1 - 2.6 * Math.abs(Noise.at(seed + 92, wx * 0.014, wz * 0.014)));
@@ -656,7 +657,7 @@ public final class Cavern {
 				double b = Math.abs(-dx * Math.sin(turn) + dz * Math.cos(turn));
 				double height = 9 + 24 * Math.pow(Noise.rand(seed, cx, 185, cz), 1.7);
 				double radius = 3 + height * 0.24;
-				double dist = (Math.max(a, b * 1.5) * 0.6 + Math.hypot(a, b * 1.5) * 0.4 + 0.9 * Noise.at(seed + 95, x * 0.25, z * 0.25)) / radius;
+				double dist = (Math.max(a, b * 1.5) * 0.6 + Noise.hypot(a, b * 1.5) * 0.4 + 0.9 * Noise.at(seed + 95, x * 0.25, z * 0.25)) / radius;
 				if (dist < 1) {
 					best = Math.max(best, height * Math.pow(1 - Math.max(0, dist), 0.85));
 				}
@@ -699,7 +700,7 @@ public final class Cavern {
 					continue;
 				}
 				double[] f = pour(i);
-				double len = Math.hypot(f[0], f[1]);
+				double len = Noise.hypot(f[0], f[1]);
 				double r = foot(i);
 				double[] near = new double[2];
 				for (int k = 0; k < 2; k++) {
@@ -760,7 +761,7 @@ public final class Cavern {
 	public double[] fall(int i, double back) {
 		double[] f = pour(i);
 		double r = foot(i);
-		double len = Math.hypot(f[0], f[1]);
+		double len = Noise.hypot(f[0], f[1]);
 		Point p = toWorld(f[0] * r, f[1] * r);
 		Point q = toWorld(f[0] * (r - back / RADIUS / len), f[1] * (r - back / RADIUS / len));
 		Fall fall = falls()[i];
@@ -909,7 +910,7 @@ public final class Cavern {
 
 	/** Height of the dome without its ripples. */
 	private double arch(double x, double z, double d) {
-		double low = 1 - 0.3 * Noise.smooth(0.55, 1.15, Math.hypot(x - centerX, z - centerZ) / RADIUS);
+		double low = 1 - 0.3 * Noise.smooth(0.55, 1.15, Noise.hypot(x - centerX, z - centerZ) / RADIUS);
 		return MID + (top - MID) * low * Math.pow(1 - Math.pow(d, 3.2), 0.55);
 	}
 
@@ -918,7 +919,7 @@ public final class Cavern {
 		double d = known < 0 ? wallDistance(x, z) : known;
 		double gx = (wallDistance(x + 4, z) - d) / 4;
 		double gz = (wallDistance(x, z + 4) - d) / 4;
-		double g = Math.max(1e-5, Math.hypot(gx, gz));
+		double g = Math.max(1e-5, Noise.hypot(gx, gz));
 		double dist = Math.max(0, 1 - d) / g;
 		return new double[] {x + gx / g * dist, z + gz / g * dist, dist};
 	}
@@ -940,7 +941,7 @@ public final class Cavern {
 				if (Noise.rand(seed, cx, 141, cz) > 0.5) {
 					continue;
 				}
-				double dist = bend + Math.hypot(
+				double dist = bend + Noise.hypot(
 					x - (cx + 0.2 + 0.6 * Noise.rand(seed, cx, 142, cz)) * size,
 					z - (cz + 0.2 + 0.6 * Noise.rand(seed, cx, 143, cz)) * size);
 				double radius = 5 + 8 * Noise.rand(seed, cx, 144, cz);
@@ -969,7 +970,7 @@ public final class Cavern {
 				if (Noise.rand(seed, cx, 171, cz) > 0.4) {
 					continue;
 				}
-				double dist = Math.hypot(x - (cx + Noise.rand(seed, cx, 172, cz)) * size, z - (cz + Noise.rand(seed, cx, 173, cz)) * size);
+				double dist = Noise.hypot(x - (cx + Noise.rand(seed, cx, 172, cz)) * size, z - (cz + Noise.rand(seed, cx, 173, cz)) * size);
 				double height = 5 + 17 * Math.pow(Noise.rand(seed, cx, 174, cz), 1.6);
 				double radius = 1.6 + height * 0.13;
 				if (dist < radius) {
@@ -982,7 +983,7 @@ public final class Cavern {
 
 	/** Signed distance in blocks from the line that runs from the centre of the cavern through the lava lake. */
 	double sideways(double u, double v) {
-		return (v * plan.lava.u() - u * plan.lava.v()) / Math.hypot(plan.lava.u(), plan.lava.v()) * RADIUS;
+		return (v * plan.lava.u() - u * plan.lava.v()) / Noise.hypot(plan.lava.u(), plan.lava.v()) * RADIUS;
 	}
 
 	/** How deep inside the scorched lands this place lies, in blocks; negative outside of them. */
@@ -995,18 +996,18 @@ public final class Cavern {
 		double du = plan.lava.u() - from.u();
 		double dv = plan.lava.v() - from.v();
 		double t = Math.clamp(((u - from.u()) * du + (v - from.v()) * dv) / (du * du + dv * dv), 0, 1);
-		double trail = 30 + ragged - Math.hypot(u - from.u() - du * t, v - from.v() - dv * t) * RADIUS;
+		double trail = 30 + ragged - Noise.hypot(u - from.u() - du * t, v - from.v() - dv * t) * RADIUS;
 		return Math.max(Math.max(ring, trail), (2.6 + ragged * 0.02 - basin(x, z, u, v)) * 80);
 	}
 
 	/** 1 on the shore of the lava lake, less inside. The basin stretches to the wall of the cavern. */
 	private double basin(double x, double z, double u, double v) {
-		double len = Math.hypot(plan.lava.u(), plan.lava.v());
+		double len = Noise.hypot(plan.lava.u(), plan.lava.v());
 		double along = (u * plan.lava.u() + v * plan.lava.v()) / len;
 		double across = Math.abs(sideways(u, v)) / RADIUS;
 		double past = Math.max(0, along - len);
 		double before = Math.max(0, len - along);
-		return Math.hypot(before, across) / Math.max(0.075, 0.15 - past * 0.7)
+		return Noise.hypot(before, across) / Math.max(0.075, 0.15 - past * 0.7)
 			+ (0.12 * Noise.at(seed + 9, x * 0.06, z * 0.06) + 0.75 * Noise.at(seed + 61, x * 0.024, z * 0.024)) * (past > 0 ? 0.2 : 1);
 	}
 
@@ -1051,7 +1052,7 @@ public final class Cavern {
 		Point peak = toWorld(plan.lava);
 		double dx = x - peak.x();
 		double dz = z - peak.z();
-		double r = Math.hypot(dx, dz);
+		double r = Noise.hypot(dx, dz);
 		double angle = Math.atan2(dz, dx);
 		// Three trails of cooled crust lead from the shore to the volcano, with gaps to jump.
 		if (r > VOLCANO_RADIUS - 6 && h < LAVA_LEVEL) {
@@ -1124,7 +1125,7 @@ public final class Cavern {
 					int level = (int) Math.floor(PLATE_LEVEL + 2 * Noise.rand(seed, cx, 34, cz) + a * 0.12);
 					if (level > c.plate) {
 						c.plate = level;
-						c.trunk = a * a + b * b < 2.6 || Math.hypot(Math.abs(a) - 3.2, b) < 0.8;
+						c.trunk = a * a + b * b < 2.6 || Noise.hypot(Math.abs(a) - 3.2, b) < 0.8;
 					}
 				}
 			}
@@ -1143,7 +1144,7 @@ public final class Cavern {
 				if (Noise.rand(seed, cx, 41, cz) > 0.5) {
 					continue;
 				}
-				double dist = Math.hypot(
+				double dist = Noise.hypot(
 					x - (cx + Noise.rand(seed, cx, 42, cz)) * size,
 					z - (cz + Noise.rand(seed, cx, 43, cz)) * size);
 				double length = 6 + 20 * Math.pow(Noise.rand(seed, cx, 44, cz), 2);

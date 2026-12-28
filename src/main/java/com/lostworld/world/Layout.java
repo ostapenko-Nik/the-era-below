@@ -18,7 +18,7 @@ final class Layout {
 	/** A place in local coordinates. */
 	record Spot(double u, double v) {
 		double to(Spot other) {
-			return Math.hypot(u - other.u, v - other.v);
+			return Noise.hypot(u - other.u, v - other.v);
 		}
 
 		double angle() {
@@ -86,7 +86,7 @@ final class Layout {
 	private double toChasm(Spot p) {
 		double best = 9;
 		for (double v = start; v < 0.95; v += 0.03) {
-			best = Math.min(best, Math.hypot(p.u - chasm(v), p.v - v));
+			best = Math.min(best, Noise.hypot(p.u - chasm(v), p.v - v));
 		}
 		return best;
 	}
@@ -96,7 +96,7 @@ final class Layout {
 		double du = lava.u - arena.u;
 		double dv = lava.v - arena.v;
 		double t = Math.clamp(((p.u - arena.u) * du + (p.v - arena.v) * dv) / (du * du + dv * dv), 0, 1);
-		return Math.hypot(p.u - arena.u - du * t, p.v - arena.v - dv * t);
+		return Noise.hypot(p.u - arena.u - du * t, p.v - arena.v - dv * t);
 	}
 
 	private void chasmPlaces(boolean bridgeFirst, double shift) {

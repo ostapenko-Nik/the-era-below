@@ -1,0 +1,37 @@
+name: Bug report
+description: Something is broken
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to repeat it
+      description: For world generation add the seed and the coordinates.
+  - type: input
+    id: version
+    attributes:
+      label: Version of The Era Below
+      placeholder: 1.4.0
+    validations:
+      required: true
+  - type: input
+    id: loader
+    attributes:
+      label: Versions of Fabric Loader and Fabric API
+    validations:
+      required: true
+  - type: textarea
+    id: mods
+    attributes:
+      label: Other mods and shader packs
+  - type: textarea
+    id: log
+    attributes:
+      label: logs/latest.log or the crash report
+      description: Drop the file here. Remove anything private from it first.

@@ -18,7 +18,9 @@ public final class PachycephalosaurusLayer {
 		PartDefinition neck1 = neck1(body);
 		PartDefinition neck2 = neck2(neck1);
 		PartDefinition head = head(neck2);
+		PartDefinition head_mouth = head_mouth(head);
 		PartDefinition jaw = jaw(head);
+		PartDefinition jaw_mouth = jaw_mouth(jaw);
 		PartDefinition tail1 = tail1(body);
 		PartDefinition tail2 = tail2(tail1);
 		PartDefinition tail3 = tail3(tail2);
@@ -68,33 +70,48 @@ public final class PachycephalosaurusLayer {
 			.texOffs(0, 74).addBox(-3.0F, -5.2F, -3.85F, 6.0F, 5.0F, 7.0F)
 			.texOffs(26, 74).addBox(-2.5F, -6.0F, -3.5F, 5.0F, 6.0F, 6.0F)
 			.texOffs(94, 86).addBox(-1.75F, -3.313F, -8.0F, 3.5F, 3.0F, 4.5F)
-			.texOffs(23, 103).addBox(-1.5F, -0.2F, -7.6F, 3.0F, 0.5F, 3.5F)
-			.texOffs(16, 108).addBox(0.752F, -2.0F, -7.0F, 1.0F, 1.0F, 1.5F)
-			.texOffs(21, 108).addBox(-1.752F, -2.0F, -7.0F, 1.0F, 1.0F, 1.5F)
-			.texOffs(36, 103).addBox(-1.0F, -0.45F, -7.0F, 2.0F, 0.5F, 3.5F)
-			.texOffs(26, 108).addBox(-3.3F, -4.68F, -3.08F, 1.0F, 1.5F, 1.5F)
-			.texOffs(31, 108).addBox(2.3F, -4.68F, -3.08F, 1.0F, 1.5F, 1.5F)
-			.texOffs(107, 96).addBox(1.32F, -5.88F, -3.92F, 2.0F, 1.5F, 3.5F)
-			.texOffs(0, 103).addBox(-3.32F, -5.88F, -3.92F, 2.0F, 1.5F, 3.5F)
+			.texOffs(12, 103).addBox(-1.5F, -0.2F, -7.6F, 3.0F, 0.5F, 3.5F)
+			.texOffs(84, 108).addBox(1.35F, -2.653F, -7.3F, 0.5F, 1.0F, 1.0F)
+			.texOffs(87, 108).addBox(-1.85F, -2.653F, -7.3F, 0.5F, 1.0F, 1.0F)
+			.texOffs(56, 108).addBox(-3.3F, -4.68F, -3.08F, 1.0F, 1.5F, 1.5F)
+			.texOffs(61, 108).addBox(2.3F, -4.68F, -3.08F, 1.0F, 1.5F, 1.5F)
+			.texOffs(106, 96).addBox(1.32F, -5.88F, -3.92F, 2.0F, 1.5F, 3.5F)
+			.texOffs(117, 96).addBox(-3.32F, -5.88F, -3.92F, 2.0F, 1.5F, 3.5F)
 			.texOffs(0, 86).addBox(-2.75F, -6.65F, -5.6F, 5.5F, 2.5F, 7.5F)
 			.texOffs(73, 86).addBox(-2.25F, -7.75F, -4.8F, 4.5F, 1.5F, 6.0F)
-			.texOffs(80, 96).addBox(-1.5F, -8.4F, -3.8F, 3.0F, 1.0F, 4.0F)
-			.texOffs(100, 103).addBox(-2.9F, -5.95F, 2.4F, 1.0F, 1.5F, 2.0F)
-			.texOffs(106, 103).addBox(-0.5F, -5.95F, 2.4F, 1.0F, 1.5F, 2.0F)
-			.texOffs(112, 103).addBox(1.9F, -5.95F, 2.4F, 1.0F, 1.5F, 2.0F)
-			.texOffs(36, 108).addBox(2.6F, -4.6F, 0.0F, 1.0F, 1.5F, 1.5F)
-			.texOffs(41, 108).addBox(-3.6F, -4.6F, 0.0F, 1.0F, 1.5F, 1.5F)
-			.texOffs(46, 108).addBox(0.8F, -4.4F, -7.4F, 1.0F, 1.0F, 1.0F)
-			.texOffs(50, 108).addBox(-1.8F, -4.4F, -7.4F, 1.0F, 1.0F, 1.0F),
+			.texOffs(92, 96).addBox(-1.5F, -8.4F, -3.8F, 3.0F, 1.0F, 4.0F)
+			.texOffs(7, 108).addBox(-2.9F, -5.95F, 2.4F, 1.0F, 1.5F, 2.0F)
+			.texOffs(13, 108).addBox(-0.5F, -5.95F, 2.4F, 1.0F, 1.5F, 2.0F)
+			.texOffs(19, 108).addBox(1.9F, -5.95F, 2.4F, 1.0F, 1.5F, 2.0F)
+			.texOffs(66, 108).addBox(2.6F, -4.6F, 0.0F, 1.0F, 1.5F, 1.5F)
+			.texOffs(71, 108).addBox(-3.6F, -4.6F, 0.0F, 1.0F, 1.5F, 1.5F)
+			.texOffs(76, 108).addBox(0.8F, -4.4F, -7.4F, 1.0F, 1.0F, 1.0F)
+			.texOffs(80, 108).addBox(-1.8F, -4.4F, -7.4F, 1.0F, 1.0F, 1.0F),
 			PartPose.offsetAndRotation(0.0F, -4.0F, 0.0F, -0.32F, 0.0F, 0.0F));
+	}
+
+	private static PartDefinition head_mouth(PartDefinition parent) {
+		return parent.addOrReplaceChild("head_mouth", CubeListBuilder.create()
+			.texOffs(25, 103).addBox(-1.25F, -0.563F, -6.9F, 2.5F, 0.5F, 3.0F)
+			.texOffs(36, 103).addBox(-1.25F, -0.25F, -3.5F, 2.5F, 0.5F, 3.0F),
+			PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
 	}
 
 	private static PartDefinition jaw(PartDefinition parent) {
 		return parent.addOrReplaceChild("jaw", CubeListBuilder.create()
 			.texOffs(52, 86).addBox(-1.75F, 0.617F, -8.4F, 3.5F, 1.5F, 7.0F)
-			.texOffs(94, 96).addBox(-1.0F, -0.15F, -8.0F, 2.0F, 0.5F, 4.5F)
 			.texOffs(47, 103).addBox(-1.25F, 0.1F, -8.0F, 2.5F, 0.5F, 3.0F),
 			PartPose.offsetAndRotation(0.0F, 0.2F, 1.0F, 0.14F, 0.0F, 0.0F));
+	}
+
+	private static PartDefinition jaw_mouth(PartDefinition parent) {
+		return parent.addOrReplaceChild("jaw_mouth", CubeListBuilder.create()
+			.texOffs(58, 103).addBox(-1.25F, 0.367F, -7.9F, 2.5F, 0.5F, 3.0F)
+			.texOffs(69, 103).addBox(-1.25F, 0.367F, -4.5F, 2.5F, 0.5F, 3.0F)
+			.texOffs(80, 96).addBox(-1.5F, -2.918F, -2.856F, 3.0F, 4.0F, 3.0F)
+			.texOffs(80, 103).addBox(-1.0F, -0.283F, -5.208F, 2.0F, 1.0F, 3.0F)
+			.texOffs(49, 108).addBox(-0.75F, 0.067F, -7.056F, 1.5F, 0.5F, 2.0F),
+			PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
 	}
 
 	private static PartDefinition tail1(PartDefinition parent) {
@@ -129,10 +146,10 @@ public final class PachycephalosaurusLayer {
 
 	private static PartDefinition arm_r2(PartDefinition parent) {
 		return parent.addOrReplaceChild("arm_r2", CubeListBuilder.create()
-			.texOffs(11, 103).addBox(-0.75F, 0.0F, -0.75F, 1.5F, 3.5F, 1.5F)
-			.texOffs(118, 103).addBox(-1.13F, 3.35F, -0.6F, 1.0F, 2.5F, 1.0F)
-			.texOffs(122, 103).addBox(-0.5F, 3.35F, -0.6F, 1.0F, 2.5F, 1.0F)
-			.texOffs(0, 108).addBox(0.13F, 3.35F, -0.6F, 1.0F, 2.5F, 1.0F),
+			.texOffs(0, 103).addBox(-0.75F, 0.0F, -0.75F, 1.5F, 3.5F, 1.5F)
+			.texOffs(25, 108).addBox(-1.13F, 3.35F, -0.6F, 1.0F, 2.5F, 1.0F)
+			.texOffs(29, 108).addBox(-0.5F, 3.35F, -0.6F, 1.0F, 2.5F, 1.0F)
+			.texOffs(33, 108).addBox(0.13F, 3.35F, -0.6F, 1.0F, 2.5F, 1.0F),
 			PartPose.offsetAndRotation(0.0F, 4.5F, 0.0F, -1.25F, 0.0F, 0.0F));
 	}
 
@@ -158,9 +175,9 @@ public final class PachycephalosaurusLayer {
 	private static PartDefinition leg_r4(PartDefinition parent) {
 		return parent.addOrReplaceChild("leg_r4", CubeListBuilder.create()
 			.texOffs(48, 74).addBox(-3.0F, -0.05F, -5.6F, 6.0F, 2.0F, 8.0F)
-			.texOffs(58, 103).addBox(-2.507F, 0.35F, -8.1F, 1.0F, 1.5F, 2.5F)
-			.texOffs(65, 103).addBox(-0.5F, 0.35F, -8.1F, 1.0F, 1.5F, 2.5F)
-			.texOffs(72, 103).addBox(1.507F, 0.35F, -8.1F, 1.0F, 1.5F, 2.5F),
+			.texOffs(90, 103).addBox(-2.507F, 0.35F, -8.1F, 1.0F, 1.5F, 2.5F)
+			.texOffs(97, 103).addBox(-0.5F, 0.35F, -8.1F, 1.0F, 1.5F, 2.5F)
+			.texOffs(104, 103).addBox(1.507F, 0.35F, -8.1F, 1.0F, 1.5F, 2.5F),
 			PartPose.offsetAndRotation(0.0F, 6.0F, 0.0F, 0.34F, 0.0F, 0.0F));
 	}
 
@@ -172,10 +189,10 @@ public final class PachycephalosaurusLayer {
 
 	private static PartDefinition arm_l2(PartDefinition parent) {
 		return parent.addOrReplaceChild("arm_l2", CubeListBuilder.create()
-			.texOffs(17, 103).addBox(-0.75F, 0.0F, -0.75F, 1.5F, 3.5F, 1.5F)
-			.texOffs(4, 108).addBox(-1.13F, 3.35F, -0.6F, 1.0F, 2.5F, 1.0F)
-			.texOffs(8, 108).addBox(-0.5F, 3.35F, -0.6F, 1.0F, 2.5F, 1.0F)
-			.texOffs(12, 108).addBox(0.13F, 3.35F, -0.6F, 1.0F, 2.5F, 1.0F),
+			.texOffs(6, 103).addBox(-0.75F, 0.0F, -0.75F, 1.5F, 3.5F, 1.5F)
+			.texOffs(37, 108).addBox(-1.13F, 3.35F, -0.6F, 1.0F, 2.5F, 1.0F)
+			.texOffs(41, 108).addBox(-0.5F, 3.35F, -0.6F, 1.0F, 2.5F, 1.0F)
+			.texOffs(45, 108).addBox(0.13F, 3.35F, -0.6F, 1.0F, 2.5F, 1.0F),
 			PartPose.offsetAndRotation(0.0F, 4.5F, 0.0F, -1.25F, 0.0F, 0.0F));
 	}
 
@@ -201,9 +218,9 @@ public final class PachycephalosaurusLayer {
 	private static PartDefinition leg_l4(PartDefinition parent) {
 		return parent.addOrReplaceChild("leg_l4", CubeListBuilder.create()
 			.texOffs(76, 74).addBox(-3.0F, -0.05F, -5.6F, 6.0F, 2.0F, 8.0F)
-			.texOffs(79, 103).addBox(-2.507F, 0.35F, -8.1F, 1.0F, 1.5F, 2.5F)
-			.texOffs(86, 103).addBox(-0.5F, 0.35F, -8.1F, 1.0F, 1.5F, 2.5F)
-			.texOffs(93, 103).addBox(1.507F, 0.35F, -8.1F, 1.0F, 1.5F, 2.5F),
+			.texOffs(111, 103).addBox(-2.507F, 0.35F, -8.1F, 1.0F, 1.5F, 2.5F)
+			.texOffs(118, 103).addBox(-0.5F, 0.35F, -8.1F, 1.0F, 1.5F, 2.5F)
+			.texOffs(0, 108).addBox(1.507F, 0.35F, -8.1F, 1.0F, 1.5F, 2.5F),
 			PartPose.offsetAndRotation(0.0F, 6.0F, 0.0F, 0.34F, 0.0F, 0.0F));
 	}
 }

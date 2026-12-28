@@ -389,7 +389,7 @@ public final class CavernBuilder {
 		if (wall[2] > 5) {
 			// Where halves of the cavern meet, neighbours can disagree about which wall is theirs: shelves thin out there.
 			double[] half = cavern.nearestWall((int) Math.floor((x + wall[0]) / 2), (int) Math.floor((z + wall[1]) / 2), -1);
-			welcome *= 1 - Noise.smooth(3, 9, Math.hypot(half[0] - wall[0], half[1] - wall[1]));
+			welcome *= 1 - Noise.smooth(3, 9, Noise.hypot(half[0] - wall[0], half[1] - wall[1]));
 			welcome *= 1 - Noise.smooth(0.03, 0.09, Math.abs(1 - cavern.wallDistance(wall[0], wall[1])));
 		}
 		return welcome < 0.05 ? null : new Shelf(x, z, c, wall, welcome, Math.max(c.floor + 5, c.fallTop + 5));
@@ -707,7 +707,7 @@ public final class CavernBuilder {
 				for (int j = -1; j <= 1; j++) {
 					double px = (gx + i + Noise.rand(cavern.seed, gx + i, 72, gz + j)) * size;
 					double pz = (gz + j + Noise.rand(cavern.seed, gx + i, 73, gz + j)) * size;
-					double pr = Math.hypot(px - cavern.shaft.x(), pz - cavern.shaft.z());
+					double pr = Noise.hypot(px - cavern.shaft.x(), pz - cavern.shaft.z());
 					if (pr < 15 || pr > 21 || Noise.rand(cavern.seed, gx + i, 74, gz + j) < 0.3) {
 						continue;
 					}
@@ -716,7 +716,7 @@ public final class CavernBuilder {
 						double lean = y * 0.28 / pr;
 						double cx = px + (px - cavern.shaft.x()) * lean;
 						double cz = pz + (pz - cavern.shaft.z()) * lean;
-						if (Math.hypot(x - cx, z - cz) < 2.4 * (1 - (double) y / length) + 0.3) {
+						if (Noise.hypot(x - cx, z - cz) < 2.4 * (1 - (double) y / length) + 0.3) {
 							set(x, surface + y, z, y < 2 ? PACKED_ICE : frozen(x, surface + y, z));
 						}
 					}
@@ -820,9 +820,9 @@ public final class CavernBuilder {
 			for (int bx = (int) Math.floor(x - thick); bx <= x + thick; bx++) {
 				for (int bz = (int) Math.floor(z - thick); bz <= z + thick; bz++) {
 					// Flat above, bulging below.
-					double r = Math.hypot(bx + 0.5 - x, bz + 0.5 - z) / thick;
+					double r = Noise.hypot(bx + 0.5 - x, bz + 0.5 - z) / thick;
 					for (int by = (int) Math.floor(y - thick); r < 1 && inside(bx, bz) && by <= y + thick * 0.95; by++) {
-						if (by > y || Math.hypot(r, (y - by) / thick) < 1) {
+						if (by > y || Noise.hypot(r, (y - by) / thick) < 1) {
 							set(bx, by, bz, abyss(bx, by, bz));
 						}
 					}
@@ -870,7 +870,7 @@ public final class CavernBuilder {
 					continue;
 				}
 				for (int y = (int) Math.floor(cy - r); y <= cy + r; y++) {
-					if (Math.hypot(Math.hypot(x + 0.5 - cx, y + 0.5 - cy), z + 0.5 - cz) <= r) {
+					if (Noise.hypot(Noise.hypot(x + 0.5 - cx, y + 0.5 - cy), z + 0.5 - cz) <= r) {
 						set(x, y, z, wall(x, y, z));
 					}
 				}
@@ -893,7 +893,7 @@ public final class CavernBuilder {
 			set((int) Math.floor(a.x()), (int) ya - k, (int) Math.floor(a.z()), WOOD);
 			set((int) Math.floor(b.x()), (int) yb - k, (int) Math.floor(b.z()), WOOD);
 		}
-		double length = Math.hypot(b.x() - a.x(), b.z() - a.z());
+		double length = Noise.hypot(b.x() - a.x(), b.z() - a.z());
 		int lastDrop = 0;
 		for (double t = 0; t <= length; t += 0.4) {
 			double f = t / length;
@@ -916,7 +916,7 @@ public final class CavernBuilder {
 
 	/** Spine from the tail to the head, ribs curving down, a skull at the far end. */
 	void skeleton(double x1, double y1, double z1, double x2, double y2, double z2, double rib, boolean bridge) {
-		double length = Math.hypot(x2 - x1, z2 - z1);
+		double length = Noise.hypot(x2 - x1, z2 - z1);
 		double dx = (x2 - x1) / length;
 		double dz = (z2 - z1) / length;
 		BlockState along = BONE.setValue(RotatedPillarBlock.AXIS, Math.abs(dx) > Math.abs(dz) ? Direction.Axis.X : Direction.Axis.Z);
@@ -1047,7 +1047,7 @@ public final class CavernBuilder {
 		if (v > cavern.plan.start - 0.04 && Math.abs(u - cavern.chasmCenter(v)) * Cavern.RADIUS < reach) {
 			return false;
 		}
-		if (Math.hypot(u - cavern.plan.nest.u(), v - cavern.plan.nest.v()) * Cavern.RADIUS < reach + 10) {
+		if (Noise.hypot(u - cavern.plan.nest.u(), v - cavern.plan.nest.v()) * Cavern.RADIUS < reach + 10) {
 			return false;
 		}
 		double[] rift = cavern.atRift(x, z);
@@ -1060,7 +1060,7 @@ public final class CavernBuilder {
 		}
 		for (double[] spring : cavern.springs()) {
 			// Trunks, roots and all: nothing grows into the terraces.
-			if (Math.hypot(x - spring[0], z - spring[1]) < (kind == 0 || kind == 7 ? 23 : 17)) {
+			if (Noise.hypot(x - spring[0], z - spring[1]) < (kind == 0 || kind == 7 ? 23 : 17)) {
 				return false;
 			}
 		}
@@ -1108,7 +1108,7 @@ public final class CavernBuilder {
 	private void disc(double cx, double y, double cz, double r, BlockState state, boolean onlyEmpty) {
 		for (int x = (int) Math.floor(cx - r); x <= cx + r + 1; x++) {
 			for (int z = (int) Math.floor(cz - r); z <= cz + r + 1; z++) {
-				if (Math.hypot(x - cx, z - cz) <= r) {
+				if (Noise.hypot(x - cx, z - cz) <= r) {
 					if (onlyEmpty) {
 						setIfEmpty(x, (int) y, z, state);
 					} else {
@@ -1126,7 +1126,7 @@ public final class CavernBuilder {
 				if (!inside(x, z)) {
 					continue;
 				}
-				double flat = Math.hypot(x + 0.5 - cx, z + 0.5 - cz) / r;
+				double flat = Noise.hypot(x + 0.5 - cx, z + 0.5 - cz) / r;
 				if (flat > 1) {
 					continue;
 				}
@@ -1254,7 +1254,7 @@ public final class CavernBuilder {
 						double px = i - Math.cos(spring[2]) * k * 1.9;
 						double pz = j - Math.sin(spring[2]) * k * 1.9;
 						double a = Math.atan2(pz, px);
-						double r = Math.hypot(px, pz) + 1.9 * Noise.at(salt + k, Math.cos(a) * 1.5, Math.sin(a) * 1.5) + 0.5 * Noise.at(salt + 9, i * 0.3, j * 0.3);
+						double r = Noise.hypot(px, pz) + 1.9 * Noise.at(salt + k, Math.cos(a) * 1.5, Math.sin(a) * 1.5) + 0.5 * Noise.at(salt + 9, i * 0.3, j * 0.3);
 						if (r < radius[k]) {
 							level[i + reach][j + reach] = k + 1;
 						}
@@ -1316,7 +1316,7 @@ public final class CavernBuilder {
 		disc(x, y + height + 2, z, r - 1.2, cap, true);
 		for (int i = -5; i <= 5; i++) {
 			for (int j = -5; j <= 5; j++) {
-				double d = Math.hypot(i, j);
+				double d = Noise.hypot(i, j);
 				if (d <= r + 0.7 && d > r - 0.5) {
 					setIfEmpty(x + i, y + height, z + j, cap);
 				}
@@ -1388,7 +1388,7 @@ public final class CavernBuilder {
 		int y = c.floor + 1;
 		double roll = Noise.rand(cavern.seed, x, 191, z);
 		double v = cavern.v(x, z);
-		double pit = Math.hypot(cavern.u(x, z) - cavern.chasmCenter(cavern.plan.rootmaw), v - cavern.plan.rootmaw) * Cavern.RADIUS;
+		double pit = Noise.hypot(cavern.u(x, z) - cavern.chasmCenter(cavern.plan.rootmaw), v - cavern.plan.rootmaw) * Cavern.RADIUS;
 		if (pit < 24) {
 			if (c.floor < -44) {
 				set(x, c.floor, z, (roll < 0.35 ? Blocks.MYCELIUM : roll < 0.7 ? Blocks.MUDDY_MANGROVE_ROOTS : Blocks.MOSS_BLOCK).defaultBlockState());
@@ -1567,7 +1567,7 @@ public final class CavernBuilder {
 	private boolean crowded(Point p, int i) {
 		for (int k = i < 50 ? 0 : 50; k < i; k++) {
 			Point other = campAt(k);
-			if (Math.hypot(other.x() - p.x(), other.z() - p.z()) < (i < 50 ? 26 : 12) && campable(other, k)) {
+			if (Noise.hypot(other.x() - p.x(), other.z() - p.z()) < (i < 50 ? 26 : 12) && campable(other, k)) {
 				return true;
 			}
 		}
@@ -1689,7 +1689,7 @@ public final class CavernBuilder {
 					continue;
 				}
 				for (int y = (int) Math.floor(cy - r); y <= cy + r; y++) {
-					if (Math.hypot(Math.hypot(x + 0.5 - cx, y + 0.5 - cy), z + 0.5 - cz) <= r) {
+					if (Noise.hypot(Noise.hypot(x + 0.5 - cx, y + 0.5 - cy), z + 0.5 - cz) <= r) {
 						set(x, y, z, frozen(x, y, z));
 					}
 				}
@@ -1784,7 +1784,7 @@ public final class CavernBuilder {
 			}
 			for (int dx = -3; dx <= 3; dx++) {
 				for (int dz = -3; dz <= 3; dz++) {
-					double d = Math.hypot(dx, dz);
+					double d = Noise.hypot(dx, dz);
 					if (d > 3.3) {
 						continue;
 					}

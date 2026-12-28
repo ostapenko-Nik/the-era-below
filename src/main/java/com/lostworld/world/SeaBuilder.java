@@ -348,7 +348,7 @@ final class SeaBuilder {
 				double r = 2 + random.nextDouble() * 2.2;
 				for (int i = -4; i <= 4; i++) {
 					for (int j = -4; j <= 4; j++) {
-						if (Math.hypot(i, j) <= r && rand(x + i, 114, z + j) < 0.9) {
+						if (Noise.hypot(i, j) <= r && rand(x + i, 114, z + j) < 0.9) {
 							set(x + i, y + tall + 1, z + j, state);
 						}
 					}
@@ -392,7 +392,7 @@ final class SeaBuilder {
 						double r = 1.7 * (1 - (double) k / (tall + 1)) + 0.4;
 						for (int i = -2; i <= 2; i++) {
 							for (int j = -2; j <= 2; j++) {
-								if (Math.hypot(i, j) <= r) {
+								if (Noise.hypot(i, j) <= r) {
 									set(px + i, ground + k, pz + j, k == tall ? LostWorld.SMOKER.defaultBlockState() : (rand(px + i, 135 + k, pz + j) < 0.3 ? Blocks.BASALT : rand(px + i, 135 + k, pz + j) < 0.42 ? Blocks.RAW_COPPER_BLOCK : Blocks.SMOOTH_BASALT).defaultBlockState());
 								}
 							}
@@ -499,7 +499,7 @@ final class SeaBuilder {
 			double sz = z + 0.5 + Math.sin(lean) * bend * t * t;
 			for (int i = (int) Math.floor(sx - w); i <= sx + w; i++) {
 				for (int j = (int) Math.floor(sz - w); j <= sz + w; j++) {
-					if (Math.hypot(i + 0.5 - sx, j + 0.5 - sz) <= Math.max(0.72, w)) {
+					if (Noise.hypot(i + 0.5 - sx, j + 0.5 - sz) <= Math.max(0.72, w)) {
 						set(i, y + k, j, STEM);
 					}
 				}
@@ -513,7 +513,7 @@ final class SeaBuilder {
 				if (!inside(i, j)) {
 					continue;
 				}
-				double d = Math.hypot(i + 0.5 - cx, j + 0.5 - cz) / r;
+				double d = Noise.hypot(i + 0.5 - cx, j + 0.5 - cz) / r;
 				if (d > 1) {
 					continue;
 				}
@@ -750,7 +750,7 @@ final class SeaBuilder {
 			}
 			return null;
 		}
-		if (Math.hypot(a + 4, c) < 0.8 && h > -4 && h < 15 || Math.hypot(a - 7, c) < 0.8 && h > -4 && h < 8) {
+		if (Noise.hypot(a + 4, c) < 0.8 && h > -4 && h < 15 || Noise.hypot(a - 7, c) < 0.8 && h > -4 && h < 8) {
 			return Blocks.STRIPPED_SPRUCE_WOOD.defaultBlockState();
 		}
 		if (Math.abs(h - 10) < 0.55 && Math.abs(a + 4) < 0.6 && Math.abs(c) < 6) {
@@ -786,7 +786,7 @@ final class SeaBuilder {
 		int dais = floorAt(nest.x(), nest.z()) + 1;
 		for (int dx = -7; dx <= 7; dx++) {
 			for (int dz = -7; dz <= 7; dz++) {
-				double r = Math.hypot(dx, dz);
+				double r = Noise.hypot(dx, dz);
 				for (int h = -3; h < 2 && r < 7.3; h++) {
 					if (r < (h < 1 ? 7.3 : 5)) {
 						int n = Math.floorMod(dx * 5 + dz * 3 + h, 7);
@@ -828,7 +828,7 @@ final class SeaBuilder {
 		int roof = shape.column(spring.x(), spring.z()).ceil;
 		for (int dx = -2; dx <= 2; dx++) {
 			for (int dz = -2; dz <= 2; dz++) {
-				double r = Math.hypot(dx, dz);
+				double r = Noise.hypot(dx, dz);
 				if (r > 2.3) {
 					continue;
 				}

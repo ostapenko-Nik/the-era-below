@@ -18,7 +18,9 @@ public final class MammothBonesLayer {
 		PartDefinition back = back(body);
 		PartDefinition neck1 = neck1(body);
 		PartDefinition head = head(neck1);
+		PartDefinition head_mouth = head_mouth(head);
 		PartDefinition jaw = jaw(head);
+		PartDefinition jaw_mouth = jaw_mouth(jaw);
 		PartDefinition trunk1 = trunk1(head);
 		PartDefinition trunk2 = trunk2(trunk1);
 		PartDefinition trunk3 = trunk3(trunk2);
@@ -137,10 +139,24 @@ public final class MammothBonesLayer {
 			PartPose.offsetAndRotation(0.0F, -2.5F, -4.0F, 0.06F, 0.0F, 0.0F));
 	}
 
+	private static PartDefinition head_mouth(PartDefinition parent) {
+		return parent.addOrReplaceChild("head_mouth", CubeListBuilder.create()
+			.texOffs(120, 68).addBox(1.25F, 3.9F, -5.65F, 1.0F, 1.0F, 1.0F)
+			.texOffs(124, 68).addBox(-2.25F, 3.9F, -5.65F, 1.0F, 1.0F, 1.0F),
+			PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+	}
+
 	private static PartDefinition jaw(PartDefinition parent) {
 		return parent.addOrReplaceChild("jaw", CubeListBuilder.create()
 			.texOffs(19, 55).addBox(-2.0F, 0.2F, -5.0F, 4.0F, 2.0F, 5.0F),
 			PartPose.offsetAndRotation(0.0F, 4.0F, -3.0F, 0.05F, 0.0F, 0.0F));
+	}
+
+	private static PartDefinition jaw_mouth(PartDefinition parent) {
+		return parent.addOrReplaceChild("jaw_mouth", CubeListBuilder.create()
+			.texOffs(0, 70).addBox(1.25F, -0.95F, -2.65F, 1.0F, 1.0F, 1.0F)
+			.texOffs(4, 70).addBox(-2.25F, -0.95F, -2.65F, 1.0F, 1.0F, 1.0F),
+			PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
 	}
 
 	private static PartDefinition trunk1(PartDefinition parent) {

@@ -12,6 +12,11 @@ public final class Noise {
 		return h ^ h >>> 31;
 	}
 
+	/** Math.hypot guards against overflow at the cost of ten times the work, and nothing here is anywhere near that large. */
+	public static double hypot(double a, double b) {
+		return Math.sqrt(a * a + b * b);
+	}
+
 	/** Uniform value in [0, 1). */
 	public static double rand(long seed, int x, int y, int z) {
 		return (hash(seed, x, y, z) >>> 11) * 0x1.0p-53;

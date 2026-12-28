@@ -16,7 +16,9 @@ public final class IchthyosaurLayer {
 		PartDefinition root = mesh.getRoot();
 		PartDefinition body = body(root);
 		PartDefinition head = head(body);
+		PartDefinition head_mouth = head_mouth(head);
 		PartDefinition jaw = jaw(head);
+		PartDefinition jaw_mouth = jaw_mouth(jaw);
 		PartDefinition tail1 = tail1(body);
 		PartDefinition tail2 = tail2(tail1);
 		PartDefinition tail3 = tail3(tail2);
@@ -38,27 +40,48 @@ public final class IchthyosaurLayer {
 			.texOffs(26, 0).addBox(-3.5F, -4.0F, 1.5F, 7.0F, 8.0F, 5.0F)
 			.texOffs(93, 0).addBox(-2.75F, -3.0F, 6.75F, 5.5F, 6.0F, 5.0F)
 			.texOffs(65, 14).addBox(-0.5F, -9.35F, 0.0F, 1.0F, 5.5F, 4.5F)
-			.texOffs(43, 25).addBox(-0.5F, -6.9F, 2.4F, 1.0F, 3.0F, 4.0F),
+			.texOffs(71, 25).addBox(-0.5F, -6.9F, 2.4F, 1.0F, 3.0F, 4.0F),
 			PartPose.offsetAndRotation(0.0F, 17.0F, 0.0F, 0.0F, 0.0F, 0.0F));
 	}
 
 	private static PartDefinition head(PartDefinition parent) {
 		return parent.addOrReplaceChild("head", CubeListBuilder.create()
-			.texOffs(84, 14).addBox(-2.25F, -2.5F, -7.0F, 4.5F, 5.0F, 4.0F)
+			.texOffs(102, 14).addBox(-2.25F, -2.5F, -7.0F, 4.5F, 5.0F, 4.0F)
 			.texOffs(29, 14).addBox(-2.5F, -2.75F, -3.25F, 5.0F, 5.5F, 4.0F)
-			.texOffs(83, 25).addBox(-0.75F, -0.823F, -17.0F, 1.5F, 1.0F, 5.0F)
-			.texOffs(0, 25).addBox(-1.25F, -1.459F, -11.8F, 2.5F, 2.0F, 5.0F)
-			.texOffs(45, 32).addBox(-2.7F, -1.7F, -5.0F, 1.0F, 1.5F, 1.5F)
-			.texOffs(50, 32).addBox(1.7F, -1.7F, -5.0F, 1.0F, 1.5F, 1.5F)
+			.texOffs(111, 25).addBox(-0.75F, -0.823F, -17.0F, 1.5F, 1.0F, 5.0F)
+			.texOffs(15, 25).addBox(-1.25F, -1.459F, -11.8F, 2.5F, 2.0F, 5.0F)
+			.texOffs(115, 33).addBox(-2.7F, -1.7F, -5.0F, 1.0F, 1.5F, 1.5F)
+			.texOffs(120, 33).addBox(1.7F, -1.7F, -5.0F, 1.0F, 1.5F, 1.5F)
 			.texOffs(0, 14).addBox(-0.5F, 0.1F, -16.4F, 1.0F, 1.0F, 9.5F),
 			PartPose.offsetAndRotation(0.0F, 0.0F, -8.6F, 0.0F, 0.0F, 0.0F));
 	}
 
+	private static PartDefinition head_mouth(PartDefinition parent) {
+		return parent.addOrReplaceChild("head_mouth", CubeListBuilder.create()
+			.texOffs(73, 33).addBox(-0.25F, -0.073F, -15.7F, 0.5F, 0.5F, 3.5F)
+			.texOffs(4, 38).addBox(-0.25F, 0.291F, -11.8F, 0.5F, 0.5F, 1.0F)
+			.texOffs(37, 33).addBox(-0.5F, 0.291F, -10.7F, 1.0F, 0.5F, 3.5F),
+			PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+	}
+
 	private static PartDefinition jaw(PartDefinition parent) {
 		return parent.addOrReplaceChild("jaw", CubeListBuilder.create()
-			.texOffs(30, 25).addBox(-0.5F, 0.023F, -10.6F, 1.0F, 1.0F, 5.5F)
-			.texOffs(15, 25).addBox(-1.0F, -0.091F, -5.3F, 2.0F, 1.5F, 5.5F),
+			.texOffs(45, 25).addBox(-0.5F, 0.023F, -10.6F, 1.0F, 1.0F, 5.5F)
+			.texOffs(30, 25).addBox(-1.0F, -0.091F, -5.3F, 2.0F, 1.5F, 5.5F)
+			.texOffs(84, 14).addBox(-0.5F, -0.6F, -10.2F, 1.0F, 1.0F, 8.0F),
 			PartPose.offsetAndRotation(0.0F, 1.0F, -5.6F, 0.04F, 0.0F, 0.0F));
+	}
+
+	private static PartDefinition jaw_mouth(PartDefinition parent) {
+		return parent.addOrReplaceChild("jaw_mouth", CubeListBuilder.create()
+			.texOffs(81, 33).addBox(-0.25F, -0.227F, -10.1F, 0.5F, 0.5F, 3.5F)
+			.texOffs(7, 38).addBox(-0.25F, -0.227F, -6.2F, 0.5F, 0.5F, 1.0F)
+			.texOffs(46, 33).addBox(-0.5F, -0.341F, -5.1F, 1.0F, 0.5F, 3.5F)
+			.texOffs(0, 38).addBox(-0.5F, -0.341F, -1.2F, 1.0F, 0.5F, 1.0F)
+			.texOffs(89, 33).addBox(-0.75F, -1.976F, -1.417F, 1.5F, 2.5F, 1.5F)
+			.texOffs(58, 25).addBox(-0.25F, -0.877F, -6.572F, 0.5F, 1.0F, 6.0F)
+			.texOffs(109, 33).addBox(-0.25F, -0.527F, -8.904F, 0.5F, 0.5F, 2.5F),
+			PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
 	}
 
 	private static PartDefinition tail1(PartDefinition parent) {
@@ -75,59 +98,59 @@ public final class IchthyosaurLayer {
 
 	private static PartDefinition tail3(PartDefinition parent) {
 		return parent.addOrReplaceChild("tail3", CubeListBuilder.create()
-			.texOffs(101, 14).addBox(-0.75F, -1.0F, -1.0F, 1.5F, 2.0F, 6.0F)
+			.texOffs(0, 25).addBox(-0.75F, -1.0F, -1.0F, 1.5F, 2.0F, 6.0F)
 			.texOffs(21, 14).addBox(-0.25F, -7.9F, 1.4F, 0.5F, 7.0F, 3.5F)
 			.texOffs(76, 14).addBox(-0.25F, 0.35F, 1.4F, 0.5F, 6.5F, 3.5F)
-			.texOffs(96, 25).addBox(-0.25F, -8.85F, 3.6F, 0.5F, 2.5F, 2.5F)
-			.texOffs(102, 25).addBox(-0.25F, 5.35F, 3.4F, 0.5F, 2.5F, 2.0F),
+			.texOffs(0, 33).addBox(-0.25F, -8.85F, 3.6F, 0.5F, 2.5F, 2.5F)
+			.texOffs(6, 33).addBox(-0.25F, 5.35F, 3.4F, 0.5F, 2.5F, 2.0F),
 			PartPose.offsetAndRotation(0.0F, 0.0F, 5.5F, 0.0F, 0.0F, 0.0F));
 	}
 
 	private static PartDefinition fin_fr1(PartDefinition parent) {
 		return parent.addOrReplaceChild("fin_fr1", CubeListBuilder.create()
-			.texOffs(53, 25).addBox(-3.33F, -1.1F, -1.44F, 4.0F, 2.0F, 3.5F),
+			.texOffs(81, 25).addBox(-3.33F, -1.1F, -1.44F, 4.0F, 2.0F, 3.5F),
 			PartPose.offsetAndRotation(-3.4F, 2.4F, -4.5F, 0.0F, 0.55F, -0.35F));
 	}
 
 	private static PartDefinition fin_fr2(PartDefinition parent) {
 		return parent.addOrReplaceChild("fin_fr2", CubeListBuilder.create()
-			.texOffs(107, 25).addBox(-4.07F, -0.6F, -1.08F, 4.0F, 1.0F, 2.5F),
+			.texOffs(11, 33).addBox(-4.07F, -0.6F, -1.08F, 4.0F, 1.0F, 2.5F),
 			PartPose.offsetAndRotation(-3.33F, 0.0F, 0.288F, 0.0F, 0.33F, 0.0F));
 	}
 
 	private static PartDefinition fin_fl1(PartDefinition parent) {
 		return parent.addOrReplaceChild("fin_fl1", CubeListBuilder.create()
-			.texOffs(68, 25).addBox(0.0F, -1.1F, -1.44F, 4.0F, 2.0F, 3.5F),
+			.texOffs(96, 25).addBox(0.0F, -1.1F, -1.44F, 4.0F, 2.0F, 3.5F),
 			PartPose.offsetAndRotation(3.4F, 2.4F, -4.5F, 0.0F, -0.55F, 0.35F));
 	}
 
 	private static PartDefinition fin_fl2(PartDefinition parent) {
 		return parent.addOrReplaceChild("fin_fl2", CubeListBuilder.create()
-			.texOffs(0, 32).addBox(0.0F, -0.6F, -1.08F, 4.0F, 1.0F, 2.5F),
+			.texOffs(24, 33).addBox(0.0F, -0.6F, -1.08F, 4.0F, 1.0F, 2.5F),
 			PartPose.offsetAndRotation(3.33F, 0.0F, 0.288F, 0.0F, -0.33F, 0.0F));
 	}
 
 	private static PartDefinition fin_br1(PartDefinition parent) {
 		return parent.addOrReplaceChild("fin_br1", CubeListBuilder.create()
-			.texOffs(13, 32).addBox(-1.8F, -1.1F, -0.88F, 2.5F, 2.0F, 2.0F),
+			.texOffs(55, 33).addBox(-1.8F, -1.1F, -0.88F, 2.5F, 2.0F, 2.0F),
 			PartPose.offsetAndRotation(-2.6F, 2.0F, 7.0F, 0.0F, 0.6F, -0.35F));
 	}
 
 	private static PartDefinition fin_br2(PartDefinition parent) {
 		return parent.addOrReplaceChild("fin_br2", CubeListBuilder.create()
-			.texOffs(31, 32).addBox(-2.2F, -0.6F, -0.66F, 2.0F, 1.0F, 1.5F),
+			.texOffs(95, 33).addBox(-2.2F, -0.6F, -0.66F, 2.0F, 1.0F, 1.5F),
 			PartPose.offsetAndRotation(-1.8F, 0.0F, 0.176F, 0.0F, 0.36F, 0.0F));
 	}
 
 	private static PartDefinition fin_bl1(PartDefinition parent) {
 		return parent.addOrReplaceChild("fin_bl1", CubeListBuilder.create()
-			.texOffs(22, 32).addBox(0.0F, -1.1F, -0.88F, 2.5F, 2.0F, 2.0F),
+			.texOffs(64, 33).addBox(0.0F, -1.1F, -0.88F, 2.5F, 2.0F, 2.0F),
 			PartPose.offsetAndRotation(2.6F, 2.0F, 7.0F, 0.0F, -0.6F, 0.35F));
 	}
 
 	private static PartDefinition fin_bl2(PartDefinition parent) {
 		return parent.addOrReplaceChild("fin_bl2", CubeListBuilder.create()
-			.texOffs(38, 32).addBox(0.0F, -0.6F, -0.66F, 2.0F, 1.0F, 1.5F),
+			.texOffs(102, 33).addBox(0.0F, -0.6F, -0.66F, 2.0F, 1.0F, 1.5F),
 			PartPose.offsetAndRotation(1.8F, 0.0F, 0.176F, 0.0F, -0.36F, 0.0F));
 	}
 }
