@@ -106,16 +106,19 @@ def pair(x, *rest):
     return [b, m]
 
 
+def nostrils(tip, size=1.0):
+    """Two dark holes that stand a hair out of the sides of the box at the tip of a snout."""
+    (x, y, z), (w, h, _) = tip["p"], tip["s"]
+    return pair(w / 2 - 0.4, y + h * 0.22, z + 0.7, 0.5, size, size, "dark")
+
+
 def jaws(length, w, h, tip=0.6, teeth=2, gape=0.14):
     """Snout with nostrils and separate teeth, plus the hinged lower jaw."""
     top = loft([(-length, -h * 0.36, w * tip, h * 0.6), (-length * 0.5, -h * 0.46, w * 0.8, h * 0.82), (0, -h * 0.5, w, h)], 2.5)
-    top += [mid(0, teeth / 2 - 0.2, -length + 0.4, w * tip * 0.96, teeth, length * 0.8, "teeth"),
-            ]
-    top += pair(w * tip * 0.5 - 0.7, -h * 0.5, -length + 1, 1, 1, 1.5, "dark")
-    top += [mid(0, -0.2, -length + 1, w * tip * 0.7, 0.5, length - 1, "mouth")]
+    top += [mid(0, teeth / 2 - 0.2, -length + 0.4, w * tip * 0.96, teeth, length * 0.8, "teeth")]
+    top += nostrils(top[0])
     low = loft([(-length + 0.6, 1.2, w * tip * 0.9, h * 0.26), (0, 1.4, w * 0.86, h * 0.4), (3, 1, w * 0.8, h * 0.4)], 3, "z", "skin", False)
-    low += [mid(0, 0.1, -length + 1, w * tip * 0.62, 0.5, length, "mouth"),
-            mid(0, -teeth / 2 + 0.6, -length + 1, w * tip * 0.8, teeth * 0.8, length * 0.7, "lowteeth")]
+    low += [mid(0, -teeth / 2 + 0.6, -length + 1, w * tip * 0.8, teeth * 0.8, length * 0.7, "lowteeth")]
     return top, low, gape
 
 
@@ -225,7 +228,7 @@ def feathers(parts, wing, fan, sickle=0):
 def guanlong():
     """An early tyrannosauroid: light, long-armed, with a tall thin crest over the snout."""
     torso = [(-12, -4, 5.5, 7.5), (-6, -3, 7.5, 10), (2, -3, 7.5, 9.5), (9, -4, 5, 6.5)]
-    crest = [mid(0, -6, -11, 0.6, 2.6, 12, "crest"), mid(0, -7.8, -9.6, 0.6, 2, 9.4, "crest"), mid(0, -9.2, -7, 0.6, 1.4, 6, "crest")]
+    crest = [mid(0, -5.2, -11, 0.6, 4, 12, "crest"), mid(0, -7.8, -9.6, 0.6, 2, 9.4, "crest"), mid(0, -9.2, -7, 0.6, 1.4, 6, "crest")]
     parts = theropod(torso, (9, 10, 6.5), 5.4, 3.6, [6, 5.5], [0.95, -0.35], [(5, 6.6), (4.2, 5.2), (3.8, 4.4)],
                      [10, 10, 10, 9, 9], [(5, 6.6), (4.2, 5), (3.2, 3.8), (2.4, 2.6), (1.6, 1.8), (1, 1)],
                      (9, 4.2, 4.4, 0.6, 1.3), (4.8, 5, 6), (1.7, 5.5), extras={"head": crest})
@@ -270,7 +273,7 @@ def diplodocus():
     """Whip-tailed giant that carries its neck low and far ahead; hips a little above the shoulders."""
     torso = [(-17, -1, 9, 12), (-9, 0, 14, 18), (1, -1, 15, 19), (10, -2, 12, 15), (17, -3, 8, 10)]
     head = [mid(0, -2, -4.6, 4.6, 4.2, 6), mid(0, -1.2, -9.4, 4, 2.8, 5.4), mid(0, -4, -4, 2.6, 0.8, 3.4)] + eyes(2.3, -3.4, -2.6)
-    head += pair(0.4, -2.9, -7.4, 0.9, 0.5, 0.9, "dark")
+    head += pair(0.4, -2.8, -7.4, 1, 0.5, 1, "dark")
     jaw = [mid(0, 0.8, -8.8, 3.6, 1.5, 9)]
     parts = quadruped(torso, (12, 12, 3.5), 7.6, (5.4, 5.4), (-11, 11), [12, 12, 12, 11, 10, 9], [1.02, 0.08, 0.06, 0.06, 0.04, 0.04],
                       [(9, 11), (7.4, 8.6), (6, 7), (5, 5.8), (4.2, 5), (3.6, 4.2), (3.2, 3.6)],
@@ -341,7 +344,7 @@ def iguanodon():
     """Heavy plant eater with a horse-like head, a horny beak and a spike for a thumb."""
     torso = [(-17, -1, 9, 12), (-9, -0.5, 13.5, 18), (1, -2, 14.5, 19), (10, -3, 11.5, 15), (16, -3, 8.5, 11)]
     head = [mid(0, -2.4, -6, 6, 6.6, 8), mid(0, -1.6, -11, 4.6, 5, 6), mid(0, -1, -14, 3.8, 3.8, 3.6), mid(0, -0.4, -15.4, 3.4, 3.4, 2.4, "beak"), mid(0, -5.6, -5.4, 4.2, 0.9, 6, "skin")] + eyes(3, -4.2, -4.6)
-    head += pair(1.5, -2.2, -13.4, 0.6, 1, 1.4, "dark")
+    head += pair(1.6, -2.2, -13.4, 0.5, 1, 1.4, "dark")
     jaw = [mid(0, 1, -12, 4.2, 2.6, 13), mid(0, 1, -14.4, 3, 2, 3, "beak")]
     parts = quadruped(torso, (12, 11, 3.5), 8, (5.4, 5.4), (-11, 8), [7, 7], [0.98, -0.24], [(9, 11), (7, 8.4), (6, 6.8)],
                       [12, 12, 11, 10], [(8.6, 11), (6.6, 8.4), (4.6, 5.6), (2.8, 3.2), (1.4, 1.4)], (head, jaw, (0, 1, 0)),
@@ -387,11 +390,12 @@ def tyrannosaur():
 
 def baryonyx():
     """Long straight neck, gharial jaws, strong arms with one huge claw."""
+    tip = mid(0, -1.8, -21.4, 5, 3.6, 3.4)
     torso = [(-19, -5, 8.5, 11), (-11, -4, 11.5, 15), (-1, -4, 12, 16), (8, -5, 10, 13), (14, -6, 8, 10.5)]
     parts = theropod(torso, (11, 11, 7), 8, 5.5, [8, 7], [1.12, -0.3], [(8, 11), (7, 8.5), (6, 7)],
                      [12, 12, 12, 11, 10], [(8, 10.5), (6.5, 8.5), (5, 6.5), (3.5, 4.5), (2.5, 3), (1, 1.5)],
                      (17, 5.5, 5.5, 0.56, 1.5), (6.5, 6.5, 8), (3.4, 7), spine=keel(torso, 3.4, "accent"),
-                     extras={"head": [mid(0, -6.6, -8, 1, 2, 5, "crest")] + [mid(0, -1.8, -21.4, 4.6, 3.6, 3.4)]})
+                     extras={"head": [mid(0, -6.6, -8, 1, 2, 5, "crest")] + [tip] + nostrils(tip)})
     for name, _, _, _, boxes in parts:
         if name in ("arm_r2", "arm_l2"):
             boxes.append(mid(0, 9, -1.6, 1.2, 4, 1.8, "claw"))
@@ -403,7 +407,7 @@ def dilophosaur():
     torso = [(-14, -4, 6, 8.5), (-7, -3, 8.5, 11.5), (2, -3, 8.5, 11.5), (10, -4, 6, 8)]
     crest = []
     for s in (-1, 1):
-        crest += [mid(s * 1.7, -6.3, -11, 0.5, 2.4, 13, "crest"), mid(s * 1.8, -8, -9.5, 0.5, 2, 10, "crest"), mid(s * 1.9, -9.4, -7.4, 0.5, 1.4, 6, "crest")]
+        crest += [mid(s * 1.7, -5.6, -11, 0.5, 3.8, 13, "crest"), mid(s * 1.8, -8, -9.5, 0.5, 2, 10, "crest"), mid(s * 1.9, -9.4, -7.4, 0.5, 1.4, 6, "crest")]
     return theropod(torso, (10, 10.5, 7), 6, 4, [7, 6], [0.95, -0.35], [(6, 8), (5, 6), (4.2, 5)],
                     [11, 11, 11, 10, 9], [(6, 8), (5, 6), (4, 4.5), (2.8, 3), (1.8, 2), (1, 1)],
                     (9.5, 4.8, 4.8, 0.62, 1.5), (5.4, 5.6, 7), (1.8, 5), spine=keel(torso, 1.4), extras={"head": crest})
@@ -423,8 +427,9 @@ def brachiosaur():
     """Giraffe build: front legs longer than the hind ones, sloping back, long neck, short tail."""
     torso = [(-20, -3, 13, 16), (-12, -1, 19, 23), (-1, 0, 20, 24), (9, 0, 16, 19), (16, -1, 10, 12)]
     head = [mid(0, -3, -5, 6, 5, 7), mid(0, -1.8, -11, 5.4, 3.4, 7), mid(0, -5.8, -6.4, 3.4, 2.4, 5, "skin"), mid(0, -7, -5, 2.2, 1.2, 3, "accent")] + eyes(3, -4.4, -2.6)
-    head += pair(0.5, -7, -5.4, 1, 0.6, 1, "dark")
-    jaw = [mid(0, 0.9, -10.4, 4.6, 1.8, 10.4), mid(0, -0.1, -10, 3.6, 0.5, 9, "mouth")]
+    # The arch of the nose comes down to the snout.
+    head += [mid(0, -4, -7.6, 3, 2.6, 3)] + pair(0.5, -7, -5.4, 1, 0.6, 1, "dark")
+    jaw = [mid(0, 0.9, -10.4, 4.6, 1.8, 10.4)]
     return quadruped(torso, (12, 12, 3.5), 9, (7.4, 6.6), (-13, 10), [13, 13, 12, 12, 10], [0.92, -0.16, -0.18, -0.16, -0.12],
                      [(13, 15), (10, 11.5), (8, 9), (6.6, 7.4), (5.4, 6), (4.6, 5)],
                      [10, 10, 10, 9], [(10, 12), (7.5, 9), (5, 6), (3, 3.4), (1.4, 1.4)], (head, jaw, (0, 0.4, 0)),
@@ -535,7 +540,7 @@ def matriarch():
         elif i % 3 == 1:
             garden += [mid(x + q, y - 2.6, z + q * 0.4, 0.5, 3.6 + q, 0.5, "sprout") for q in (-1.2, 1.2)]
     head = loft([(-15, 1, 8, 5), (-7, -0.4, 13, 8.5), (0, -1.4, 14, 11), (4, -1.6, 12, 11)], 2.5) + eyes(7, -5, -5, 2.5)
-    head += [mid(0, 3.2, -14.6, 7, 1.5, 9, "teeth"), mid(0, -7, -4, 9, 2, 7, "moss"), mid(0, -5.4, -10, 6, 1.6, 5, "moss")]
+    head += [mid(0, 3.2, -14.6, 7, 1.5, 9, "teeth"), mid(0, -6, -4, 9, 2.6, 7, "moss"), mid(0, -4.4, -10, 6, 2.4, 5, "moss")]
     for s in (-1, 1):
         head += [mid(s * 7.6, -4.5, 2, 2.5, 3, 6, "horn"), mid(s * 9, -1.5, 3, 2, 2.5, 5, "horn")]
     jaw = loft([(-14, 0.6, 7, 3), (0, 1, 11, 4.5)], 3, "z", "skin", False) + [mid(0, -0.8, -13, 6, 1.4, 8, "lowteeth")]
@@ -550,7 +555,7 @@ def rootmaw():
     """Original boss: a rooted trap. A bulb, five hinged petals with thorn teeth, whipping roots."""
     parts = [("body", None, (0, 24, 0), (0, 0, 0), loft([(-10, 0, 13, 13), (-5, 0, 20, 20), (0, 0, 24, 24)], 2.5, "y", "bark"))]
     parts += chain("neck", "body", (0, -9, 0), [0.1, 0.12, -0.1], [10, 10, 9], [(12, 12), (9.5, 9.5), (8, 8), (9, 9)], "y", "vine")
-    bulb = loft([(-9, 0, 15, 15), (-4, 0, 17, 17), (1, 0, 10, 10)], 2.5, "y", "vine") + [mid(0, -9.6, -5, 10, 1, 10, "mouth")]
+    bulb = loft([(-9, 0, 15, 15), (-4, 0, 17, 17), (1, 0, 10, 10)], 2.5, "y", "vine") + [mid(0, -9.6, -5, 10, 1, 10, "throat")]
     parts.append(("head", "neck3", (0, -9, 0), (0.5, 0, 0), bulb))
     for i in range(5):
         a = i * math.tau / 5
@@ -647,7 +652,7 @@ def ichthyosaur():
     parts = [("body", None, (0, 17, 0), (0, 0, 0), loft(torso, 3, seg=6) + [mid(0, -6.6, 0, 0.8, 5.4, 4.4, "crest"), mid(0, -5.4, 2.4, 0.8, 3, 4, "crest")])]
     head = loft([(-7, 0, 4.6, 5), (0.5, 0, 5.2, 5.8)], 3, seg=4) + loft([(-17, -0.3, 1.2, 1.1), (-6.6, -0.5, 2.6, 2.4)], 3, seg=5) + eyes(2.4, -1.7, -5) + [mid(0, 0.6, -16.4, 1.2, 1, 9.6, "teeth")]
     parts.append(("head", "body", (0, 0, -8.6), (0, 0, 0), head))
-    parts.append(("jaw", "head", (0, 1, -5.6), (0.04, 0, 0), loft([(-10.6, 0.5, 1, 0.8), (0, 0.7, 2.4, 1.6)], 3, seg=5)))
+    parts.append(("jaw", "head", (0, 1, -5.6), (0.04, 0, 0), loft([(-10.6, 0.5, 1, 0.8), (0, 0.7, 2.4, 1.6)], 3, seg=5) + [mid(0, -0.1, -10.2, 0.9, 0.9, 8, "lowteeth")]))
     parts += chain("tail", "body", (0, 0, 11), [0, 0, 0], [6, 5.5, 5], [(4.2, 4.8), (3, 3.4), (2, 2.4), (1.2, 1.6)], "z", "skin", {2: fluke})
     return parts + fins(((3.4, 2.4, -4.5), 0.55, 0.35, 7.4, 3.6), ((2.6, 2, 7), 0.6, 0.35, 4, 2.2))
 
@@ -675,7 +680,7 @@ def mosasaur():
 def harker():
     """Hunts in the dark by sound alone: no eyes, a bony mask, ears like sails and shelf fungus along the back."""
     torso = [(-13, -5, 6, 8), (-6, -4, 8, 11), (3, -3.6, 7.6, 10), (10, -4, 5, 7)]
-    ears = [box(-9.6, -10, -1.6, 7.4, 6.6, 0.6, "frill"), box(2.2, -10, -1.6, 7.4, 6.6, 0.6, "frill"), box(-12.6, -12.4, -1.5, 5, 6, 0.6, "frill"), box(7.6, -12.4, -1.5, 5, 6, 0.6, "frill"), mid(0, -5.6, -4.6, 3.4, 1.2, 5, "dome")]
+    ears = [box(-9.6, -10, -1.6, 7.4, 6.6, 0.6, "frill"), box(2.2, -10, -1.6, 7.4, 6.6, 0.6, "frill"), box(-12.6, -12.4, -1.5, 5, 6, 0.6, "frill"), box(7.6, -12.4, -1.5, 5, 6, 0.6, "frill"), mid(0, -4.9, -4.6, 3.4, 1.2, 5, "dome")]
     caps = [mid(-1.6, -9.6, -7, 5, 1.2, 5, "cap"), mid(-1.6, -8.4, -5.6, 1.6, 2, 1.8, "stem"), mid(1.8, -9.4, -0.6, 4.4, 1.2, 4.4, "cap"), mid(1.8, -8.4, 0.4, 1.4, 2, 1.6, "stem"), mid(-0.8, -8.8, 5, 3.4, 1, 3.4, "cap")]
     parts = theropod(torso, (10, 11, 7.5), 5.2, 3.6, [6, 6, 5], [1.05, -0.1, -0.35], [(5, 6.4), (4, 5), (3.6, 4.4), (3.4, 4)],
                      [10, 10, 9, 9, 8], [(5, 6.4), (4, 5), (3, 3.8), (2.2, 2.8), (1.5, 1.8), (0.8, 1)], (9.5, 4.2, 3.8), (5, 4.6, 6), (2.2, 8), {"head": ears}, spine=caps)
@@ -690,10 +695,10 @@ def dunkleosteus():
     plates = [mid(0, -4.8, -9, 15.4, 7.2, 11, "armour"), mid(0, 4.6, -9, 15, 7.6, 9.6, "armour"), mid(0, -9, -6.6, 6, 2.4, 9, "armour"), mid(0, -9.6, 5, 0.9, 5, 6, "crest"), mid(0, -8, 9.6, 0.9, 3, 4.4, "crest")]
     parts = [("body", None, (0, 15.6, 0), (0, 0, 0), loft(torso, 3, seg=8) + plates)]
     skull = [mid(0, -4, -9.4, 14.4, 8.4, 10.4, "armour"), mid(0, -4.6, -13.4, 11.4, 7, 5, "armour"), mid(0, -4.2, -15.4, 8, 5, 3, "armour"), mid(0, -8.8, -8, 7, 1.8, 8, "armour")]
-    skull += pair(5.4, -5.8, -11.6, 1.8, 4, 4, "horn") + [box(-8, -4.8, -10.6, 1, 2, 2, "eye"), box(7, -4.8, -10.6, 1, 2, 2, "eye")] + [mid(0, 0.6, -12, 8.6, 1.4, 12, "mouth")]
+    skull += pair(5.4, -5.8, -11.6, 1.8, 4, 4, "horn") + [box(-8, -4.8, -10.6, 1, 2, 2, "eye"), box(7, -4.8, -10.6, 1, 2, 2, "eye")]
     # The blades: two fangs in front, then a shearing edge.
     skull += pair(0.7, -1.6, -15.6, 2.6, 5.6, 2, "bone") + pair(3.4, -0.6, -14.2, 1.2, 3.4, 6.4, "bone")
-    jaw = [mid(0, 3.2, -11, 11, 4, 12, "armour"), mid(0, 3, -13.6, 7.6, 3.4, 3.4, "armour"), mid(0, 1, -11, 7, 0.8, 10, "mouth")] + pair(1, -1.8, -13.6, 1.8, 4.4, 1.8, "bone") + pair(3, -0.4, -12, 1.1, 2.6, 6, "bone")
+    jaw = [mid(0, 3.2, -11, 11, 4, 12, "armour"), mid(0, 3, -13.6, 7.6, 3.4, 3.4, "armour")] + pair(1, -1.8, -13.6, 1.8, 4.4, 1.8, "bone") + pair(3, -0.4, -12, 1.1, 2.6, 6, "bone")
     parts += [("head", "body", (0, 0, -8), (0, 0, 0), skull), ("jaw", "head", (0, 1.8, -0.6), (0.1, 0, 0), jaw)]
     fluke = {2: [mid(0, -3, 2, 0.9, 6, 7, "crest")], 3: [mid(0, -6, 1, 0.9, 9, 6.4, "crest"), mid(0, -11.4, 4, 0.9, 5, 5, "crest"), mid(0, 3.4, 0.4, 0.9, 6, 4.4, "crest")]}
     parts += chain("tail", "body", (0, 0.6, 16), [0, 0, -0.06, -0.1], [8, 8, 7, 7], [(6, 7.4), (4.6, 6), (3.2, 4.4), (2, 3), (1, 1.6)], "z", "skin", fluke)
@@ -815,6 +820,101 @@ SPECIES = {
     "Harker": (harker, (112, 104, 110), (166, 154, 154), (214, 200, 190), (84, 72, 84), (172, 104, 112), ("spots", 0.5, 0.62)),
     "Rootmaw": (rootmaw, (52, 66, 36), (82, 104, 48), (130, 140, 72), (40, 48, 30), (120, 52, 92), ("stripes", 0.5, 0.5)),
 }
+
+
+# What each animal has in its mouth besides a palate, a tongue and a throat.
+# pegs: blunt teeth of plant eaters, (first, last) as shares of the jaw from its tip; fangs: (pairs, length) of single long teeth.
+MOUTHS = {
+    "Tyrannosaur": dict(fangs=(5, 2.8)), "Baryonyx": dict(fangs=(4, 1.8)), "Ashfang": dict(fangs=(5, 3.4)), "Mosasaur": dict(fangs=(6, 2.6)), "MossMatriarch": dict(fangs=(3, 2.6)),
+    "Dilophosaurus": dict(fangs=(3, 1.6)), "Dakotaraptor": dict(fangs=(3, 1.4)), "Harker": dict(fangs=(4, 2.4)), "Plesiosaur": dict(fangs=(3, 1.2)),
+    "Diplodocus": dict(pegs=(0.0, 0.4)), "Brachiosaurus": dict(pegs=(0.0, 0.6)),
+    "Stegosaurus": dict(pegs=(0.3, 0.8)), "Kentrosaurus": dict(pegs=(0.3, 0.8)), "Iguanodon": dict(pegs=(0.32, 0.85)), "Triceratops": dict(pegs=(0.35, 0.85)), "Ankylosaurus": dict(pegs=(0.25, 0.8)), "Mammoth": dict(pegs=(0.35, 0.9)),
+}
+FLESH = ("skin", "coat", "trunk", "beak", "horn", "armour")
+
+
+def mouth(name, parts):
+    """Lines the jaws from inside: palate, floor, tongue, and a gullet that turns with the lower jaw and closes the gap at the hinge.
+
+    All of it is measured from the boxes of the head and the jaw, and lies inside them while the mouth is shut."""
+    byname = {p[0]: p for p in parts}
+    if "jaw" not in byname:
+        return parts
+    head, jaw, (_, py, pz) = byname["head"][4], byname["jaw"][4], byname["jaw"][2]
+    # Everything below is in the space of the jaw: its hinge is 0, the tip lies at negative z.
+    upper = [dict(b, p=(b["p"][0], b["p"][1] - py, b["p"][2] - pz)) for b in head if b["k"] in FLESH and abs(b["p"][0] + b["s"][0] / 2) < 0.4 and b["s"][0] >= 0.8]
+    lower = [b for b in jaw if b["k"] in FLESH and abs(b["p"][0] + b["s"][0] / 2) < 0.4 and b["s"][0] >= 0.8]
+    tip = min(b["p"][2] for b in lower)
+    long = -tip
+    at = lambda boxes, z: [b for b in boxes if b["p"][2] - 0.01 <= z <= b["p"][2] + b["s"][2] + 0.01]
+    floor = lambda z: min((b["p"][1] for b in at(lower, z)), default=min(b["p"][1] for b in lower))
+    width = lambda boxes, z: max((b["s"][0] for b in at(boxes, z)), default=0)
+
+    def roof(z):
+        near = [y for y in (b["p"][1] + b["s"][1] for b in at(upper, z)) if -2.4 < y < 1.5]
+        return max(near) if near else None
+
+    # Cut the jaw where the outline of either half changes, and line each stretch.
+    cuts = sorted({round(min(0.0, max(tip + 0.5, z)), 2) for b in lower + upper for z in (b["p"][2], b["p"][2] + b["s"][2])} | {round(tip + 0.5, 2), 0.0})
+    runs = []
+    for a, b in zip(cuts, cuts[1:]):
+        m = (a + b) / 2
+        if b - a < 0.4 or not at(lower, m):
+            continue
+        key = (floor(m), roof(m), width(lower, m), width(upper, m))
+        if runs and runs[-1][2] == key:
+            runs[-1][1] = b
+        else:
+            runs.append([a, b, key])
+    lining, palate = [], []
+    for a, b, (low, high, wl, wu) in runs:
+        lining.append(mid(0, low, a, max(0.5, wl - 0.9), 0.5, b - a, "mouth"))
+        if high is not None:
+            palate.append(mid(0, high + py, a + pz, max(0.5, min(wl, wu) - 0.9), 0.5, b - a, "palate"))
+    # The gullet: tall enough that it still meets the palate when the jaw hangs open by a radian.
+    skull = max((-b["p"][1] for b in at(upper, -long * 0.15)), default=4)
+    deep = min(long * 0.34, skull * 0.72 / 1.25)
+    wide = min(width(lower, -deep), width(upper, -deep) or 99) - 0.7
+    base = floor(-deep)
+    lining.append(mid(0, base + 0.5 - (deep * 1.25 + 0.5) / 2, -deep, max(0.5, wide), deep * 1.25 + 0.5, deep, "throat"))
+    # The tongue: a thick root and a thinner, narrower tip.
+    m = -long * 0.55
+    broad = max(0.5, width(lower, m) * 0.5)
+    lining.append(mid(0, floor(m) - 0.4, -long * 0.62, broad, 1, long * 0.62 - deep + 0.6, "tongue"))
+    lining.append(mid(0, floor(-long * 0.75) - 0.3, -long * 0.84, max(0.5, broad * 0.72), 0.5, long * 0.24, "tongue"))
+    more = MOUTHS.get(name, {})
+    if "pegs" in more:
+        first, last = more["pegs"]
+        a, b = tip + 0.6 + first * long, min(tip + 0.6 + last * long, 0.1 - deep)
+        m = (a + b) / 2
+        w = half(min(width(lower, m), width(upper, m)) - 0.6)
+        thick = 0.5 if w < 3.4 else 1
+        lining += pair(w / 2 - thick, floor(m) - 0.9, a, thick, 1, b - a, "lowpegs")
+        if roof(m) is not None:
+            palate += pair(w / 2 - thick, roof(m) + py - 0.1, a + pz, thick, 1, b - a, "pegs")
+            if first == 0:
+                # Long-necked ones rake leaves with a row of pegs across the tip.
+                lining.append(mid(0, floor(a) - 0.4, a - 0.3, w, 1, 0.6, "lowpegs"))
+                palate.append(mid(0, roof(a) + py + 0.4, a + pz - 0.3, w, 1, 0.6, "pegs"))
+    if "fangs" in more:
+        count, size = more["fangs"]
+        for i in range(count):
+            z = tip + 0.8 + long * 0.55 * i / count
+            s = size * (1 - 0.35 * abs(i - 1) / count)
+            thick = 1 if size > 2 else 0.5
+            if roof(z) is not None:
+                palate += pair(width(upper, z) / 2 - thick - 0.05, roof(z) + py - 0.4, z + pz, thick, s, thick, "fang")
+            if i < count - 1:
+                # The lower ones stand between the upper ones, further in.
+                z += long * 0.55 / count * 0.5
+                lining += pair(max(0.0, width(lower, z) / 2 - thick - 0.4), floor(z) - s * 0.7 + 0.3, z, thick, s * 0.7, thick, "fang")
+    head += palate
+    jaw += lining
+    return parts
+
+
+def build(name):
+    return mouth(name, SPECIES[name][0]())
 
 
 def value_noise(seed, p):
@@ -1098,10 +1198,54 @@ def shade(sp, kind, face, pos, t, gx, gy, w, h, seed):
         rgb = c((74, 56, 40) if kind == "bark" else side) * (0.72 + 0.5 * n)[..., None]
         rgb[np.abs(np.sin(pos[..., 0] * 1.1 + n * 4)) < 0.24] *= 0.7
         rgb[(value_noise(seed + 8, pos * 0.5) > 0.66)] = np.array((82, 118, 46)) * 0.9
-    elif kind == "mouth":
-        rgb = c((126, 44, 46)) * (0.75 + 0.4 * n)[..., None]
+    elif kind in ("mouth", "palate"):
+        # Wet flesh with a paler gum along the rim; the palate is ribbed across.
+        rim = np.minimum(gx, w - 1 - gx)
+        rgb = c((142, 58, 60) if kind == "palate" else (126, 44, 46)) * (0.75 + 0.4 * n)[..., None]
+        if kind == "palate" and face == "bottom":
+            rgb[np.floor(pos[..., 2] * 1.0) % 2 == 0] *= 0.8
+            rgb[np.abs(gx - (w - 1) / 2) < 0.8] *= 0.76
+        if face in ("top", "bottom") and w > 4:
+            rgb[rim == 0] = (178, 98, 92)
         if pattern == "cracks":
             glow[n > 0.55] = 170
+    elif kind == "throat":
+        # The way down: folds of flesh round a black hole. The sides are the muscle of the cheek.
+        rgb = c((118, 36, 40)) * (0.72 + 0.4 * n)[..., None]
+        if face in ("front", "back") or face == "top" and h == w:
+            x, y = (gx + 0.5) / w * 2 - 1, (gy + 0.5) / h * 2 - 1
+            far = np.hypot(x, y * 0.92 - (0.12 if face == "front" else 0))
+            rgb *= np.clip(0.35 + 0.85 * far, 0, 1.15)[..., None]
+            rgb[(np.sin(far * 13) > 0.7) & (far > 0.5)] *= 0.8
+            rgb[far < 0.52] = (34, 8, 12)
+            rgb[far < 0.36] = (12, 3, 5)
+            if pattern == "cracks":
+                rgb[far < 0.52], glow[far < 0.52] = (255, 120, 30), 230
+                rgb[far < 0.3] = (255, 214, 120)
+        else:
+            rgb[np.abs(np.sin(pos[..., 1] * 1.6 + pos[..., 2] * 0.8 + n * 3)) < 0.3] *= 0.76
+            rgb *= 0.86
+    elif kind == "tongue":
+        rgb = c((178, 88, 92)) * (0.82 + 0.28 * n)[..., None]
+        if face == "top":
+            rgb[np.abs(gx - (w - 1) / 2) < 0.8] *= 0.78
+            rgb[grain > 0.9] = (206, 126, 122)
+        elif face != "front":
+            rgb *= 0.8
+        if pattern == "cracks":
+            rgb *= 0.6
+    elif kind in ("pegs", "lowpegs"):
+        # Close-set blunt teeth for plants, worn brown at the gum.
+        out = (gy + 0.5) / h if kind == "pegs" else 1 - (gy + 0.5) / h
+        rgb = c((222, 206, 164)) * (0.82 + 0.18 * fine)[..., None]
+        rgb[out < 0.3] *= 0.8
+        rgb[gx % 3 == 2] *= 0.55
+        if face in ("top", "bottom"):
+            rgb *= 0.9
+    elif kind == "fang":
+        out = (gy + 0.5) / h
+        rgb = c((244, 236, 212)) * (0.84 + 0.16 * fine)[..., None]
+        rgb[out < 0.2] *= 0.8
     else:
         rgb = c((20, 16, 16))
     return rgb, alpha, glow, glow_rgb
@@ -1125,7 +1269,7 @@ SIZES = {"Tyrannosaur": 3.0, "Baryonyx": 2.5, "Dilophosaurus": 1.8, "Pachycephal
          "Kentrosaurus": 1.8, "Iguanodon": 2.4, "Mammoth": 3.0, "Plesiosaur": 2.6, "Brachiosaurus": 4.6, "Diplodocus": 4.2, "Archelon": 3.4}
 # Skeletons that can be dug up and put together.
 BONES = ("Tyrannosaur", "Triceratops", "Stegosaurus", "Brachiosaurus", "Ankylosaurus", "Dakotaraptor", "Pteranodon", "Mammoth", "Plesiosaur", "Mosasaur")
-SOFT = ("quill", "moss", "sprout", "fringe", "tuft", "membrane", "mouth", "crest", "accent", "cap", "stem", "nail", "trunk", "dome", "petal", "vine")
+SOFT = ("quill", "moss", "sprout", "fringe", "tuft", "membrane", "mouth", "palate", "throat", "tongue", "crest", "accent", "cap", "stem", "nail", "trunk", "dome", "petal", "vine")
 
 
 def skeleton(name, parts):
@@ -1158,7 +1302,7 @@ def skeleton(name, parts):
                 elif b["k"] not in soft and b["k"] != "dark":
                     (x, y, z), (w, h, d) = b["p"], b["s"]
                     f = 0.84 if b["k"] in ("skin", "coat") else 1
-                    bones.append(mid(x + w / 2, y + h / 2, z, w * f, h * f, d, b["k"] if b["k"] in ("teeth", "lowteeth") else "bone"))
+                    bones.append(mid(x + w / 2, y + h / 2, z, w * f, h * f, d, b["k"] if b["k"] in ("teeth", "lowteeth", "pegs", "lowpegs", "fang") else "bone"))
         else:
             for b in bs:
                 (x, y, z), (w, h, d) = b["p"], b["s"]
@@ -1335,29 +1479,37 @@ def file_name(name):
     return {"MossMatriarch": "moss_matriarch", "GiantSquid": "giant_squid"}.get(name, name.lower())
 
 
+INSIDE = ("mouth", "palate", "throat", "tongue", "pegs", "lowpegs", "fang")
+
+
+def layout(name, boxes):
+    """Packs the boxes into the smallest sheet: texture offsets, width, height."""
+    foot = lambda b: (math.ceil(2 * (b["s"][0] + b["s"][2])), math.ceil(b["s"][1] + b["s"][2]))
+    order = sorted(boxes, key=lambda e: (-foot(e[2])[1], -foot(e[2])[0]))
+    for width, height in ((128, 128), (256, 128), (256, 256), (512, 256), (512, 512), (1024, 512)):
+        offs, x, y, shelf = {}, 0, 0, 0
+        for pname, i, b in order:
+            fw, fh = foot(b)
+            if x + fw > width:
+                x, y, shelf = 0, y + shelf, 0
+            if y + fh > height:
+                break
+            offs[pname, i] = (x, y)
+            x, shelf = x + fw, max(shelf, fh)
+        else:
+            return offs, width, height
+    raise ValueError(f"{name} does not fit into a sheet")
+
+
 def write(name, sp, parts=None, java=None):
     """java: another name for a second layer built from the same species (its skeleton)."""
-    parts = parts or sp[0]()
+    parts = parts or build(name)
     origin = {None: np.zeros(3)}
     boxes = []
     for pname, parent, pivot, rot, bs in parts:
         origin[pname] = origin[parent] + np.array(pivot, float)
         boxes += [(pname, i, b) for i, b in enumerate(bs)]
-    foot = lambda b: (math.ceil(2 * (b["s"][0] + b["s"][2])), math.ceil(b["s"][1] + b["s"][2]))
-    for width, height in ((128, 128), (256, 128), (256, 256), (512, 256), (512, 512), (1024, 512)):
-        offs, x, y, shelf, fits = {}, 0, 0, 0, True
-        for pname, i, b in sorted(boxes, key=lambda e: (-foot(e[2])[1], -foot(e[2])[0])):
-            fw, fh = foot(b)
-            if x + fw > width:
-                x, y, shelf = 0, y + shelf, 0
-            if y + fh > height:
-                fits = False
-                break
-            offs[pname, i] = (x, y)
-            x, shelf = x + fw, max(shelf, fh)
-        if fits:
-            break
-    assert fits, name
+    offs, width, height = layout(name, boxes)
     def paint(sp):
         px = np.zeros((height * RES, width * RES, 4))
         gl = np.zeros_like(px)
@@ -1395,23 +1547,30 @@ def write(name, sp, parts=None, java=None):
     px, gl = paint(sp)
     low = file_name(name) + ("_bones" if java else "")
     os.makedirs(TEX, exist_ok=True)
-    Image.fromarray(px.astype(np.uint8), "RGBA").save(f"{TEX}/{low}.png")
+    Image.fromarray(px.astype(np.uint8)).save(f"{TEX}/{low}.png")
     if gl[..., 3].any():
-        Image.fromarray(gl.astype(np.uint8), "RGBA").save(f"{TEX}/{low}_glow.png")
+        Image.fromarray(gl.astype(np.uint8)).save(f"{TEX}/{low}_glow.png")
     if not java and name in ALPHAS:
         back, side, belly, mark, accent = ALPHAS[name]
-        Image.fromarray(paint((sp[0], back, side, belly, mark, accent, sp[6]))[0].astype(np.uint8), "RGBA").save(f"{TEX}/{low}_alpha.png")
+        Image.fromarray(paint((sp[0], back, side, belly, mark, accent, sp[6]))[0].astype(np.uint8)).save(f"{TEX}/{low}_alpha.png")
     if not java and name in SIZES:
-        Image.fromarray(armour(boxes, origin, offs, (height, width)).astype(np.uint8), "RGBA").save(f"{TEX}/{low}_armor.png")
+        Image.fromarray(armour(boxes, origin, offs, (height, width)).astype(np.uint8)).save(f"{TEX}/{low}_armor.png")
     name = java or name
 
     f = lambda q: f"{round(float(q), 3)}F"
     methods, calls = [], []
-    for k, (pname, parent, pivot, rot, bs) in enumerate(parts):
-        cubes = "".join(f"\n\t\t\t.texOffs({offs[pname, i][0]}, {offs[pname, i][1]}).addBox({', '.join(f(q) for q in (*b['p'], *b['s']))})" for i, b in enumerate(bs))
-        calls.append(f"\t\tPartDefinition {pname} = {pname}({parent or 'root'});")
-        methods.append(f"\tprivate static PartDefinition {pname}(PartDefinition parent) {{\n\t\treturn parent.addOrReplaceChild(\"{pname}\", CubeListBuilder.create(){cubes},\n"
+    def method(pname, parent, pivot, rot, bs, chosen):
+        cubes = "".join(f"\n\t\t\t.texOffs({offs[pname, i][0]}, {offs[pname, i][1]}).addBox({', '.join(f(q) for q in (*b['p'], *b['s']))})" for i, b in enumerate(bs) if (b["k"] in INSIDE) == chosen)
+        own = pname + "_mouth" if chosen else pname
+        calls.append(f"\t\tPartDefinition {own} = {own}({parent or 'root'});")
+        methods.append(f"\tprivate static PartDefinition {own}(PartDefinition parent) {{\n\t\treturn parent.addOrReplaceChild(\"{own}\", CubeListBuilder.create(){cubes},\n"
                        f"\t\t\tPartPose.offsetAndRotation({', '.join(f(q) for q in (*pivot, *rot))}));\n\t}}\n")
+
+    for pname, parent, pivot, rot, bs in parts:
+        method(pname, parent, pivot, rot, bs, False)
+        # Teeth and flesh are a part of their own, which the game leaves out far away.
+        if pname in ("head", "jaw") and any(b["k"] in INSIDE for b in bs):
+            method(pname, pname, (0, 0, 0), (0, 0, 0), bs, True)
     nl = "\n"
     os.makedirs(JAVA, exist_ok=True)
     with open(f"{JAVA}/{name}Layer.java", "w", newline="\n") as out:
@@ -1491,10 +1650,19 @@ def preview(all_parts, path):
     Image.fromarray(np.vstack(rows).clip(0, 255).astype(np.uint8)).save(path)
 
 
+def flesh(name):
+    return write(name, SPECIES[name])
+
+
+def bones(name):
+    return write(name, SPECIES[name], skeleton(name, build(name)), f"{name}Bones")
+
+
 def everything():
-    done = {name: write(name, sp) for name, sp in SPECIES.items()}
-    for name in BONES:
-        write(name, SPECIES[name], skeleton(name, SPECIES[name][0]()), f"{name}Bones")
+    from concurrent.futures import ProcessPoolExecutor
+    with ProcessPoolExecutor() as pool:
+        done = dict(zip(SPECIES, pool.map(flesh, SPECIES)))
+        list(pool.map(bones, BONES))
     seats(done)
     hulls(done)
     return done

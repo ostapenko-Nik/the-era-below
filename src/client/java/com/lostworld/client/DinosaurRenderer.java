@@ -48,6 +48,14 @@ public class DinosaurRenderer<T extends Dinosaur> extends MobRenderer<T, DinoMod
 	}
 
 	@Override
+	public void render(T entity, float yaw, float partialTick, PoseStack pose, MultiBufferSource buffers, int light) {
+		// Beyond this a tooth is smaller than a pixel. Large heads keep theirs for longer.
+		double reach = 40 + 6 * entity.getBbWidth();
+		getModel().detail(entityRenderDispatcher.distanceToSqr(entity) < reach * reach);
+		super.render(entity, yaw, partialTick, pose, buffers, light);
+	}
+
+	@Override
 	protected void scale(T entity, PoseStack pose, float partialTick) {
 		pose.scale(scale, scale, scale);
 	}

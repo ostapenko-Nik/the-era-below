@@ -23,7 +23,9 @@ public final class PlesiosaurLayer {
 		PartDefinition neck6 = neck6(neck5);
 		PartDefinition neck7 = neck7(neck6);
 		PartDefinition head = head(neck7);
+		PartDefinition head_mouth = head_mouth(head);
 		PartDefinition jaw = jaw(head);
+		PartDefinition jaw_mouth = jaw_mouth(jaw);
 		PartDefinition tail1 = tail1(body);
 		PartDefinition tail2 = tail2(tail1);
 		PartDefinition tail3 = tail3(tail2);
@@ -98,10 +100,23 @@ public final class PlesiosaurLayer {
 		return parent.addOrReplaceChild("head", CubeListBuilder.create()
 			.texOffs(100, 55).addBox(-1.5F, -2.413F, -8.5F, 3.0F, 2.5F, 5.5F)
 			.texOffs(48, 46).addBox(-2.0F, -3.254F, -2.95F, 4.0F, 3.5F, 5.5F)
-			.texOffs(44, 71).addBox(-2.3F, -3.0F, -3.4F, 1.0F, 1.5F, 1.5F)
-			.texOffs(49, 71).addBox(1.3F, -3.0F, -3.4F, 1.0F, 1.5F, 1.5F)
+			.texOffs(105, 71).addBox(-2.3F, -3.0F, -3.4F, 1.0F, 1.5F, 1.5F)
+			.texOffs(110, 71).addBox(1.3F, -3.0F, -3.4F, 1.0F, 1.5F, 1.5F)
 			.texOffs(0, 63).addBox(-1.0F, -0.45F, -8.0F, 2.0F, 1.5F, 6.5F),
 			PartPose.offsetAndRotation(0.0F, -4.0F, 0.0F, -0.55F, 0.0F, 0.0F));
+	}
+
+	private static PartDefinition head_mouth(PartDefinition parent) {
+		return parent.addOrReplaceChild("head_mouth", CubeListBuilder.create()
+			.texOffs(44, 71).addBox(-0.5F, -0.163F, -6.9F, 1.0F, 0.5F, 4.0F)
+			.texOffs(83, 71).addBox(-1.25F, -0.004F, -2.4F, 2.5F, 0.5F, 3.0F)
+			.texOffs(120, 71).addBox(0.95F, -0.313F, -6.6F, 0.5F, 1.0F, 0.5F)
+			.texOffs(122, 71).addBox(-1.45F, -0.313F, -6.6F, 0.5F, 1.0F, 0.5F)
+			.texOffs(124, 71).addBox(0.95F, -0.313F, -5.133F, 0.5F, 1.0F, 0.5F)
+			.texOffs(126, 71).addBox(-1.45F, -0.313F, -5.133F, 0.5F, 1.0F, 0.5F)
+			.texOffs(0, 76).addBox(0.95F, -0.313F, -3.667F, 0.5F, 1.0F, 0.5F)
+			.texOffs(2, 76).addBox(-1.45F, -0.313F, -3.667F, 0.5F, 1.0F, 0.5F),
+			PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
 	}
 
 	private static PartDefinition jaw(PartDefinition parent) {
@@ -110,6 +125,20 @@ public final class PlesiosaurLayer {
 			.texOffs(17, 63).addBox(-1.75F, 0.23F, -3.25F, 3.5F, 1.5F, 5.0F)
 			.texOffs(34, 63).addBox(-1.0F, -0.7F, -7.4F, 2.0F, 1.0F, 5.5F),
 			PartPose.offsetAndRotation(0.0F, 0.2F, 0.6F, 0.06F, 0.0F, 0.0F));
+	}
+
+	private static PartDefinition jaw_mouth(PartDefinition parent) {
+		return parent.addOrReplaceChild("jaw_mouth", CubeListBuilder.create()
+			.texOffs(54, 71).addBox(-0.5F, 0.161F, -7.5F, 1.0F, 0.5F, 4.0F)
+			.texOffs(94, 71).addBox(-1.25F, -0.02F, -3.0F, 2.5F, 0.5F, 3.0F)
+			.texOffs(64, 71).addBox(-1.5F, -2.264F, -1.989F, 3.0F, 3.0F, 2.0F)
+			.texOffs(74, 71).addBox(-0.5F, -0.489F, -4.96F, 1.0F, 1.0F, 3.5F)
+			.texOffs(115, 71).addBox(-0.25F, -0.139F, -6.72F, 0.5F, 0.5F, 2.0F)
+			.texOffs(8, 76).addBox(0.1F, -0.031F, -6.467F, 0.5F, 0.5F, 0.5F)
+			.texOffs(10, 76).addBox(-0.6F, -0.031F, -6.467F, 0.5F, 0.5F, 0.5F)
+			.texOffs(4, 76).addBox(0.1F, -0.129F, -5.0F, 0.5F, 1.0F, 0.5F)
+			.texOffs(6, 76).addBox(-0.6F, -0.129F, -5.0F, 0.5F, 1.0F, 0.5F),
+			PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
 	}
 
 	private static PartDefinition tail1(PartDefinition parent) {

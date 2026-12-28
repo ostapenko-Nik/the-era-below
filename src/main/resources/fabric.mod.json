@@ -5,7 +5,12 @@
   "name": "The Era Below",
   "description": "A gigantic dinosaur cavern hidden under an ancient glacier.",
   "icon": "assets/lostworld/icon.png",
-  "authors": [],
+  "authors": ["ostapenko-Nik"],
+  "contact": {
+    "homepage": "https://www.curseforge.com/minecraft/mc-mods/the-era-below",
+    "sources": "https://github.com/ostapenko-Nik/the-era-below",
+    "issues": "https://github.com/ostapenko-Nik/the-era-below/issues"
+  },
   "license": "MIT",
   "environment": "*",
   "entrypoints": {

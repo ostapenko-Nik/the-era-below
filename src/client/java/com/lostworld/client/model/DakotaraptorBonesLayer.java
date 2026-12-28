@@ -18,7 +18,9 @@ public final class DakotaraptorBonesLayer {
 		PartDefinition neck1 = neck1(body);
 		PartDefinition neck2 = neck2(neck1);
 		PartDefinition head = head(neck2);
+		PartDefinition head_mouth = head_mouth(head);
 		PartDefinition jaw = jaw(head);
+		PartDefinition jaw_mouth = jaw_mouth(jaw);
 		PartDefinition tail1 = tail1(body);
 		PartDefinition tail2 = tail2(tail1);
 		PartDefinition tail3 = tail3(tail2);
@@ -107,11 +109,31 @@ public final class DakotaraptorBonesLayer {
 			PartPose.offsetAndRotation(0.0F, -5.0F, 0.0F, -0.36F, 0.0F, 0.0F));
 	}
 
+	private static PartDefinition head_mouth(PartDefinition parent) {
+		return parent.addOrReplaceChild("head_mouth", CubeListBuilder.create()
+			.texOffs(119, 60).addBox(1.2F, -0.575F, -11.1F, 0.5F, 1.0F, 0.5F)
+			.texOffs(121, 60).addBox(-1.7F, -0.575F, -11.1F, 0.5F, 1.0F, 0.5F)
+			.texOffs(123, 60).addBox(1.2F, -0.575F, -8.735F, 0.5F, 1.5F, 0.5F)
+			.texOffs(125, 60).addBox(-1.7F, -0.575F, -8.735F, 0.5F, 1.5F, 0.5F)
+			.texOffs(0, 62).addBox(1.2F, -0.575F, -6.37F, 0.5F, 1.0F, 0.5F)
+			.texOffs(2, 62).addBox(-1.7F, -0.575F, -6.37F, 0.5F, 1.0F, 0.5F),
+			PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+	}
+
 	private static PartDefinition jaw(PartDefinition parent) {
 		return parent.addOrReplaceChild("jaw", CubeListBuilder.create()
 			.texOffs(0, 16).addBox(-1.5F, 0.571F, -12.9F, 3.0F, 1.5F, 11.5F)
 			.texOffs(75, 40).addBox(-1.0F, -0.6F, -12.5F, 2.0F, 1.0F, 6.5F),
 			PartPose.offsetAndRotation(0.0F, 0.2F, 1.0F, 0.14F, 0.0F, 0.0F));
+	}
+
+	private static PartDefinition jaw_mouth(PartDefinition parent) {
+		return parent.addOrReplaceChild("jaw_mouth", CubeListBuilder.create()
+			.texOffs(4, 62).addBox(0.85F, 0.005F, -10.918F, 0.5F, 1.0F, 0.5F)
+			.texOffs(6, 62).addBox(-1.35F, 0.005F, -10.918F, 0.5F, 1.0F, 0.5F)
+			.texOffs(8, 62).addBox(0.85F, -0.109F, -8.552F, 0.5F, 1.0F, 0.5F)
+			.texOffs(10, 62).addBox(-1.35F, -0.109F, -8.552F, 0.5F, 1.0F, 0.5F),
+			PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
 	}
 
 	private static PartDefinition tail1(PartDefinition parent) {

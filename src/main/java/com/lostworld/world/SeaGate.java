@@ -80,7 +80,7 @@ public final class SeaGate {
 				continue;
 			}
 			Point gate = of(cavern);
-			if (Math.hypot(player.getX() - gate.x(), player.getZ() - gate.z()) < 110) {
+			if (Noise.hypot(player.getX() - gate.x(), player.getZ() - gate.z()) < 110) {
 				open(level, cavern, gate);
 			}
 		}
@@ -102,7 +102,7 @@ public final class SeaGate {
 		double wide = MaelstromBlockEntity.radius(1);
 		for (int dx = -ARMS; dx <= ARMS; dx++) {
 			for (int dz = -ARMS; dz <= ARMS; dz++) {
-				double r = Math.hypot(dx, dz);
+				double r = Noise.hypot(dx, dz);
 				if (r > ARMS) {
 					continue;
 				}

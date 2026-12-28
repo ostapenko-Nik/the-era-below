@@ -44,6 +44,6 @@ $options = Join-Path $game 'options.txt'
 if (-not (Test-Path -LiteralPath $options)) {
 	[IO.File]::WriteAllLines($options, @('lang:ru_ru', 'renderDistance:12', 'simulationDistance:8'))
 }
-$java = @("$PSScriptRoot\.jdk", 'C:\Users\Public\CodexTools\java21\jdk-21.0.12.1+1') | Where-Object { Test-Path -LiteralPath "$_\bin\java.exe" } | Select-Object -First 1
+$java = @("$PSScriptRoot\.jdk") | Where-Object { Test-Path -LiteralPath "$_\bin\java.exe" } | Select-Object -First 1
 if ($java) { $env:JAVA_HOME = $java }
 & "$PSScriptRoot\gradlew.bat" runShaders

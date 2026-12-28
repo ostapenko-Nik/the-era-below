@@ -17,7 +17,9 @@ public final class ArchelonLayer {
 		PartDefinition body = body(root);
 		PartDefinition neck1 = neck1(body);
 		PartDefinition head = head(neck1);
+		PartDefinition head_mouth = head_mouth(head);
 		PartDefinition jaw = jaw(head);
+		PartDefinition jaw_mouth = jaw_mouth(jaw);
 		PartDefinition tail1 = tail1(body);
 		PartDefinition tail2 = tail2(tail1);
 		PartDefinition fin_fr1 = fin_fr1(body);
@@ -38,27 +40,27 @@ public final class ArchelonLayer {
 			.texOffs(0, 71).addBox(-12.5F, 0.45F, -17.0F, 25.0F, 3.5F, 6.5F)
 			.texOffs(126, 71).addBox(-10.5F, -3.582F, -16.8F, 21.0F, 3.5F, 6.0F)
 			.texOffs(0, 91).addBox(-6.5F, -5.677F, -16.6F, 13.0F, 2.5F, 6.0F)
-			.texOffs(0, 100).addBox(-1.75F, -7.515F, -16.2F, 3.5F, 2.0F, 4.5F)
+			.texOffs(25, 100).addBox(-1.75F, -7.515F, -16.2F, 3.5F, 2.0F, 4.5F)
 			.texOffs(81, 61).addBox(-15.75F, 0.45F, -10.8F, 31.5F, 3.5F, 6.5F)
 			.texOffs(167, 38).addBox(-13.25F, -4.965F, -10.6F, 26.5F, 4.5F, 6.0F)
 			.texOffs(94, 81).addBox(-8.25F, -7.691F, -10.4F, 16.5F, 3.5F, 6.0F)
-			.texOffs(16, 100).addBox(-1.75F, -9.617F, -10.0F, 3.5F, 2.0F, 4.5F)
+			.texOffs(41, 100).addBox(-1.75F, -9.617F, -10.0F, 3.5F, 2.0F, 4.5F)
 			.texOffs(173, 50).addBox(-17.0F, 0.45F, -4.6F, 34.0F, 3.5F, 6.5F)
 			.texOffs(0, 38).addBox(-14.25F, -5.907F, -4.4F, 28.5F, 5.5F, 6.0F)
 			.texOffs(0, 81).addBox(-8.75F, -8.447F, -4.2F, 17.5F, 3.5F, 6.0F)
-			.texOffs(32, 100).addBox(-1.75F, -10.669F, -3.8F, 3.5F, 2.0F, 4.5F)
+			.texOffs(57, 100).addBox(-1.75F, -10.669F, -3.8F, 3.5F, 2.0F, 4.5F)
 			.texOffs(0, 61).addBox(-17.0F, 0.45F, 1.6F, 34.0F, 3.5F, 6.5F)
 			.texOffs(69, 38).addBox(-14.25F, -5.907F, 1.8F, 28.5F, 5.5F, 6.0F)
 			.texOffs(47, 81).addBox(-8.75F, -8.447F, 2.0F, 17.5F, 3.5F, 6.0F)
-			.texOffs(48, 100).addBox(-1.75F, -10.669F, 2.4F, 3.5F, 2.0F, 4.5F)
+			.texOffs(73, 100).addBox(-1.75F, -10.669F, 2.4F, 3.5F, 2.0F, 4.5F)
 			.texOffs(157, 61).addBox(-15.75F, 0.45F, 7.8F, 31.5F, 3.5F, 6.5F)
 			.texOffs(0, 50).addBox(-13.25F, -4.965F, 8.0F, 26.5F, 4.5F, 6.0F)
 			.texOffs(139, 81).addBox(-8.25F, -7.691F, 8.2F, 16.5F, 3.5F, 6.0F)
-			.texOffs(64, 100).addBox(-1.75F, -9.617F, 8.6F, 3.5F, 2.0F, 4.5F)
+			.texOffs(89, 100).addBox(-1.75F, -9.617F, 8.6F, 3.5F, 2.0F, 4.5F)
 			.texOffs(63, 71).addBox(-12.5F, 0.45F, 14.0F, 25.0F, 3.5F, 6.5F)
 			.texOffs(180, 71).addBox(-10.5F, -3.582F, 14.2F, 21.0F, 3.5F, 6.0F)
 			.texOffs(38, 91).addBox(-6.5F, -5.677F, 14.4F, 13.0F, 2.5F, 6.0F)
-			.texOffs(80, 100).addBox(-1.75F, -7.515F, 14.8F, 3.5F, 2.0F, 4.5F),
+			.texOffs(105, 100).addBox(-1.75F, -7.515F, 14.8F, 3.5F, 2.0F, 4.5F),
 			PartPose.offsetAndRotation(0.0F, 15.0F, 0.0F, 0.0F, 0.0F, 0.0F));
 	}
 
@@ -73,18 +75,37 @@ public final class ArchelonLayer {
 			.texOffs(151, 50).addBox(-3.0F, -3.577F, -9.0F, 6.0F, 6.0F, 5.0F)
 			.texOffs(231, 0).addBox(-3.75F, -4.191F, -4.0F, 7.5F, 7.5F, 5.0F)
 			.texOffs(94, 91).addBox(-2.25F, -2.7F, -12.4F, 4.5F, 5.0F, 4.0F)
-			.texOffs(141, 100).addBox(-1.5F, 1.35F, -13.0F, 3.0F, 2.5F, 1.5F)
-			.texOffs(150, 100).addBox(-3.9F, -2.4F, -7.0F, 1.0F, 1.5F, 1.5F)
-			.texOffs(155, 100).addBox(2.9F, -2.4F, -7.0F, 1.0F, 1.5F, 1.5F)
-			.texOffs(111, 100).addBox(1.0F, -4.8F, -6.0F, 2.5F, 1.0F, 5.0F)
-			.texOffs(126, 100).addBox(-3.5F, -4.8F, -6.0F, 2.5F, 1.0F, 5.0F),
+			.texOffs(237, 100).addBox(-1.5F, 1.35F, -13.0F, 3.0F, 2.5F, 1.5F)
+			.texOffs(0, 107).addBox(-3.9F, -2.4F, -7.0F, 1.0F, 1.5F, 1.5F)
+			.texOffs(5, 107).addBox(2.9F, -2.4F, -7.0F, 1.0F, 1.5F, 1.5F)
+			.texOffs(170, 100).addBox(1.0F, -4.8F, -6.0F, 2.5F, 1.0F, 5.0F)
+			.texOffs(185, 100).addBox(-3.5F, -4.8F, -6.0F, 2.5F, 1.0F, 5.0F),
 			PartPose.offsetAndRotation(0.0F, -0.4F, -7.0F, 0.0F, 0.0F, 0.0F));
+	}
+
+	private static PartDefinition head_mouth(PartDefinition parent) {
+		return parent.addOrReplaceChild("head_mouth", CubeListBuilder.create()
+			.texOffs(10, 107).addBox(-1.75F, 2.05F, -10.5F, 3.5F, 0.5F, 1.5F)
+			.texOffs(136, 100).addBox(-1.75F, 2.173F, -9.0F, 3.5F, 0.5F, 5.0F)
+			.texOffs(211, 100).addBox(-1.75F, 3.059F, -4.0F, 3.5F, 0.5F, 3.0F),
+			PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
 	}
 
 	private static PartDefinition jaw(PartDefinition parent) {
 		return parent.addOrReplaceChild("jaw", CubeListBuilder.create()
 			.texOffs(138, 38).addBox(-2.25F, -0.324F, -10.0F, 4.5F, 2.0F, 10.0F),
 			PartPose.offsetAndRotation(0.0F, 2.8F, -1.0F, 0.05F, 0.0F, 0.0F));
+	}
+
+	private static PartDefinition jaw_mouth(PartDefinition parent) {
+		return parent.addOrReplaceChild("jaw_mouth", CubeListBuilder.create()
+			.texOffs(20, 107).addBox(-1.75F, -0.574F, -9.5F, 3.5F, 0.5F, 1.5F)
+			.texOffs(153, 100).addBox(-1.75F, -0.574F, -8.0F, 3.5F, 0.5F, 5.0F)
+			.texOffs(224, 100).addBox(-1.75F, -0.574F, -3.0F, 3.5F, 0.5F, 3.0F)
+			.texOffs(111, 91).addBox(-2.0F, -4.699F, -3.4F, 4.0F, 5.0F, 3.5F)
+			.texOffs(200, 100).addBox(-1.0F, -1.224F, -6.2F, 2.0F, 1.0F, 3.5F)
+			.texOffs(246, 100).addBox(-0.75F, -0.874F, -8.4F, 1.5F, 0.5F, 2.5F),
+			PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
 	}
 
 	private static PartDefinition tail1(PartDefinition parent) {
@@ -95,7 +116,7 @@ public final class ArchelonLayer {
 
 	private static PartDefinition tail2(PartDefinition parent) {
 		return parent.addOrReplaceChild("tail2", CubeListBuilder.create()
-			.texOffs(96, 100).addBox(-1.25F, -1.0F, -1.0F, 2.5F, 2.0F, 5.0F),
+			.texOffs(121, 100).addBox(-1.25F, -1.0F, -1.0F, 2.5F, 2.0F, 5.0F),
 			PartPose.offsetAndRotation(0.0F, 0.0F, 4.0F, 0.1F, 0.0F, 0.0F));
 	}
 
@@ -107,7 +128,7 @@ public final class ArchelonLayer {
 
 	private static PartDefinition fin_fr2(PartDefinition parent) {
 		return parent.addOrReplaceChild("fin_fr2", CubeListBuilder.create()
-			.texOffs(111, 91).addBox(-14.85F, -0.6F, -2.7F, 15.0F, 1.0F, 6.5F),
+			.texOffs(126, 91).addBox(-14.85F, -0.6F, -2.7F, 15.0F, 1.0F, 6.5F),
 			PartPose.offsetAndRotation(-12.15F, 0.0F, 0.72F, 0.0F, 0.33F, 0.0F));
 	}
 
@@ -119,7 +140,7 @@ public final class ArchelonLayer {
 
 	private static PartDefinition fin_fl2(PartDefinition parent) {
 		return parent.addOrReplaceChild("fin_fl2", CubeListBuilder.create()
-			.texOffs(154, 91).addBox(0.0F, -0.6F, -2.7F, 15.0F, 1.0F, 6.5F),
+			.texOffs(169, 91).addBox(0.0F, -0.6F, -2.7F, 15.0F, 1.0F, 6.5F),
 			PartPose.offsetAndRotation(12.15F, 0.0F, 0.72F, 0.0F, -0.33F, 0.0F));
 	}
 
@@ -131,7 +152,7 @@ public final class ArchelonLayer {
 
 	private static PartDefinition fin_br2(PartDefinition parent) {
 		return parent.addOrReplaceChild("fin_br2", CubeListBuilder.create()
-			.texOffs(197, 91).addBox(-7.15F, -0.6F, -2.22F, 7.0F, 1.0F, 5.5F),
+			.texOffs(212, 91).addBox(-7.15F, -0.6F, -2.22F, 7.0F, 1.0F, 5.5F),
 			PartPose.offsetAndRotation(-5.85F, 0.0F, 0.592F, 0.0F, 0.51F, 0.0F));
 	}
 
@@ -143,7 +164,7 @@ public final class ArchelonLayer {
 
 	private static PartDefinition fin_bl2(PartDefinition parent) {
 		return parent.addOrReplaceChild("fin_bl2", CubeListBuilder.create()
-			.texOffs(222, 91).addBox(0.0F, -0.6F, -2.22F, 7.0F, 1.0F, 5.5F),
+			.texOffs(0, 100).addBox(0.0F, -0.6F, -2.22F, 7.0F, 1.0F, 5.5F),
 			PartPose.offsetAndRotation(5.85F, 0.0F, 0.592F, 0.0F, -0.51F, 0.0F));
 	}
 }

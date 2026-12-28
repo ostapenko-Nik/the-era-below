@@ -40,14 +40,26 @@ public class DinoModel<T extends Dinosaur> extends HierarchicalModel<T> {
 	/** Slow, heavy animals take long strides. */
 	private final float pace;
 
+	/** Every part, so that nobody has to walk the tree for each animal in each frame. */
+	private final ModelPart[] parts;
+	/** Teeth, tongue and gullet: too small to be seen from afar. */
+	private final List<ModelPart> mouth = new ArrayList<>();
+
 	public DinoModel(ModelPart root, float pace) {
 		this.root = root;
+		parts = root.getAllParts().toArray(ModelPart[]::new);
 		this.pace = pace;
 		body = root.getChild("body");
 		neck = chain(body, "neck");
 		ModelPart last = neck.isEmpty() ? body : neck.getLast();
 		head = last.getChild("head");
 		jaw = head.hasChild("jaw") ? head.getChild("jaw") : null;
+		if (head.hasChild("head_mouth")) {
+			mouth.add(head.getChild("head_mouth"));
+		}
+		if (jaw != null && jaw.hasChild("jaw_mouth")) {
+			mouth.add(jaw.getChild("jaw_mouth"));
+		}
 		tail = chain(body, "tail");
 		trunk = chain(head, "trunk");
 		petals = new ArrayList<>();
@@ -91,6 +103,18 @@ public class DinoModel<T extends Dinosaur> extends HierarchicalModel<T> {
 		return out;
 	}
 
+	public void detail(boolean near) {
+		for (ModelPart part : mouth) {
+			part.visible = near;
+		}
+	}
+
+	private void rest() {
+		for (ModelPart part : parts) {
+			part.resetPose();
+		}
+	}
+
 	public ModelPart body() {
 		return body;
 	}
@@ -101,7 +125,7 @@ public class DinoModel<T extends Dinosaur> extends HierarchicalModel<T> {
 
 	/** Leaves only some of the bones of a skeleton in view: skull, spine, ribs, limbs, tail. */
 	public void mount(int bones) {
-		root.getAllParts().forEach(ModelPart::resetPose);
+		rest();
 		head.getAllParts().forEach(part -> part.skipDraw = (bones & 1) == 0);
 		neck.forEach(part -> part.skipDraw = (bones & 2) == 0);
 		body.skipDraw = (bones & 4) == 0;
@@ -133,7 +157,7 @@ public class DinoModel<T extends Dinosaur> extends HierarchicalModel<T> {
 
 	@Override
 	public void setupAnim(T entity, float walk, float speed, float age, float headYaw, float headPitch) {
-		root.getAllParts().forEach(ModelPart::resetPose);
+		rest();
 		fallen = entity.deathTime > 20;
 		float phase = age + entity.getId() * 13;
 		float yaw = Mth.clamp(headYaw, -70, 70) * Mth.DEG_TO_RAD;

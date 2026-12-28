@@ -74,7 +74,7 @@ public final class CavernLocator {
 			return null;
 		}
 		Place place = placeOf(Math.floorDiv(x, CELL), Math.floorDiv(z, CELL));
-		return Math.hypot(x - place.x, z - place.z) < Cavern.MAX_REACH + extra ? cellAt(x, z) : null;
+		return Noise.hypot(x - place.x, z - place.z) < Cavern.MAX_REACH + extra ? cellAt(x, z) : null;
 	}
 
 	/** Whether any part of this box, however deep or high, lies in a cavern or on its glacier. */
@@ -105,7 +105,7 @@ public final class CavernLocator {
 				int cx = (int) x + i * CELL;
 				int cz = (int) z + j * CELL;
 				Place place = placeOf(Math.floorDiv(cx, CELL), Math.floorDiv(cz, CELL));
-				double d = Math.hypot(place.x - x, place.z - z);
+				double d = Noise.hypot(place.x - x, place.z - z);
 				if (d < best) {
 					best = d;
 					bx = cx;
@@ -124,7 +124,7 @@ public final class CavernLocator {
 				out.add(cellAt(x + i * CELL, z + j * CELL));
 			}
 		}
-		out.sort(Comparator.comparingDouble(c -> Math.hypot(c.shaft.x() - x, c.shaft.z() - z)));
+		out.sort(Comparator.comparingDouble(c -> Noise.hypot(c.shaft.x() - x, c.shaft.z() - z)));
 		return out;
 	}
 

@@ -173,7 +173,8 @@ public class ShotBot implements ClientModInitializer {
 				return;
 			}
 		}
-		if (Tides.busy) {
+		if (Tides.busy || Grove.busy) {
+			ticks = Math.min(ticks, 100);
 			return;
 		}
 		if (skip || calm > 60 || ticks > 3000) {
@@ -394,6 +395,11 @@ public class ShotBot implements ClientModInitializer {
 			skip = true;
 			return;
 		}
+		if (shot[1].equals("grove")) {
+			// name grove seconds: animals crossing the thickest wood
+			Grove.run(level, player, cavern, Integer.parseInt(shot[2]), shot.length > 3 ? Integer.parseInt(shot[3]) : -1);
+			return;
+		}
 		if (shot[1].equals("audit")) {
 			Audit.run(level, cavern, Integer.parseInt(shot[2]));
 			skip = true;
@@ -466,7 +472,23 @@ public class ShotBot implements ClientModInitializer {
 		}
 		if (shot[1].equals("pose")) {
 			// name pose type u v distance: a fresh animal standing still in the open
-			double[] at = shot[3].equals("field") ? Scenes.field() : point(level, cavern, new String[] {"", shot[3], shot[4], "1"}, 1);
+			boolean stage = shot[3].equals("stage");
+			double[] at = shot[3].equals("field") ? Scenes.field() : point(level, cavern, new String[] {"", stage ? "0.2" : shot[3], stage ? "-0.6" : shot[4], "1"}, 1);
+			if (stage) {
+				// A level meadow with nothing in the way of the camera.
+				for (Entity old : level.getEntitiesOfClass(com.lostworld.entity.Dinosaur.class, new net.minecraft.world.phys.AABB(at[0] - 60, at[1] - 30, at[2] - 60, at[0] + 60, at[1] + 60, at[2] + 60))) {
+					old.discard();
+				}
+				int gy = (int) Math.floor(at[1]);
+				for (int x = -24; x <= 24; x++) {
+					for (int z = -24; z <= 24; z++) {
+						for (int y = -2; y < 26; y++) {
+							BlockPos spot = new BlockPos((int) Math.floor(at[0]) + x, gy + y, (int) Math.floor(at[2]) + z);
+							level.setBlock(spot, (y < 0 ? net.minecraft.world.level.block.Blocks.MOSS_BLOCK : y == 0 && x % 4 == 0 && z % 4 == 0 ? net.minecraft.world.level.block.Blocks.LIGHT : net.minecraft.world.level.block.Blocks.AIR).defaultBlockState(), 2 | 16);
+						}
+					}
+				}
+			}
 			posed = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.get(LostWorld.id(shot[2])).create(level);
 			((net.minecraft.world.entity.Mob) posed).setNoAi(true);
 			double lift = shot[2].equals("pteranodon") ? 7 : 0;

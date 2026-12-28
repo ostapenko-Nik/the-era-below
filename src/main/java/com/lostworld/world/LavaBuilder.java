@@ -83,7 +83,7 @@ final class LavaBuilder {
 		if (along < 0.25 || Math.abs(t) > WIDE || c.zone != Zone.LAVA && c.zone != Zone.ASH) {
 			return;
 		}
-		double gradient = Math.hypot(cavern.wallDistance(x + 2, z) - cavern.wallDistance(x - 2, z), cavern.wallDistance(x, z + 2) - cavern.wallDistance(x, z - 2)) / 4;
+		double gradient = Noise.hypot(cavern.wallDistance(x + 2, z) - cavern.wallDistance(x - 2, z), cavern.wallDistance(x, z + 2) - cavern.wallDistance(x, z - 2)) / 4;
 		double b = (c.d - CLIFF) / Math.max(0.0012, gradient);
 		if (b < -FRONT || b > BACK) {
 			return;
@@ -133,7 +133,7 @@ final class LavaBuilder {
 			boolean free = true;
 			for (int k = 0; k < 3; k++) {
 				double[] fall = cavern.fall(cavern.lavaFalls() + k, 14);
-				free &= Math.hypot(px - fall[2], pz - fall[3]) > 48;
+				free &= Noise.hypot(px - fall[2], pz - fall[3]) > 48;
 			}
 			if (!free) {
 				continue;

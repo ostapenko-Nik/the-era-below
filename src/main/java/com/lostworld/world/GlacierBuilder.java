@@ -89,7 +89,7 @@ public final class GlacierBuilder {
 		int ix = (int) Math.floor(x);
 		int iz = (int) Math.floor(z);
 		Cavern.Column c = cavern.column(ix, iz);
-		if (c.d > 0.9 || cavern.peak(ix, iz) > 0 || Math.hypot(x - cavern.shaft.x(), z - cavern.shaft.z()) < 60) {
+		if (c.d > 0.9 || cavern.peak(ix, iz) > 0 || Noise.hypot(x - cavern.shaft.x(), z - cavern.shaft.z()) < 60) {
 			return null;
 		}
 		int ground = cavern.naturalHeight(ix, iz);
@@ -163,7 +163,7 @@ public final class GlacierBuilder {
 				if (!builder.inside(i, k)) {
 					continue;
 				}
-				double d = Math.hypot(i + 0.5 - x, k + 0.5 - z) / r;
+				double d = Noise.hypot(i + 0.5 - x, k + 0.5 - z) / r;
 				if (d > 1) {
 					continue;
 				}
@@ -179,7 +179,7 @@ public final class GlacierBuilder {
 	}
 
 	private void tunnel(Hall a, Hall b) {
-		double length = Math.hypot(b.x - a.x, b.z - a.z);
+		double length = Noise.hypot(b.x - a.x, b.z - a.z);
 		if (builder.far((a.x + b.x) / 2, (a.z + b.z) / 2, length / 2 + 14)) {
 			return;
 		}
@@ -266,7 +266,7 @@ public final class GlacierBuilder {
 		}
 		for (int dx = -3; dx <= 3; dx++) {
 			for (int dz = -3; dz <= 3; dz++) {
-				double d = Math.hypot(dx, dz);
+				double d = Noise.hypot(dx, dz);
 				if (!builder.inside(x + dx, z + dz) || d > 3.4) {
 					continue;
 				}
@@ -338,7 +338,7 @@ public final class GlacierBuilder {
 	/** Level ground: cuts what sticks up, fills what is missing. */
 	private void pad(Cavern.Site site, int base, double radius, int clear) {
 		draw(site, 0, base, 0, 0, (int) radius + 5, 14, clear, (a, h, c, x, y, z) -> {
-			double r = Math.hypot(a, c) + 1.6 * Noise.at(seed + 240, x * 0.2, z * 0.2);
+			double r = Noise.hypot(a, c) + 1.6 * Noise.at(seed + 240, x * 0.2, z * 0.2);
 			if (r > radius + 4) {
 				return null;
 			}
@@ -366,7 +366,7 @@ public final class GlacierBuilder {
 			double hull = wide * Math.sqrt(Math.clamp((h + 5) / 6.5, 0.0, 1.0));
 			boolean in = Math.abs(c) <= hull && a > -18 && a < 21 && h >= -5;
 			// A hole the ice has torn into the side: the way in.
-			if (Math.hypot(Math.hypot(a - 2, h + 0.6), c - 5) < 3.1 && h > -3.4) {
+			if (Noise.hypot(Noise.hypot(a - 2, h + 0.6), c - 5) < 3.1 && h > -3.4) {
 				return AIR;
 			}
 			if (in && h < 5.2) {
@@ -389,7 +389,7 @@ public final class GlacierBuilder {
 			for (int m = 0; m < 2; m++) {
 				double at = m == 0 ? -4 : 9;
 				double tall = m == 0 ? 25 : 17;
-				if (Math.hypot(a - at, c) < 0.75 && h > -4 && h < tall) {
+				if (Noise.hypot(a - at, c) < 0.75 && h > -4 && h < tall) {
 					return LOG.setValue(RotatedPillarBlock.AXIS, Direction.Axis.Y);
 				}
 				for (double yard : new double[] {tall * 0.52, tall * 0.84}) {
@@ -517,7 +517,7 @@ public final class GlacierBuilder {
 	private void tower(Cavern.Site site, int base) {
 		pad(site, base, 9, 4);
 		draw(site, 0, base, 0, 0, 8, 3, 24, (a, h, c, x, y, z) -> {
-			double r = Math.hypot(a, c);
+			double r = Noise.hypot(a, c);
 			double angle = Math.atan2(c, a);
 			double torn = 19 + 7 * Noise.at(seed + 247, Math.cos(angle) * 1.4 + site.x(), Math.sin(angle) * 1.4 + site.z());
 			double speck = Noise.rand(seed + 248, x, y, z);
@@ -552,7 +552,7 @@ public final class GlacierBuilder {
 	private void shrine(Cavern.Site site, int base) {
 		pad(site, base, 13, 14);
 		draw(site, 0, base, 0, 0, 12, 0, 14, (a, h, c, x, y, z) -> {
-			double r = Math.hypot(a, c);
+			double r = Noise.hypot(a, c);
 			double angle = Math.atan2(c, a);
 			double broken = Noise.at(seed + 249, Math.cos(angle) * 1.5 + site.z(), Math.sin(angle) * 1.5);
 			BlockState dark = Blocks.BLUE_ICE.defaultBlockState();
@@ -579,7 +579,7 @@ public final class GlacierBuilder {
 					break;
 				}
 				double reach = 4.2 * Math.cos(t * 1.75);
-				if (Math.hypot(a - Math.cos(at) * reach, c - Math.sin(at) * reach) < 1.25 - 0.7 * t) {
+				if (Noise.hypot(a - Math.cos(at) * reach, c - Math.sin(at) * reach) < 1.25 - 0.7 * t) {
 					return Blocks.BONE_BLOCK.defaultBlockState();
 				}
 			}
@@ -662,7 +662,7 @@ public final class GlacierBuilder {
 			double a = Noise.rand(seed, i, 257, 0) * Math.PI * 2;
 			double r = 0.75 * Math.sqrt(Noise.rand(seed, i, 258, 0));
 			Point p = cavern.toWorld(Math.cos(a) * r, Math.sin(a) * r);
-			if (builder.far(p.x(), p.z(), 14) || Math.hypot(p.x() - cavern.shaft.x(), p.z() - cavern.shaft.z()) < 80) {
+			if (builder.far(p.x(), p.z(), 14) || Noise.hypot(p.x() - cavern.shaft.x(), p.z() - cavern.shaft.z()) < 80) {
 				continue;
 			}
 			for (int k = 0; k < 3; k++) {

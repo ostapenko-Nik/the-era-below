@@ -855,6 +855,9 @@ public class Pteranodon extends Dinosaur {
 				speed = SLOWEST;
 				setDeltaMovement(heading(getYRot() + side * 120, -30).scale(0.6));
 				setYRot(getYRot() + side * 12);
+				if (trapped == 10) {
+					squeeze();
+				}
 				if (trapped > 40) {
 					relocate(2);
 					trapped = 0;

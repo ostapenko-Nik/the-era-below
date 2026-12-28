@@ -19,6 +19,7 @@ public final class RootmawLayer {
 		PartDefinition neck2 = neck2(neck1);
 		PartDefinition neck3 = neck3(neck2);
 		PartDefinition head = head(neck3);
+		PartDefinition head_mouth = head_mouth(head);
 		PartDefinition petal1 = petal1(head);
 		PartDefinition petal2 = petal2(head);
 		PartDefinition petal3 = petal3(head);
@@ -77,9 +78,14 @@ public final class RootmawLayer {
 
 	private static PartDefinition head(PartDefinition parent) {
 		return parent.addOrReplaceChild("head", CubeListBuilder.create()
-			.texOffs(78, 0).addBox(-8.5F, -9.0F, -8.5F, 17.0F, 10.0F, 17.0F)
-			.texOffs(110, 78).addBox(-5.0F, -10.1F, -5.0F, 10.0F, 1.0F, 10.0F),
+			.texOffs(78, 0).addBox(-8.5F, -9.0F, -8.5F, 17.0F, 10.0F, 17.0F),
 			PartPose.offsetAndRotation(0.0F, -9.0F, 0.0F, 0.5F, 0.0F, 0.0F));
+	}
+
+	private static PartDefinition head_mouth(PartDefinition parent) {
+		return parent.addOrReplaceChild("head_mouth", CubeListBuilder.create()
+			.texOffs(110, 78).addBox(-5.0F, -10.1F, -5.0F, 10.0F, 1.0F, 10.0F),
+			PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
 	}
 
 	private static PartDefinition petal1(PartDefinition parent) {
