@@ -95,6 +95,19 @@ public final class CavernLocator {
 		}
 	}
 
+	/** Whether a cavern or its glacier begins within this many blocks of the column. */
+	boolean within(int x, int z, int gap) {
+		Cavern cavern = near(x, z, gap);
+		if (cavern == null) {
+			return false;
+		}
+		// The nearest wall lies towards the middle, or as good as.
+		double dx = cavern.centerX - x;
+		double dz = cavern.centerZ - z;
+		double far = Noise.hypot(dx, dz);
+		return far <= gap || cavern.wallDistance(x, z) < 1.05 || cavern.wallDistance(x + dx / far * gap, z + dz / far * gap) < 1.05;
+	}
+
 	/** The cavern whose middle is closest. Only that one is worked out. */
 	public Cavern closest(double x, double z) {
 		int bx = 0;

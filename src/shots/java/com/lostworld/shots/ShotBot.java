@@ -400,6 +400,23 @@ public class ShotBot implements ClientModInitializer {
 			Grove.run(level, player, cavern, Integer.parseInt(shot[2]), shot.length > 3 ? Integer.parseInt(shot[3]) : -1);
 			return;
 		}
+		if (shot[1].equals("neighbours")) {
+			// name neighbours cells [seconds]: cave biomes of other mods that lie against the caverns of the cells around
+			Neighbours.scan(level, Integer.parseInt(shot[2]));
+			skip = true;
+			return;
+		}
+		if (shot[1].equals("border")) {
+			// name border x z chunks: generates the chunks around and looks for what other mods have put where it does not belong
+			Neighbours.border(level, Integer.parseInt(shot[2]), Integer.parseInt(shot[3]), Integer.parseInt(shot[4]));
+			skip = true;
+			return;
+		}
+		if (shot[1].equals("links")) {
+			Neighbours.links(level, player);
+			skip = true;
+			return;
+		}
 		if (shot[1].equals("audit")) {
 			Audit.run(level, cavern, Integer.parseInt(shot[2]));
 			skip = true;

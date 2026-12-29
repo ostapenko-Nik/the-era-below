@@ -332,7 +332,8 @@ final class Tides {
 		player.removeAllEffects();
 		player.setHealth(20);
 		for (int i = 0; i < 4; i++) {
-			player.setItemSlot(SLOTS[i], shot.length > 2 ? new net.minecraft.world.item.ItemStack(com.lostworld.item.ArmorSets.SHELLGUARD.items[i]) : net.minecraft.world.item.ItemStack.EMPTY);
+			player.setItemSlot(SLOTS[i], shot.length > 2 && shot[2].equals("diving") ? new net.minecraft.world.item.ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse("alexscaves:diving_" + new String[] {"helmet", "chestplate", "leggings", "boots"}[i])))
+				: shot.length > 2 ? new net.minecraft.world.item.ItemStack(com.lostworld.item.ArmorSets.SHELLGUARD.items[i]) : net.minecraft.world.item.ItemStack.EMPTY);
 		}
 		player.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.WATER_BREATHING, 2000));
 		player.teleportTo(sea, o.getX() + 0.5, o.getY() + 2, o.getZ() + 0.5, 0, 0);

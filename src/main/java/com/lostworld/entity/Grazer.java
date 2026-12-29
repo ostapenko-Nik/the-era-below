@@ -4,7 +4,6 @@ import java.util.List;
 
 import com.lostworld.LostWorld;
 
-import net.minecraft.tags.ItemTags;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
@@ -35,7 +34,7 @@ public class Grazer extends Dinosaur {
 
 	@Override
 	public boolean eats(ItemStack stack) {
-		return stack.is(ItemTags.COW_FOOD) || stack.is(ItemTags.LEAVES) || stack.is(ItemTags.HORSE_FOOD) || stack.is(LostWorld.HORSETAIL.asItem()) || stack.is(LostWorld.GIANT_FERN.asItem());
+		return stack.is(LostWorld.HERBIVORE_FOOD);
 	}
 
 	@Override

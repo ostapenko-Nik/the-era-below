@@ -9,6 +9,7 @@ import com.llamalad7.mixinextras.sugar.Local;
 import com.lostworld.LostWorld;
 import com.lostworld.world.CavernHost;
 import com.lostworld.world.CavernLocator;
+import com.lostworld.world.RareCaves;
 
 import net.minecraft.core.HolderLookup;
 import net.minecraft.server.level.ChunkMap;
@@ -33,7 +34,9 @@ abstract class ChunkMapMixin {
 		if (level.dimension() == Level.OVERWORLD && generator instanceof NoiseBasedChunkGenerator noise && LostWorld.biomeHolders != null) {
 			// The cavern needs the depth of the usual overworld and room for its roof.
 			boolean fits = Math.max(noise.getMinY(), level.getMinBuildHeight()) <= -64 && level.getMaxBuildHeight() >= 256;
-			((CavernHost) noise.getBiomeSource()).lostworld$setLocator(fits ? new CavernLocator(noise, randomState, seed, LostWorld.biomeHolders) : null);
+			CavernLocator locator = fits ? new CavernLocator(noise, randomState, seed, LostWorld.biomeHolders) : null;
+			((CavernHost) noise.getBiomeSource()).lostworld$setLocator(locator);
+			RareCaves.watch(locator, seed);
 			if (!fits) {
 				LostWorld.LOGGER.warn("The overworld is too shallow for The Era Below, no caverns will generate");
 			}

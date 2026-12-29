@@ -14,7 +14,6 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.tags.ItemTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -646,7 +645,7 @@ public abstract class Dinosaur extends PathfinderMob implements PlayerRideableJu
 
 	/** Food for a tame animal. */
 	public boolean eats(ItemStack stack) {
-		return stack.is(ItemTags.MEAT);
+		return stack.is(LostWorld.CARNIVORE_FOOD);
 	}
 
 	@Override

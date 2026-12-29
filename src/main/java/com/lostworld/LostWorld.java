@@ -136,6 +136,11 @@ public class LostWorld implements ModInitializer {
 	public static final ResourceKey<net.minecraft.world.level.Level> SEA_LEVEL = ResourceKey.create(Registries.DIMENSION, id("hushed_sea"));
 	/** Every biome under the ice. */
 	public static final TagKey<Biome> CAVERN = TagKey.create(Registries.BIOME, id("cavern"));
+	/** What tame animals take from the hand. Data packs and other mods may add to it. */
+	public static final TagKey<Item> CARNIVORE_FOOD = TagKey.create(Registries.ITEM, id("carnivore_food"));
+	public static final TagKey<Item> HERBIVORE_FOOD = TagKey.create(Registries.ITEM, id("herbivore_food"));
+	/** Armour that holds against the weight of the Abyss, each piece a quarter of it. */
+	public static final TagKey<Item> WITHSTANDS_PRESSURE = TagKey.create(Registries.ITEM, id("withstands_pressure"));
 	/** What dinosaurs simply push through. */
 	public static final TagKey<Block> FOLIAGE = TagKey.create(Registries.BLOCK, id("foliage"));
 

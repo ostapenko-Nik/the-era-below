@@ -73,6 +73,7 @@ Languages: English, Russian.
 
 - The cavern is huge, so generating it for the first time can be heavy on slower computers.
 - Tested with Sodium 0.6.13, Iris 1.8.8 and the Complementary Reimagined r5.10.1 shader pack.
+- Works with Alex's Caves (the Fabric ports *Refabricated* 2.0.2-6 and *Continued* 1.1.3): the caves keep out of each other's way, beasts eat the food of both mods, and diving gear holds in the Abyss.
 - Tested together with large sets of world generation, cave and content mods. Reports are welcome.
 
 License: MIT

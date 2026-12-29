@@ -34,7 +34,7 @@ loom {
             client()
             name 'Screenshots'
             source sourceSets.shots
-            runDir 'run-shots'
+            runDir findProperty('shotsDir') ?: 'run-shots'
             vmArg '-Xmx5G'
             vmArg "-Dshots.seed=${findProperty('shotsSeed') ?: 20090701}"
             vmArg "-Dshots.x=${findProperty('shotsX') ?: 0}"
@@ -63,6 +63,10 @@ dependencies {
     mappings loom.officialMojangMappings()
     modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
     modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+    // -PwithMods=folder runs the game together with the jars in there, -Ploader_version=x with a newer loader if they ask for one.
+    if (findProperty('withMods')) {
+        modLocalRuntime fileTree(dir: findProperty('withMods'), include: '*.jar')
+    }
 }
 
 processResources {

@@ -2,7 +2,6 @@ package com.lostworld;
 
 import java.util.List;
 
-import com.lostworld.item.ArmorSets;
 import com.lostworld.world.SeaShape;
 
 import net.minecraft.core.registries.Registries;
@@ -13,6 +12,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 
 /** The weight of the water in the Abyss. Shell armour carries a quarter of it for each piece. */
 public final class Pressure {
@@ -39,7 +39,10 @@ public final class Pressure {
 			if (weight <= 0 || player.isCreative() || player.isSpectator() || player.hasEffect(LostWorld.DEEP_CALM)) {
 				continue;
 			}
-			int pieces = ArmorSets.SHELLGUARD.pieces(player);
+			int pieces = 0;
+			for (ItemStack worn : player.getArmorSlots()) {
+				pieces += worn.is(LostWorld.WITHSTANDS_PRESSURE) ? 1 : 0;
+			}
 			if (pieces == 4) {
 				continue;
 			}

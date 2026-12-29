@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.4.1 - 2026-12-29
+
+### Alex's Caves
+Works with both Fabric ports for 1.21.1, *Refabricated* and *Continued*.
+- Their cave biomes no longer run into a cavern of The Era Below, where they ended up as solid rock with a wall cut through. One that would come too close is left out as a whole, and cave maps lead to the others. In land that is already generated nothing changes.
+- Beasts take the food of the other mod: meat eaters dinosaur chops and nuggets, plant eaters tree stars and ferns.
+- Diving gear holds against the pressure of the Abyss like the Shell Set does.
+- Dinosaurs of both mods know each other: none tramples the eggs of the other mod, subterranodons flee from our hunters, and vallumraptors hunt troodons and archaeopteryxes.
+
+### Changed
+- Food for tame beasts and armour against the pressure are item tags now (`carnivore_food`, `herbivore_food`, `withstands_pressure`), so data packs and other mods can add to them.
+- The Wither can no longer break the seals of the Drowned City, and the Deep Maw counts as a boss for other mods.
+
 ## 1.4.0 - 2026-12-28
 
 ### Added

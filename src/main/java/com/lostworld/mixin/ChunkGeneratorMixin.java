@@ -16,6 +16,7 @@ import com.lostworld.world.Cavern;
 import com.lostworld.world.CavernGuard;
 import com.lostworld.world.CavernHost;
 import com.lostworld.world.CavernLocator;
+import com.lostworld.world.RareCaves;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -51,7 +52,8 @@ abstract class ChunkGeneratorMixin {
 		CavernLocator locator = ((CavernHost) biomeSource).lostworld$getLocator();
 		// The way to the End must stay, wherever it is.
 		boolean clear = locator != null && structure.step() != GenerationStep.Decoration.STRONGHOLDS;
-		if (clear && locator.near(chunk.getMiddleBlockX(), chunk.getMiddleBlockZ(), 48) != null) {
+		// Those that hollow out a cave biome are looked at one by one: without them it would be left a solid lump.
+		if (clear && locator.near(chunk.getMiddleBlockX(), chunk.getMiddleBlockZ(), 48) != null && !RareCaves.carves(structure)) {
 			return StructureStart.INVALID_START;
 		}
 		StructureStart start = original.call(structure, access, generator, biomes, randomState, templates, seed, chunk, references, height, allowed);
