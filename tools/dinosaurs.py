@@ -829,6 +829,157 @@ def trilobite():
     return parts
 
 
+def furry(parts, *bare):
+    """Hair instead of scales on every limb but the named ones."""
+    for name, _, _, _, boxes in parts:
+        if name not in bare:
+            for b in boxes:
+                if b["k"] in ("skin", "foot"):
+                    b["k"] = "coat"
+                    b.pop("limb", None)
+    return parts
+
+
+def feline(torso, legs, front, girth, tail, tailsize, neck, extra, sabres=0.0, ruff=0.0):
+    """A cat: deep chest, short face, round ears, soft paws."""
+    head = [mid(0, -3, -5.6, 7.4, 6.6, 7.6), mid(0, -5.8, -4.6, 5.4, 1.6, 5.6), mid(0, -1.6, -9.4, 4.8, 3.8, 4.6), mid(0, -3.6, -8.4, 3.2, 1.4, 3.4), mid(0, -3, -9.9, 2, 1.2, 0.8, "dark")]
+    head += pair(2.4, -2.4, -9.2, 0.9, 2.6, 3.2) + pair(2.2, -8.2, -1.6, 2.4, 2.6, 1) + pair(2.7, -7.4, -1.9, 1.4, 1.6, 0.5, "dark") + eyes(3.4, -4.6, -5.2)
+    if sabres:
+        head += pair(1.2, 0, -8.7, 1, sabres * 0.6, 1.5, "ivory") + pair(1.3, sabres * 0.55, -8.3, 0.8, sabres * 0.42, 1, "ivory")
+    head += extra
+    jaw = [mid(0, 1.2, -8.2, 3.6 if not sabres else 2.2, 1.8, 8.4), mid(0, 1.6, -3, 5, 2.4, 4)]
+    if ruff:
+        head += pair(3.3, -5.4, -1.4, 1, 8, 3.4, "fringe")
+    parts = quadruped(torso, legs, girth, (torso[0][2] * 0.36, torso[-1][2] * 0.38), (torso[0][0] + 4, torso[-1][0] - 3), neck[0], neck[1], neck[2], tail, tailsize, (head, jaw, (0, 0.2, 0)),
+                      toes=4, front=front, claw=0.7, tailrot=[-0.7] + [0.16] * (len(tail) - 1))
+    if ruff:
+        for name, _, _, _, boxes in parts:
+            if name == "neck1":
+                boxes.append(mid(0, -1, -neck[2][0][1] * 0.5 - 0.9, neck[2][0][0] * 0.9, 7, 1, "fringe"))
+    return furry(parts)
+
+
+def smilodon():
+    """Sabre-toothed cat: a bear's shoulders, low hips, a stub of a tail and two blades of teeth."""
+    torso = [(-13, -2.5, 10, 13), (-7, -1.5, 12, 15), (1, -1, 10.5, 12.5), (9, -0.5, 9, 11)]
+    return feline(torso, (8.5, 7.5, 3.6), (9, 8.2, 3.4), 6.4, [5, 4], [(3.4, 3.6), (2.6, 2.8), (2, 2)], ([5, 4.5], [1.3, -0.1], [(8.5, 9.5), (7.4, 8), (6.6, 7)]), [], sabres=8.5)
+
+
+def cavelion():
+    """Larger than any lion of today, long in the leg, with a short ruff and a tufted tail."""
+    torso = [(-13, -2, 9, 12), (-6, -1.4, 11, 13.5), (3, -1, 9.6, 12), (12, -1.4, 8.6, 11)]
+    parts = feline(torso, (9.5, 9, 4.2), (9.2, 9, 4), 5.8, [8, 8, 8], [(3, 3.2), (2.2, 2.4), (1.6, 1.8), (1.4, 1.4)], ([5.5, 5], [1.22, -0.1], [(8, 9.5), (7, 7.8), (6.2, 6.6)]), [], ruff=1)
+    for name, _, _, _, boxes in parts:
+        if name == "tail3":
+            boxes.append(mid(0, 0, 6.6, 3, 3, 4.6, "coat"))
+    return parts
+
+
+def columns(specs):
+    """Pillar legs of the great woolly ones: (end, z, x, girth), as on the mammoth."""
+    parts = []
+    for end, z, x, g, high in specs:
+        for n, s in (("r", -1), ("l", 1)):
+            name = f"leg_{end}{n}"
+            nails = [mid(o * g * 0.3, 1.2, -g / 2 - 1.1, 1.6, 1.6, 1, "nail") for o in (-1, 0, 1)]
+            parts += [(f"{name}1", None, (s * x, 22 - high, z), (0, 0, 0), [mid(0, high * 0.2, -g / 2 - 0.4, g + 0.8, high * 0.62, g + 0.8, "coat", (-9, 12))]),
+                      (f"{name}2", f"{name}1", (0, high * 0.5, 0), (0, 0, 0), [mid(0, high * 0.25, -g / 2, g, high * 0.57, g, "coat", (-14, 9))]),
+                      (f"{name}3", f"{name}2", (0, high * 0.42, 0), (0, 0, 0), [mid(0, 0.6, -g / 2 - 0.3, g + 0.6, 2, g + 0.6, "fringe")]),
+                      (f"{name}4", f"{name}3", (0, high * 0.08, 0), (0, 0, 0), [mid(0, 0.8, -g / 2 - 0.5, g + 0.6, 2.4, g + 1, "trunk", (-20, 30))] + nails)]
+    return parts
+
+
+def woollyrhino():
+    """A wall of hair behind a horn as long as a man: hump over the shoulders, head carried low to sweep the snow aside."""
+    span = (-9, 13)
+    coat = lambda cx, cy, z, w, h, d, k="coat": mid(cx, cy, z, w, h, d, k, span)
+    body = [coat(0, 5, -13, 13, 13, 9), coat(0, -1.8, -11.6, 9, 5, 9), coat(0, 6, -5, 15, 13.5, 11), coat(0, 6, 5.4, 13.6, 13, 8), coat(0, 7, 13, 9.4, 9, 2.4)]
+    for s in (-1, 1):
+        body += [mid(s * 7.4, 11.6, -4.8, 1, 9.6, 11, "fringe"), mid(s * 6.6, 11.4, -12.4, 1, 9, 7.4, "fringe"), mid(s * 6.8, 11.6, 6.2, 1, 9, 7, "fringe")]
+    body += [mid(0, 13.8, -12, 10, 5, 1, "fringe"), mid(0, 14, 2, 10, 4, 1, "fringe")]
+    parts = [("body", None, (0, 0, 0), (0, 0, 0), body), ("back", "body", (0, -3.4, -4), (-0.17, 0, 0), [coat(0, 2.4, 0, 10, 5, 17)])]
+    parts.append(("neck1", "body", (0, 2.4, -11.6), (0.12, 0, 0), [coat(0, 0, -5.4, 9.6, 10.6, 7), mid(0, 6.4, -4.6, 7, 6, 4, "fringe")]))
+    head = [coat(0, -1, -5.4, 7.6, 8, 6.4), coat(0, 0.4, -10.4, 6.2, 6.4, 5.4), mid(0, 1.2, -13.6, 5.6, 5, 3.6, "trunk", (-20, 30)), coat(0, -4.6, -4.4, 5.6, 1.8, 5)]
+    head += pair(2.2, 0.6, -13.9, 0.8, 1, 0.8, "dark") + eyes(3.7, -2.4, -6.4)
+    # The front horn is a flat blade that sweeps forward and up.
+    parts.append(("head", "neck1", (0, 0.4, -4.4), (0.3, 0, 0), head))
+    parts += blade("spear", "head", (0, -1, -12.6), [(-0.95, 0, 6, 3), (-0.22, 0, 6, 2.4), (-0.2, 0, 5.4, 1.7), (-0.16, 0, 4.4, 1)], "horn")
+    parts += blade("spike", "head", (0, -3.2, -7.8), [(-1.25, 0, 4.4, 2.4), (-0.14, 0, 3.4, 1.4)], "horn")
+    parts.append(("jaw", "head", (0, 3, -3), (0.04, 0, 0), [coat(0, 0.8, -9.4, 5, 2.4, 9.6), mid(0, 3, -5, 3.6, 4, 1, "fringe")]))
+    for n, s in (("r", -1), ("l", 1)):
+        parts.append((f"ear_{n}", "head", (s * 3, -4.8, -1), (-0.2, s * -0.3, s * 0.34), [mid(0, -1.8, -0.5, 2.2, 4, 1.2, "coat", (-8, 4))]))
+    parts.append(("tail1", "body", (0, 3, 15), (0.14, 0, 0), [mid(0, 3.4, -0.9, 1.8, 7.6, 1.8, "coat", span)]))
+    parts.append(("tail2", "tail1", (0, 6.6, 0), (0.06, 0, 0), [mid(0, 1.8, -1, 2.4, 4.4, 2, "fringe")]))
+    return parts + columns((("f", -8.6, 4.2, 5.8, 11), ("b", 9.4, 4, 5.6, 11)))
+
+
+def giantsloth():
+    """A ground sloth as heavy as an elephant. Walks on the sides of its feet, sits on its tail, and rakes whole trees down with claws like scythes."""
+    torso = [(-14, -3, 9, 11), (-7, -1, 13, 15), (2, 0.5, 17, 19), (11, 1, 16, 18), (17, 1, 11, 12)]
+    head = [mid(0, -2.2, -5.4, 5.6, 5.8, 7), mid(0, -1.2, -9.6, 4.2, 4.4, 5), mid(0, -0.8, -11.6, 3.6, 3.4, 2.6, "trunk", (-20, 30)), mid(0, -5, -4, 4, 1.2, 4.6)] + pair(1, -1.8, -11.9, 0.7, 1, 0.6, "dark") + eyes(2.7, -3.4, -5.6)
+    head += pair(2.4, -4.6, -0.8, 1.2, 2, 1.6)
+    jaw = [mid(0, 1, -10.6, 3.6, 2, 11), mid(0, 2.6, -5, 2.4, 2.4, 1, "fringe")]
+    parts = quadruped(torso, (9, 7.4, 2.6), 9, (6, 6.6), (-11, 10), [7, 6.5], [0.86, -0.12], [(9, 10.5), (7, 8), (5.6, 6)],
+                      [9, 9, 8], [(12, 12), (8.6, 8.4), (5.6, 5.4), (3.4, 3.2)], (head, jaw, (0, 0.6, 0)), toes=3, front=(12, 10, 2.6), pitch=-0.2, claw=1.6)
+    furry(parts)
+    for name, _, _, _, boxes in parts:
+        if name in ("leg_fr4", "leg_fl4"):
+            boxes[:] = [b for b in boxes if b["k"] != "claw"]
+            boxes += [mid(o * 2, 0.6, -9.4, 1.1, 1.6, 6, "horn") for o in (-1, 0, 1)] + [mid(o * 2, 1.2, -11.4, 0.7, 1, 2.6, "horn") for o in (-1, 0, 1)]
+        if name in ("leg_fr2", "leg_fl2"):
+            boxes.append(mid(0, 5.4, 2.4, 5, 8, 1, "fringe"))
+        if name == "body":
+            boxes += [mid(s * 8.4, 8.4, -3, 1, 8, 13, "fringe") for s in (-1, 1)] + [mid(0, 11, -4, 12, 5, 1, "fringe"), mid(0, 11, 5, 12, 5, 1, "fringe")]
+        if name == "neck1":
+            boxes.append(mid(0, -2, -6, 6, 6, 1, "fringe"))
+    return parts
+
+
+def meganeura():
+    """A dragonfly with the span of an eagle: eyes that wrap the head, a needle of a body, four wings of glass."""
+    body = [mid(0, 0, -4, 5, 5.4, 6, "carapace"), mid(0, -0.4, 1.6, 4, 4.4, 4, "carapace"), mid(0, -2.8, -2.6, 3, 1, 5, "accent")]
+    parts = [("body", None, (0, 17, 0), (0, 0, 0), body)]
+    head = [mid(0, 0, -2.6, 3.4, 3.4, 2.8, "carapace"), mid(0, 1.6, -3.2, 2, 1.4, 1.4, "dark")] + pair(0.7, -2, -3.4, 2.6, 3.4, 3.2, "facet")
+    parts.append(("head", "body", (0, -0.4, -4), (0, 0, 0), head))
+    parent, pivot = "body", (0, -0.4, 5.4)
+    for i, g in enumerate((2.6, 2.2, 2, 2, 2.2, 1.6)):
+        parts.append((f"tail{i + 1}", parent, pivot, (-0.02, 0, 0), [mid(0, 0, 0, g, g, 4.4, "carapace"), mid(0, -g / 2, 0.4, g * 0.5, 0.5, 1.4, "accent")] + (pair(0.4, -0.3, 4, 0.5, 0.5, 2.2, "claw") if i == 5 else [])))
+        parent, pivot = f"tail{i + 1}", (0, 0, 4.2)
+    for n, m in (("r", -1), ("l", 1)):
+        for k, (z, span, chord, sweep) in enumerate(((-2.4, 25, 5.6, 0.1), (1.6, 23, 7, -0.12))):
+            x = 0 if m > 0 else -span
+            wing = dict(p=(x, -0.25, 0), s=(half(span), 0.5, half(chord)), k="gauze", r=(-1, 1), taper=((chord * 0.55, chord) if m > 0 else (chord, chord * 0.55), chord))
+            parts.append((f"vein_{n}{k + 1}", "body", (m * 1.6, -2.4, z), (0, m * sweep, m * -0.06), [wing, box(x, -0.4, -0.3, span, 0.8, 0.8, "carapace")]))
+        for k in range(3):
+            parts.append((f"hook_{n}{k + 1}", "body", (m * 1.4, 2.4, -3 + k * 2), (0.5 - 0.3 * k, 0, m * -0.5), [mid(0, 2.2, -0.3, 0.6, 4.4, 0.6, "claw"), mid(0, 4.2, -1.8, 0.5, 0.5, 2, "claw")]))
+    return parts
+
+
+def arthropleura():
+    """A millipede as long as a cart with its horse: thirty jointed plates, each on its own legs."""
+    def lobes(w, z, d, h):
+        return [mid(0, -h * 0.5, z, w * 0.46, h, d, "carapace"), mid(-w * 0.34, -h * 0.36, z, w * 0.32, h * 0.7, d, "carapace"), mid(w * 0.34, -h * 0.36, z, w * 0.32, h * 0.7, d, "carapace"),
+                mid(0, -h - 0.1, z + d * 0.3, w * 0.2, 0.6, d * 0.44, "accent")] + pair(w * 0.44, -h * 0.4, z + d * 0.4, w * 0.13, 1, d * 0.7, "accent")
+
+    def feet(parts, parent, i, w, z):
+        for n, m in (("r", -1), ("l", 1)):
+            x = 0 if m > 0 else -3
+            parts.append((f"foot_{n}{i}", parent, (m * w * 0.36, -0.2, z), (0, 0, 0), [box(x, 0, 0, 3, 0.9, 0.9, "claw"), box(m * 2.4 - 0.4, 0, 0, 0.8, 3, 0.8, "claw"), box(x, 0, 2.4, 3, 0.9, 0.9, "claw"), box(m * 2.4 - 0.4, 0, 2.4, 0.8, 3, 0.8, "claw")]))
+    parts = [("body", None, (0, 21.2, -14), (0, 0, 0), lobes(12.6, -3, 5.4, 4.6))]
+    feet(parts, "body", 0, 12.6, -2)
+    head = [mid(0, -1.6, -5, 9, 3.6, 5.4, "carapace"), mid(0, -1.4, -6.6, 6.4, 2.6, 2.2, "carapace")] + pair(2.4, -3.4, -5.4, 1.4, 1.4, 1.6, "eye") + pair(1, 0.2, -7.6, 1.4, 1, 2.6, "horn")
+    parts.append(("head", "body", (0, 0, -3), (0.06, 0, 0), head))
+    for n, m in (("r", -1), ("l", 1)):
+        parts.append((f"feeler_{n}1", "head", (m * 2, -2.4, -6.4), (-0.35, m * -0.5, 0), [mid(0, 0, -6, 0.8, 0.8, 6.4, "claw")]))
+        parts.append((f"feeler_{n}2", f"feeler_{n}1", (0, 0, -5.8), (0.4, m * -0.3, 0), [mid(0, 0, -5, 0.5, 0.5, 5.2, "claw")]))
+    parent, pivot = "body", (0, 0, 2)
+    for i, w in enumerate((13, 13.2, 13.2, 13, 12.6, 12, 11, 9.6, 7.6)):
+        parts.append((f"tail{i + 1}", parent, pivot, (0, 0, 0), lobes(w, 0, 5, 4.6 - 0.12 * i) + (pair(1, -0.8, 4.4, 0.9, 0.9, 3.4, "horn") if i == 8 else [])))
+        feet(parts, f"tail{i + 1}", i + 1, w, 0.8)
+        parent, pivot = f"tail{i + 1}", (0, 0, 4.7)
+    return parts
+
+
 SPECIES = {
     # name: builder, back, side, belly, pattern colour, accent, pattern (kind, scale, threshold)
     "Tyrannosaur": (tyrannosaur, (82, 60, 44), (132, 102, 72), (200, 180, 144), (50, 33, 26), (66, 42, 32), ("stripes", 0.42, 0.45)),
@@ -862,6 +1013,12 @@ SPECIES = {
     "Ammonite": (ammonite, (150, 84, 48), (196, 142, 92), (236, 214, 176), (110, 54, 34), (208, 110, 74), ("stripes", 0.9, 0.5)),
     "Trilobite": (trilobite, (52, 44, 40), (104, 86, 70), (184, 164, 132), (34, 28, 28), (150, 96, 54), ("bands", 0.9, 0.5)),
     "Harker": (harker, (112, 104, 110), (166, 154, 154), (214, 200, 190), (84, 72, 84), (172, 104, 112), ("spots", 0.5, 0.62)),
+    "Smilodon": (smilodon, (122, 78, 44), (172, 124, 76), (224, 200, 158), (70, 42, 26), (96, 60, 36), ("rosettes", 0.42, 0.6)),
+    "CaveLion": (cavelion, (150, 128, 96), (188, 166, 130), (232, 220, 194), (112, 92, 68), (120, 92, 60), ("plain", 0.4, 0.6)),
+    "WoollyRhino": (woollyrhino, (126, 84, 50), (96, 60, 36), (62, 40, 28), (48, 30, 22), (110, 74, 46), ("plain", 0.5, 0.6)),
+    "GiantSloth": (giantsloth, (142, 116, 78), (116, 90, 58), (84, 64, 44), (58, 44, 32), (130, 104, 70), ("plain", 0.5, 0.6)),
+    "Meganeura": (meganeura, (30, 74, 66), (44, 110, 92), (120, 160, 110), (18, 36, 36), (222, 150, 44), ("bands", 0.9, 0.5)),
+    "Arthropleura": (arthropleura, (56, 34, 26), (112, 62, 38), (190, 140, 90), (34, 22, 20), (226, 138, 48), ("bands", 0.9, 0.5)),
     "Rootmaw": (rootmaw, (52, 66, 36), (82, 104, 48), (130, 140, 72), (40, 48, 30), (120, 52, 92), ("stripes", 0.5, 0.5)),
 }
 
@@ -869,6 +1026,7 @@ SPECIES = {
 # What each animal has in its mouth besides a palate, a tongue and a throat.
 # pegs: blunt teeth of plant eaters, (first, last) as shares of the jaw from its tip; fangs: (pairs, length) of single long teeth.
 MOUTHS = {
+    "Smilodon": dict(fangs=(3, 1)), "CaveLion": dict(fangs=(4, 1.7)), "WoollyRhino": dict(pegs=(0.3, 0.85)), "GiantSloth": dict(pegs=(0.35, 0.85)),
     "Cryolophosaurus": dict(fangs=(3, 1.7)), "Rimecrest": dict(fangs=(4, 2.6)),
     "Tyrannosaur": dict(fangs=(5, 2.8)), "Baryonyx": dict(fangs=(4, 1.8)), "Ashfang": dict(fangs=(5, 3.4)), "Mosasaur": dict(fangs=(6, 2.6)), "MossMatriarch": dict(fangs=(3, 2.6)),
     "Dilophosaurus": dict(fangs=(3, 1.6)), "Dakotaraptor": dict(fangs=(3, 1.4)), "Harker": dict(fangs=(4, 2.4)), "Plesiosaur": dict(fangs=(3, 1.2)),
@@ -960,6 +1118,7 @@ def mouth(name, parts):
 
 # Colour of the iris and shape of the pupil: hunters look through a slit, plant eaters through a lying bar, the rest through a round one.
 IRIS = {
+    "Smilodon": ((236, 184, 60), "slit"), "CaveLion": ((226, 170, 58), "round"), "WoollyRhino": ((96, 60, 34), "round"), "GiantSloth": ((112, 76, 40), "round"), "Arthropleura": ((40, 30, 30), "round"),
     "Tyrannosaur": ((232, 146, 30), "slit"), "Baryonyx": ((196, 200, 60), "slit"), "Dilophosaurus": ((240, 196, 50), "slit"), "Guanlong": ((226, 92, 36), "slit"), "Dakotaraptor": ((244, 206, 60), "slit"),
     "Troodon": ((128, 214, 96), "slit"), "Ashfang": ((255, 120, 24), "slit"), "Cryolophosaurus": ((120, 196, 226), "slit"), "Rimecrest": ((140, 236, 255), "slit"), "MossMatriarch": ((186, 212, 62), "slit"),
     "Mosasaur": ((120, 240, 220), "slit"), "Harker": ((236, 226, 214), "slit"), "Rootmaw": ((226, 90, 160), "slit"), "Dunkleosteus": ((212, 200, 150), "round"), "Pteranodon": ((230, 120, 40), "round"),
@@ -973,7 +1132,7 @@ def lids(name, parts):
     for _, _, _, _, bs in parts:
         for b in [b for b in bs if b["k"] == "eye" and "tex" not in b]:
             (x, y, z), (w, h, d) = b["p"], b["s"]
-            if name in ("Ammonite", "Trilobite") or h != d:
+            if name in ("Ammonite", "Trilobite", "Arthropleura") or h != d:
                 b["tex"] = (2, 6, 6)
                 continue
             # Big heads get big eyes, small ones keep theirs.
@@ -1145,6 +1304,11 @@ def shade(sp, kind, face, pos, t, gx, gy, w, h, seed, name=None):
         rgb[(lock > 0.85) & (fall < 0.55)] *= (1.16, 1.12, 1.02)
         if face == "bottom":
             rgb *= 0.72
+        if pattern == "rosettes" and kind == "coat":
+            # Broken rings on the back and the flanks, bars on the legs.
+            seam, _ = scales(seed + 40, pos * np.array([0.26, 0.26, 0.2]))
+            ring = (seam > 0.1) & (seam < 0.34) & (n > 0.36) & (t < 0.7)
+            rgb[ring] = rgb[ring] * 0.42 + np.array(mark) * 0.5
         if kind in ("fringe", "tuft") and face not in ("top", "bottom"):
             f = (gy + 1) / h
             up = f if kind == "fringe" else 1 - f
@@ -1292,6 +1456,21 @@ def shade(sp, kind, face, pos, t, gx, gy, w, h, seed, name=None):
             rgb *= (1.08 - 0.34 * back_edge)[..., None]
             rgb[(gx + (back_edge * 5).astype(int)) % 9 == 0] *= 0.74
             rgb[back_edge > 0.96] *= 0.7
+    elif kind == "gauze":
+        # A net of dark veins with panes that catch the light; most of a pane is not there at all.
+        cell = (gx // 5 * 13 + gy // 4 * 29 + gx // 10 * 7) % 11
+        vein = ((gx + gy // 4 * 2) % 5 == 0) | (gy % 4 == 0) | (gy > h - 3)
+        rgb = c((196, 214, 196)) * (0.8 + 0.3 * n)[..., None]
+        rgb[vein] = np.array(accent, float) * 0.5 + (24, 22, 14)
+        alpha[~vein & (((gx + gy) % 2 == 0) | (cell > 6))] = 0
+        if face not in ("top", "bottom"):
+            alpha[:] = 0
+        spot = (np.abs(gx / max(1, w - 1) - (0.94 if face == "top" else 0.94)) < 0.03) & (gy < 4)
+        rgb[spot], alpha[spot] = accent, 255
+    elif kind == "facet":
+        rgb = c((150, 44, 30)) * (0.8 + 0.4 * n)[..., None]
+        rgb[(gx + gy) % 2 == 0] *= 0.62
+        rgb[(gy < h * 0.4) & (gx < w * 0.4) & ((gx + gy) % 2 == 1)] = (244, 170, 120)
     elif kind in ("moss", "sprout"):
         rgb = c((84, 122, 44)) * (0.66 + 0.6 * fine)[..., None]
         rgb[grain > 0.93] = (150, 176, 84)
@@ -1372,6 +1551,9 @@ def shade(sp, kind, face, pos, t, gx, gy, w, h, seed, name=None):
 
 
 ALPHAS = {
+    "Smilodon": ((44, 38, 44), (92, 82, 88), (196, 186, 178), (20, 18, 24), (120, 60, 40)), "CaveLion": ((206, 200, 190), (228, 222, 212), (246, 242, 234), (160, 150, 140), (150, 120, 90)),
+    "WoollyRhino": ((206, 196, 178), (168, 154, 134), (120, 106, 92), (88, 76, 66), (150, 132, 112)), "GiantSloth": ((92, 50, 32), (128, 70, 42), (70, 42, 30), (48, 28, 22), (150, 90, 54)),
+    "Arthropleura": ((26, 30, 44), (52, 62, 88), (150, 160, 170), (16, 18, 28), (90, 206, 196)),
     "Cryolophosaurus": ((206, 212, 214), (164, 176, 184), (236, 236, 230), (96, 112, 128), (52, 132, 176)),
     # The strongest of a kind wear other colours: back, side, belly, pattern, accent.
     "Tyrannosaur": ((36, 26, 28), (94, 36, 32), (196, 160, 128), (18, 12, 14), (190, 60, 34)), "Baryonyx": ((30, 52, 62), (62, 104, 110), (214, 210, 176), (18, 32, 42), (214, 122, 48)),
@@ -1387,7 +1569,8 @@ ALPHAS = {
 }
 # Blocks per 16 model pixels, as in LostWorldClient.
 SIZES = {"Cryolophosaurus": 2.1, "Tyrannosaur": 3.0, "Baryonyx": 2.5, "Dilophosaurus": 1.8, "Pachycephalosaurus": 1.9, "Triceratops": 2.8, "Ankylosaurus": 2.6, "Pteranodon": 3.6, "Guanlong": 1.35, "Dakotaraptor": 1.7, "Stegosaurus": 2.6,
-         "Kentrosaurus": 1.8, "Iguanodon": 2.4, "Mammoth": 3.0, "Plesiosaur": 2.6, "Brachiosaurus": 4.6, "Diplodocus": 4.2, "Archelon": 3.4}
+         "Kentrosaurus": 1.8, "Iguanodon": 2.4, "Mammoth": 3.0, "Plesiosaur": 2.6, "Brachiosaurus": 4.6, "Diplodocus": 4.2, "Archelon": 3.4,
+         "Smilodon": 1.9, "CaveLion": 2.0, "WoollyRhino": 2.6, "GiantSloth": 2.9, "Arthropleura": 2.2}
 # Skeletons that can be dug up and put together.
 BONES = ("Tyrannosaur", "Triceratops", "Stegosaurus", "Brachiosaurus", "Ankylosaurus", "Dakotaraptor", "Pteranodon", "Mammoth", "Plesiosaur", "Mosasaur")
 SOFT = ("quill", "moss", "sprout", "fringe", "tuft", "membrane", "mouth", "palate", "throat", "tongue", "crest", "accent", "cap", "stem", "nail", "trunk", "dome", "petal", "vine", "lid", "brow")
@@ -1489,7 +1672,7 @@ def armour(boxes, origin, offs, size):
 def seat(name, parts):
     """Where a rider sits: the top of the back behind the neck. Returns blocks above the ground and forward, then the spot in the body's own pixels and its width."""
     _, _, pivot, rot, bs = parts[0]
-    flesh = [b for b in bs if b["k"] in ("skin", "coat", *(("shell",) if name == "Archelon" else ())) and b["s"][0] >= 3.5 and b["s"][2] >= 3]
+    flesh = [b for b in bs if b["k"] in ("skin", "coat", *({"Archelon": ("shell",), "Arthropleura": ("carapace",)}.get(name, ()))) and b["s"][0] >= 3.5 and b["s"][2] >= 3]
     z0, z1 = min(b["p"][2] for b in flesh), max(b["p"][2] + b["s"][2] for b in flesh)
     z = z0 + (z1 - z0) * (0.36 if name != "Mammoth" else 0.3)
     here = [b for b in flesh if b["p"][2] - 1 <= z + 3 and b["p"][2] + b["s"][2] + 1 >= z - 3]
@@ -1507,7 +1690,7 @@ def seats(done):
     rows = []
     for name in SIZES:
         up, ahead, y, z, wide = seat(name, done[name])
-        rows.append(f'\t\tMap.entry("{name.lower()}", new Seat({up:.2f}, {ahead:.2f}, {y:.2f}F, {z:.2f}F, {wide:.1f}F, {SIZES[name]}F))')
+        rows.append(f'\t\tMap.entry("{file_name(name)}", new Seat({up:.2f}, {ahead:.2f}, {y:.2f}F, {z:.2f}F, {wide:.1f}F, {SIZES[name]}F))')
     with open(f"{ROOT}/src/main/java/com/lostworld/entity/Seat.java", "w", newline="\n") as out:
         out.write("""package com.lostworld.entity;
 
@@ -1538,6 +1721,7 @@ HULLS = {
     "Ichthyosaur": (1.2, ("body", "head|jaw", "tail.")),
     "Mosasaur": (4.2, ("body", "neck1|head|jaw", "tail[1-3]", "tail[4-7]", "fin_fr1", "fin_fl1", "fin_br1", "fin_bl1")),
     "Dunkleosteus": (2.6, ("body", "head|jaw", "tail[1-2]", "tail[3-4]")),
+    "Arthropleura": (2.2, ("body|head", "tail[1-3]", "tail[4-6]", "tail[7-9]")),
     "Archelon": (3.4, ("body", "neck1|head|jaw", "fin_fr1", "fin_fl1", "fin_br1", "fin_bl1")),
     "GiantSquid": (4.0, ("body", "head", "vane_.", "root[1-8]_[12]", "root[1-8]_[345]", "root(9|10)_[345]")),
 }
@@ -1597,7 +1781,7 @@ final class HullShapes {
 
 
 def file_name(name):
-    return {"MossMatriarch": "moss_matriarch", "GiantSquid": "giant_squid"}.get(name, name.lower())
+    return {"MossMatriarch": "moss_matriarch", "GiantSquid": "giant_squid", "CaveLion": "cave_lion", "WoollyRhino": "woolly_rhino", "GiantSloth": "giant_sloth"}.get(name, name.lower())
 
 
 INSIDE = ("mouth", "palate", "throat", "tongue", "pegs", "lowpegs", "fang")

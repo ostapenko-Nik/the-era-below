@@ -34,6 +34,14 @@ abstract class FogDistanceMixin {
 			RenderSystem.setShaderFogShape(FogShape.SPHERE);
 			return;
 		}
+		if (Atmosphere.era(partialTick) > 0 && Atmosphere.clear(camera)) {
+			float ice = Atmosphere.frost(partialTick);
+			float coal = Atmosphere.coal(partialTick);
+			RenderSystem.setShaderFogStart(5F + 25F * ice + 3F * coal);
+			RenderSystem.setShaderFogEnd(Math.min(viewDistance, 64F + 216F * ice + 90F * coal));
+			RenderSystem.setShaderFogShape(FogShape.SPHERE);
+			return;
+		}
 		float s = Atmosphere.haze(camera, partialTick);
 		if (s > 0) {
 			float deep = Atmosphere.abyss(partialTick);

@@ -1,5 +1,19 @@
 # Changelog
 
+## 2.2.0 - 2026-12-30
+
+### Added: The Second Era
+- **Caverns of other times.** In the wall of every cavern stands an old arch, half buried. Dig through the rubble, and a gate at the end leads to the land below the eras: under one cavern the age of ice, under the next the age of coal, by turns. The arch appears in caverns you explored long ago as well, and on maps you already have.
+- **The age of ice.** Steppe, spruce groves and a frozen lake under a roof of ice, huts built of mammoth bones, and a glacier with a wall twenty blocks high. In that wall is the den of the cave lions.
+- **The age of coal.** Scale trees thirty blocks high, tree ferns and calamites like bamboo the size of houses, fallen hollow trunks, seams of coal and amber in the bark. Something with very many legs lives in the stump of the greatest tree.
+- **Ancient tunnels** join each hall with its four neighbours. Runes on the arches show which age lies ahead. Five hundred blocks below are three thousand above, so the tunnels are also the fast way between caverns. The new map of the eras shows two thousand blocks around you.
+- **Six beasts:** Smilodon, cave lion, woolly rhinoceros, giant sloth, the dragonfly Meganeura and the millipede Arthropleura. All can be tamed, all but the dragonfly can be ridden, and those with fur bear living young.
+- **Gear:** a sabre made of two fangs that hits more than twice as hard from behind, and the Chitin set, whose wearer climbs walls. Amber, amber lamps, tunnel stones and a new kind of wood to build with.
+- Eleven journal pages, four advancements, new errands and trades at the polar station.
+
+### Changed
+- Furry animals inherit natural colours only: no more lilac or green mammoths.
+
 ## 2.1.0 - 2026-12-30
 
 ### Added: Expedition

@@ -1,0 +1,23 @@
+{
+  "parent": "lostworld:root",
+  "display": {
+    "icon": {
+      "id": "lostworld:era_map"
+    },
+    "title": {
+      "translate": "advancement.lostworld.second_era"
+    },
+    "description": {
+      "translate": "advancement.lostworld.second_era.text"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "ice": {
+      "trigger": "minecraft:impossible"
+    },
+    "coal": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

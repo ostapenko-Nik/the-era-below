@@ -32,6 +32,13 @@
     "lostworld:rime_lamp",
     "lostworld:sign_relief",
     "lostworld:glacier_brazier",
-    "lostworld:cable_pylon"
+    "lostworld:cable_pylon",
+    "lostworld:tunnel_bricks",
+    "lostworld:tunnel_tiles",
+    "lostworld:tunnel_relief",
+    "lostworld:frost_rune",
+    "lostworld:coal_rune",
+    "lostworld:amber_block",
+    "lostworld:amber_lamp"
   ]
 }

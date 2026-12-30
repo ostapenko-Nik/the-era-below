@@ -362,6 +362,52 @@
             "station.2"
           ]
         ]
+      },
+      {
+        "id": "eras",
+        "icon": "lostworld:era_map",
+        "pages": [
+          [
+            "text",
+            "eras.1"
+          ],
+          [
+            "text",
+            "eras.2"
+          ]
+        ]
+      },
+      {
+        "id": "tunnels",
+        "icon": "lostworld:coal_rune",
+        "pages": [
+          [
+            "text",
+            "tunnels.1"
+          ],
+          [
+            "recipe",
+            "lostworld:era_map"
+          ],
+          [
+            "text",
+            "tunnels.2"
+          ]
+        ]
+      },
+      {
+        "id": "coal_age",
+        "icon": "lostworld:amber",
+        "pages": [
+          [
+            "text",
+            "coal_age.1"
+          ],
+          [
+            "recipe",
+            "lostworld:amber_lamp,lostworld:amber_block"
+          ]
+        ]
       }
     ]
   },
@@ -906,6 +952,90 @@
             "lostworld:leaellynasaura"
           ]
         ]
+      },
+      {
+        "id": "smilodon",
+        "icon": "lostworld:smilodon_spawn_egg",
+        "pages": [
+          [
+            "text",
+            "smilodon.1"
+          ],
+          [
+            "entity",
+            "lostworld:smilodon"
+          ]
+        ]
+      },
+      {
+        "id": "cave_lion",
+        "icon": "lostworld:cave_lion_spawn_egg",
+        "pages": [
+          [
+            "text",
+            "cave_lion.1"
+          ],
+          [
+            "entity",
+            "lostworld:cave_lion"
+          ]
+        ]
+      },
+      {
+        "id": "woolly_rhino",
+        "icon": "lostworld:woolly_rhino_spawn_egg",
+        "pages": [
+          [
+            "text",
+            "woolly_rhino.1"
+          ],
+          [
+            "entity",
+            "lostworld:woolly_rhino"
+          ]
+        ]
+      },
+      {
+        "id": "giant_sloth",
+        "icon": "lostworld:giant_sloth_spawn_egg",
+        "pages": [
+          [
+            "text",
+            "giant_sloth.1"
+          ],
+          [
+            "entity",
+            "lostworld:giant_sloth"
+          ]
+        ]
+      },
+      {
+        "id": "meganeura",
+        "icon": "lostworld:meganeura_spawn_egg",
+        "pages": [
+          [
+            "text",
+            "meganeura.1"
+          ],
+          [
+            "entity",
+            "lostworld:meganeura"
+          ]
+        ]
+      },
+      {
+        "id": "arthropleura",
+        "icon": "lostworld:arthropleura_spawn_egg",
+        "pages": [
+          [
+            "text",
+            "arthropleura.1"
+          ],
+          [
+            "entity",
+            "lostworld:arthropleura"
+          ]
+        ]
       }
     ]
   },
@@ -1426,6 +1556,38 @@
           [
             "text",
             "bathyscaphe.2"
+          ]
+        ]
+      },
+      {
+        "id": "sabre",
+        "icon": "lostworld:sabre",
+        "pages": [
+          [
+            "text",
+            "sabre.1"
+          ],
+          [
+            "recipe",
+            "lostworld:sabre"
+          ]
+        ]
+      },
+      {
+        "id": "chitin",
+        "icon": "lostworld:chitin_chestplate",
+        "pages": [
+          [
+            "text",
+            "chitin.1"
+          ],
+          [
+            "recipe",
+            "lostworld:chitin_helmet,lostworld:chitin_chestplate"
+          ],
+          [
+            "recipe",
+            "lostworld:chitin_leggings,lostworld:chitin_boots"
           ]
         ]
       }

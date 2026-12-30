@@ -32,6 +32,12 @@ public final class Atmosphere {
 	private static float trench;
 	private static float previousStorm;
 	private static float storm;
+	private static float previousFrost;
+	private static float frost;
+	private static float previousCoal;
+	private static float coal;
+	private static float previousEra;
+	private static float era;
 
 	private Atmosphere() {
 	}
@@ -46,9 +52,13 @@ public final class Atmosphere {
 		previousReef = reef;
 		previousTrench = trench;
 		previousStorm = storm;
+		previousFrost = frost;
+		previousCoal = coal;
+		previousEra = era;
 		if (client.level == null || client.player == null) {
 			previous = current = previousDepth = depth = previousHeat = heat = 0;
 			previousSea = sea = previousThicket = thicket = previousGrave = grave = previousReef = reef = previousTrench = trench = previousStorm = storm = 0;
+			previousFrost = frost = previousCoal = coal = previousEra = era = 0;
 			return;
 		}
 		BlockPos pos = client.gameRenderer.getMainCamera().getBlockPosition();
@@ -66,6 +76,13 @@ public final class Atmosphere {
 		if (!below) {
 			previousSea = 0;
 		}
+		boolean eras = client.level.dimension() == com.lostworld.Eras.LEVEL;
+		era = eras ? 1 : 0;
+		if (!eras) {
+			previousEra = 0;
+		}
+		frost = Mth.approach(frost, eras && client.level.getBiome(pos).is(com.lostworld.Eras.STEPPE) ? 1F : 0F, 0.025F);
+		coal = Mth.approach(coal, eras && client.level.getBiome(pos).is(com.lostworld.Eras.COAL_FOREST) ? 1F : 0F, 0.025F);
 		thicket = Mth.approach(thicket, below && client.level.getBiome(pos).is(LostWorld.SPORE_THICKET) ? 1F : 0F, 0.02F);
 		grave = Mth.approach(grave, below && client.level.getBiome(pos).is(LostWorld.GIANTS_GRAVEYARD) ? 1F : 0F, 0.02F);
 		reef = Mth.approach(reef, below && client.level.getBiome(pos).is(LostWorld.SHINING_REEF) ? 1F : 0F, 0.02F);
@@ -131,6 +148,21 @@ public final class Atmosphere {
 	/** Whether a boss bar is likely on screen. */
 	static boolean bossNear(Minecraft client) {
 		return !client.level.getEntitiesOfClass(com.lostworld.entity.Boss.class, client.player.getBoundingBox().inflate(52), boss -> boss.distanceTo(client.player) < 51).isEmpty();
+	}
+
+	/** 1 anywhere in the land below the eras. */
+	public static float era(float partialTick) {
+		return Mth.lerp(partialTick, previousEra, era);
+	}
+
+	/** 1 in a hall of the age of ice, 0 in the tunnels. */
+	public static float frost(float partialTick) {
+		return Mth.lerp(partialTick, previousFrost, frost);
+	}
+
+	/** 1 in a hall of the age of coal, 0 in the tunnels. */
+	public static float coal(float partialTick) {
+		return Mth.lerp(partialTick, previousCoal, coal);
 	}
 
 	/** 1 in the hushed sea. */

@@ -22,6 +22,9 @@ import net.minecraft.util.Mth;
 final class Coats {
 	/** Red, green and blue to lean towards, and how far. The first one is the coat of the wild. */
 	private static final float[][] DYES = {null, {1.25F, 0.62F, 0.38F, 0.55F}, {1.3F, 1.12F, 0.78F, 0.6F}, {0.72F, 0.84F, 1.0F, 0.62F}, {0.66F, 0.98F, 0.5F, 0.55F}, {0.7F, 0.5F, 0.4F, 0.6F}, {1.1F, 1.22F, 1.34F, 0.6F}, {0.92F, 0.6F, 0.96F, 0.5F}};
+	/** Fur comes in browns and greys only. */
+	private static final float[][] FURS = {null, {1.3F, 0.8F, 0.5F, 0.5F}, {1.28F, 1.12F, 0.84F, 0.6F}, {0.84F, 0.9F, 0.98F, 0.62F}, {0.86F, 0.8F, 0.6F, 0.6F}, {0.62F, 0.5F, 0.42F, 0.6F}, {1.2F, 1.22F, 1.26F, 0.6F}, {0.72F, 0.66F, 0.66F, 0.65F}};
+	private static final java.util.regex.Pattern FURRY = java.util.regex.Pattern.compile("mammoth|smilodon|cave_lion|woolly_rhino|giant_sloth");
 	private static final Map<ResourceLocation, ResourceLocation> MADE = new HashMap<>();
 
 	private Coats() {
@@ -60,6 +63,7 @@ final class Coats {
 		Minecraft client = Minecraft.getInstance();
 		try (InputStream in = client.getResourceManager().open(plain)) {
 			NativeImage image = NativeImage.read(in);
+			float[][] dyes = FURRY.matcher(plain.getPath()).find() ? FURS : DYES;
 			float line = glow || mutation == Genes.Mutation.LUMINOUS ? darkest(image) : 0;
 			for (int y = 0; y < image.getHeight(); y++) {
 				for (int x = 0; x < image.getWidth(); x++) {
@@ -92,7 +96,7 @@ final class Coats {
 						g = Mth.lerp(0.8F, g, light * 0.58F);
 						b = Mth.lerp(0.8F, b, light * 0.8F + 0.03F);
 					} else {
-						float[] dye = DYES[coat];
+						float[] dye = dyes[coat];
 						r = Mth.lerp(dye[3], r, light * dye[0]);
 						g = Mth.lerp(dye[3], g, light * dye[1]);
 						b = Mth.lerp(dye[3], b, light * dye[2]);

@@ -40,7 +40,7 @@ abstract class LightTextureMixin implements CavernLight {
 	public void lostworld$catchUp(float partialTick) {
 		if (lostworld$due) {
 			lostworld$due = false;
-			if (Atmosphere.strength(partialTick) > 0 || Atmosphere.sea(partialTick) > 0) {
+			if (Atmosphere.strength(partialTick) > 0 || Atmosphere.sea(partialTick) > 0 || Atmosphere.era(partialTick) > 0) {
 				lostworld$glow(partialTick);
 				lightTexture.upload();
 			}
@@ -55,6 +55,10 @@ abstract class LightTextureMixin implements CavernLight {
 
 	@Unique
 	private void lostworld$glow(float partialTick) {
+		if (Atmosphere.era(partialTick) > 0) {
+			lostworld$eras(partialTick);
+			return;
+		}
 		if (Atmosphere.sea(partialTick) > 0) {
 			lostworld$sea(partialTick);
 			return;
@@ -73,6 +77,23 @@ abstract class LightTextureMixin implements CavernLight {
 				int red = lostworld$screen(abgr & 0xFF, s * (0.34F - 0.08F * hot - 0.21F * night + 0.18F * b));
 				int green = lostworld$screen(abgr >> 8 & 0xFF, s * (0.34F - 0.17F * hot * (1 - night) - 0.17F * night + 0.18F * b));
 				int blue = lostworld$screen(abgr >> 16 & 0xFF, s * (0.29F - 0.17F * hot * (1 - night) - 0.07F * night + 0.15F * b));
+				lightPixels.setPixelRGBA(block, sky, 0xFF000000 | blue << 16 | green << 8 | red);
+			}
+		}
+	}
+
+	/** Day through the ice in one age, a green gloom in the other, and next to nothing in the tunnels between them. */
+	@Unique
+	private void lostworld$eras(float partialTick) {
+		float ice = Atmosphere.frost(partialTick);
+		float coal = Atmosphere.coal(partialTick);
+		for (int sky = 0; sky < 16; sky++) {
+			for (int block = 0; block < 16; block++) {
+				int abgr = lightPixels.getPixelRGBA(block, sky);
+				float b = block / 15F;
+				int red = lostworld$screen(abgr & 0xFF, 0.03F + 0.37F * ice + 0.33F * coal + 0.12F * b);
+				int green = lostworld$screen(abgr >> 8 & 0xFF, 0.03F + 0.44F * ice + 0.33F * coal + 0.1F * b);
+				int blue = lostworld$screen(abgr >> 16 & 0xFF, 0.035F + 0.5F * ice + 0.17F * coal + 0.07F * b);
 				lightPixels.setPixelRGBA(block, sky, 0xFF000000 | blue << 16 | green << 8 | red);
 			}
 		}

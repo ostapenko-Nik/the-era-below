@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "F",
+    "F",
+    "I"
+  ],
+  "key": {
+    "F": {
+      "item": "lostworld:sabre_fang"
+    },
+    "I": {
+      "item": "lostworld:amberite_ingot"
+    }
+  },
+  "result": {
+    "id": "lostworld:sabre",
+    "count": 1
+  }
+}

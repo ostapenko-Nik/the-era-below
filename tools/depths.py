@@ -350,6 +350,8 @@ def recipes(shaped):
     glacier.recipes(shaped)
     import expedition
     expedition.recipes(shaped)
+    import eras
+    eras.recipes(shaped)
     shapes = {"helmet": ["HHH", "X X"], "chestplate": ["H H", "XYX", "HHH"], "leggings": ["HHH", "X X", "H H"], "boots": ["X X", "H H"]}
     for name, x, y in (("shadow", "silent_membrane", "silent_membrane"), ("rider", M + "gold_ingot", "amberite_ingot"), ("firewalker", M + "magma_cream", "amberite_block")):
         for piece, pattern in shapes.items():
@@ -469,3 +471,5 @@ def run():
     glacier.run()
     import expedition
     expedition.run()
+    import eras
+    eras.run()

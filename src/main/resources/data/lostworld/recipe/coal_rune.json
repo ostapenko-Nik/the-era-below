@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " I ",
+    "BAB"
+  ],
+  "key": {
+    "B": {
+      "item": "lostworld:tunnel_bricks"
+    },
+    "A": {
+      "item": "lostworld:amber"
+    },
+    "I": {
+      "item": "minecraft:coal"
+    }
+  },
+  "result": {
+    "id": "lostworld:coal_rune",
+    "count": 2
+  }
+}

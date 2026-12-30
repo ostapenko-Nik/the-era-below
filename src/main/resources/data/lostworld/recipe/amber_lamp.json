@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " B ",
+    "BAB",
+    " B "
+  ],
+  "key": {
+    "B": {
+      "item": "lostworld:tunnel_bricks"
+    },
+    "A": {
+      "item": "lostworld:amber_block"
+    }
+  },
+  "result": {
+    "id": "lostworld:amber_lamp",
+    "count": 2
+  }
+}

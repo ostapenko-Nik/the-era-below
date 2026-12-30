@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
+import com.lostworld.Eras;
 import com.lostworld.LostWorld;
 
 import net.minecraft.core.BlockPos;
@@ -66,7 +67,8 @@ public abstract class Dinosaur extends PathfinderMob implements PlayerRideableJu
 	private static final EntityDataAccessor<String> LINE = SynchedEntityData.defineId(Dinosaur.class, EntityDataSerializers.STRING);
 	private static final EntityDataAccessor<Boolean> ALPHA = SynchedEntityData.defineId(Dinosaur.class, EntityDataSerializers.BOOLEAN);
 	private static final java.util.Set<EntityType<?>> ALPHAS = java.util.Set.of(LostWorld.TYRANNOSAUR, LostWorld.BARYONYX, LostWorld.DILOPHOSAURUS, LostWorld.PACHYCEPHALOSAURUS, LostWorld.BRACHIOSAURUS, LostWorld.TRICERATOPS,
-		LostWorld.ANKYLOSAURUS, LostWorld.GUANLONG, LostWorld.DAKOTARAPTOR, LostWorld.TROODON, LostWorld.DIPLODOCUS, LostWorld.STEGOSAURUS, LostWorld.KENTROSAURUS, LostWorld.IGUANODON, LostWorld.MAMMOTH, LostWorld.PLESIOSAUR, LostWorld.ARCHELON, LostWorld.DUNKLEOSTEUS, LostWorld.CRYOLOPHOSAURUS);
+		LostWorld.ANKYLOSAURUS, LostWorld.GUANLONG, LostWorld.DAKOTARAPTOR, LostWorld.TROODON, LostWorld.DIPLODOCUS, LostWorld.STEGOSAURUS, LostWorld.KENTROSAURUS, LostWorld.IGUANODON, LostWorld.MAMMOTH, LostWorld.PLESIOSAUR, LostWorld.ARCHELON, LostWorld.DUNKLEOSTEUS, LostWorld.CRYOLOPHOSAURUS,
+		Eras.SMILODON, Eras.CAVE_LION, Eras.WOOLLY_RHINO, Eras.GIANT_SLOTH, Eras.ARTHROPLEURA);
 	/** Opens the screen about a tame animal; filled in by the client. */
 	public static java.util.function.Consumer<Dinosaur> petScreen = dino -> { };
 	/** Feels a heavy foot come down; filled in by the client. */
@@ -320,6 +322,15 @@ public abstract class Dinosaur extends PathfinderMob implements PlayerRideableJu
 	/** Every animal of flesh that walks can have young. */
 	public boolean breeds() {
 		return walks() && !(this instanceof Boss) && !(this instanceof Harker) && !(this instanceof SeaBeast) && !(this instanceof Trilobite);
+	}
+
+	/** Client side: where the far end of a very long body still points, now and one tick ago. */
+	public float wake;
+	public float wakeBefore;
+
+	/** Has living young instead of laying eggs. */
+	public boolean bears() {
+		return getType() == LostWorld.MAMMOTH || getType() == Eras.SMILODON || getType() == Eras.CAVE_LION || getType() == Eras.WOOLLY_RHINO || getType() == Eras.GIANT_SLOTH;
 	}
 
 	/** Sleeps by day and goes out at night. */
@@ -1003,6 +1014,10 @@ public abstract class Dinosaur extends PathfinderMob implements PlayerRideableJu
 			advance();
 		}
 		super.aiStep();
+		if (level().isClientSide) {
+			wakeBefore = wake;
+			wake = tickCount < 3 ? yBodyRot : Mth.rotLerp(0.12F, wake, yBodyRot);
+		}
 		if (level().isClientSide && getBbWidth() >= 3 && onGround()) {
 			strode += (float) Math.hypot(getX() - xo, getZ() - zo);
 			if (strode > getBbWidth() * 0.75F) {

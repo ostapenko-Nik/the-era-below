@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " I ",
+    "BAB"
+  ],
+  "key": {
+    "B": {
+      "item": "lostworld:tunnel_bricks"
+    },
+    "A": {
+      "item": "lostworld:amber"
+    },
+    "I": {
+      "item": "minecraft:packed_ice"
+    }
+  },
+  "result": {
+    "id": "lostworld:frost_rune",
+    "count": 2
+  }
+}

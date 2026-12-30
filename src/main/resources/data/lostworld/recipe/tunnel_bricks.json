@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "TM",
+    "MT"
+  ],
+  "key": {
+    "T": {
+      "item": "minecraft:tuff"
+    },
+    "M": {
+      "item": "minecraft:packed_mud"
+    }
+  },
+  "result": {
+    "id": "lostworld:tunnel_bricks",
+    "count": 4
+  }
+}

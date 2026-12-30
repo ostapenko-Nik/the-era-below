@@ -54,6 +54,15 @@ abstract class FogRendererMixin {
 			RenderSystem.clearColor(fogRed, fogGreen, fogBlue, 0F);
 			return;
 		}
+		if (Atmosphere.era(partialTick) > 0 && Atmosphere.clear(camera)) {
+			float ice = Atmosphere.frost(partialTick);
+			float coal = Atmosphere.coal(partialTick);
+			fogRed = 0.05F + 0.53F * ice + 0.36F * coal;
+			fogGreen = 0.045F + 0.65F * ice + 0.385F * coal;
+			fogBlue = 0.04F + 0.76F * ice + 0.21F * coal;
+			RenderSystem.clearColor(fogRed, fogGreen, fogBlue, 0F);
+			return;
+		}
 		float s = Atmosphere.haze(camera, partialTick);
 		if (s > 0) {
 			// Green and dim among the trees, paler and bluer up by the ice.

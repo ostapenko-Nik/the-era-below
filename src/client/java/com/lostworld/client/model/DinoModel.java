@@ -37,6 +37,9 @@ public class DinoModel<T extends Dinosaur> extends HierarchicalModel<T> {
 	private final ModelPart[][] forks;
 	private final List<List<ModelPart>> roots = new ArrayList<>();
 	private final boolean biped;
+	/** Wings of a dragonfly, and the many feet of a millipede: right and left of each segment. */
+	private final ModelPart[] veins;
+	private final ModelPart[][] feet;
 	/** Slow, heavy animals take long strides. */
 	private final float pace;
 
@@ -82,6 +85,12 @@ public class DinoModel<T extends Dinosaur> extends HierarchicalModel<T> {
 		arms = body.hasChild("arm_r1") ? new ModelPart[][] {limb(body, "arm_r", 2), limb(body, "arm_l", 2)} : new ModelPart[0][];
 		wings = body.hasChild("wing_r1") ? new ModelPart[][] {limb(body, "wing_r", 3), limb(body, "wing_l", 3)} : new ModelPart[0][];
 		fins = body.hasChild("fin_fr1") ? new ModelPart[][] {limb(body, "fin_fr", 2), limb(body, "fin_fl", 2), limb(body, "fin_br", 2), limb(body, "fin_bl", 2)} : new ModelPart[0][];
+		veins = body.hasChild("vein_r1") ? new ModelPart[] {body.getChild("vein_r1"), body.getChild("vein_r2"), body.getChild("vein_l1"), body.getChild("vein_l2")} : new ModelPart[0];
+		feet = body.hasChild("foot_r0") ? new ModelPart[tail.size() + 1][] : new ModelPart[0][];
+		for (int i = 0; i < feet.length; i++) {
+			ModelPart part = i == 0 ? body : tail.get(i - 1);
+			feet[i] = part.hasChild("foot_r" + i) ? new ModelPart[] {part.getChild("foot_r" + i), part.getChild("foot_l" + i)} : new ModelPart[0];
+		}
 		forks = !tail.isEmpty() && tail.getLast().hasChild("fork_r1") ? new ModelPart[][] {limb(tail.getLast(), "fork_r", 3), limb(tail.getLast(), "fork_l", 3)} : new ModelPart[0][];
 		for (int i = 1; body.hasChild("root" + i + "_1"); i++) {
 			List<ModelPart> one = new ArrayList<>();
@@ -215,7 +224,11 @@ public class DinoModel<T extends Dinosaur> extends HierarchicalModel<T> {
 			}
 			return;
 		}
-		if (petals.isEmpty()) {
+		if (feet.length > 0) {
+			crawl(entity, walk, speed, phase, age - entity.tickCount);
+		} else if (veins.length > 0) {
+			hum(entity, speed, phase, age - entity.tickCount);
+		} else if (petals.isEmpty()) {
 			stride(walk * pace, speed);
 		} else {
 			writhe(entity, phase);
@@ -252,7 +265,7 @@ public class DinoModel<T extends Dinosaur> extends HierarchicalModel<T> {
 			// Panting, and now and then a yawn.
 			jaw.xRot += 0.035F + breath * 0.03F + Math.max(0, Mth.sin(phase * 0.013F) - 0.93F) * 6;
 		}
-		for (int i = 0; i < tail.size(); i++) {
+		for (int i = 0; i < tail.size() && feet.length == 0; i++) {
 			tail.get(i).yRot += Mth.sin(phase * 0.045F - i * 0.7F) * (0.05F + i * 0.02F);
 			tail.get(i).xRot += Mth.sin(phase * 0.03F - i * 0.6F) * 0.02F;
 		}
@@ -356,6 +369,44 @@ public class DinoModel<T extends Dinosaur> extends HierarchicalModel<T> {
 	}
 
 	/** Each leg: swings back while it carries weight, folds and lifts on the way forward. */
+	/** A wave of steps runs forward along the feet, the body snakes a little and swings out behind when it turns. */
+	private void crawl(T entity, float walk, float speed, float phase, float partial) {
+		float turn = Mth.wrapDegrees(Mth.rotLerp(partial, entity.yBodyRotO, entity.yBodyRot) - Mth.rotLerp(partial, entity.wakeBefore, entity.wake)) * Mth.DEG_TO_RAD;
+		for (int i = 0; i < tail.size(); i++) {
+			tail.get(i).yRot += Mth.sin(phase * 0.04F - i * 0.7F) * 0.03F + Mth.sin(walk * 0.35F - i * 0.75F) * 0.1F * speed - Mth.clamp(turn, -1.6F, 1.6F) / tail.size();
+		}
+		for (int i = 0; i < feet.length; i++) {
+			for (int side = 0; side < feet[i].length; side++) {
+				float step = walk * 1.5F + i * 0.9F + side * Mth.PI;
+				float out = side == 0 ? 1 : -1;
+				feet[i][side].yRot += Mth.sin(step) * 0.4F * speed;
+				feet[i][side].zRot += out * Math.max(0, Mth.cos(step)) * 0.3F * speed;
+			}
+		}
+		feelers(phase);
+	}
+
+	private void feelers(float phase) {
+		for (String name : List.of("feeler_r1", "feeler_l1")) {
+			if (head.hasChild(name)) {
+				float out = name.charAt(7) == 'r' ? 1 : -1;
+				head.getChild(name).xRot += Mth.sin(phase * 0.17F + out) * 0.2F;
+				head.getChild(name).yRot += Mth.sin(phase * 0.11F + out * 2) * 0.25F;
+			}
+		}
+	}
+
+	/** Four wings, the hind pair half a beat behind the front one; spread flat and still when it sits. */
+	private void hum(T entity, float speed, float phase, float partial) {
+		float rest = entity instanceof com.lostworld.entity.Meganeura fly ? Mth.lerp(partial, fly.restBefore, fly.rest) : 0;
+		for (int i = 0; i < 4; i++) {
+			float out = i < 2 ? 1 : -1;
+			veins[i].zRot += out * (Mth.sin(phase * 2.3F + (i % 2) * Mth.PI) * 0.62F * (1 - rest) + 0.06F * Mth.sin(phase * 0.05F) * rest);
+			veins[i].yRot += out * Mth.cos(phase * 2.3F + (i % 2) * Mth.PI) * 0.12F * (1 - rest);
+		}
+		body.y += Mth.sin(phase * 0.16F) * 0.5F * (1 - rest);
+	}
+
 	private void stride(float walk, float speed) {
 		float step = walk * 0.42F;
 		for (int i = 0; i < legs.length; i++) {

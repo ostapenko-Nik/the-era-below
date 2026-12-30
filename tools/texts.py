@@ -161,3 +161,5 @@ def add():
     glacier.add()
     import expedition
     expedition.add()
+    import eras
+    eras.add()

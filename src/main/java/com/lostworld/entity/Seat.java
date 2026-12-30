@@ -28,7 +28,12 @@ public record Seat(double up, double ahead, float y, float z, float width, float
 		Map.entry("plesiosaur", new Seat(2.54, 0.68, -7.65F, -4.20F, 14.5F, 2.6F)),
 		Map.entry("brachiosaurus", new Seat(12.55, 1.20, -13.76F, -7.04F, 19.5F, 4.6F)),
 		Map.entry("diplodocus", new Seat(10.58, 1.40, -11.81F, -4.76F, 14.5F, 4.2F)),
-		Map.entry("archelon", new Seat(4.18, 0.72, -10.67F, -3.41F, 28.5F, 3.4F)));
+		Map.entry("archelon", new Seat(4.18, 0.72, -10.67F, -3.41F, 28.5F, 3.4F)),
+		Map.entry("smilodon", new Seat(3.56, 0.60, -8.88F, -5.08F, 11.5F, 1.9F)),
+		Map.entry("cave_lion", new Seat(4.04, 0.49, -8.20F, -3.94F, 10.0F, 2.0F)),
+		Map.entry("woolly_rhino", new Seat(4.60, 0.57, -4.30F, -3.50F, 15.0F, 2.6F)),
+		Map.entry("giant_sloth", new Seat(5.42, 0.17, -9.09F, -2.78F, 17.0F, 2.9F)),
+		Map.entry("arthropleura", new Seat(1.01, 2.07, -4.55F, -1.02F, 6.0F, 2.2F)));
 
 	/** Null for animals that nobody can saddle. */
 	public static Seat of(EntityType<?> type) {

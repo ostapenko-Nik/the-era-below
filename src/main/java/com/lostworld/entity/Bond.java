@@ -251,14 +251,14 @@ public final class Bond {
 		return self.ownerId() != null && courting > 0 && breeding <= 0 && age >= GROWN && trust >= ARMOR_TRUST && self.breeds() && self.bout == null && !self.isVehicle();
 	}
 
-	/** Two become three. Dinosaurs lay an egg, a mammoth has its calf at once. */
+	/** Two become three. Dinosaurs lay an egg, those with fur have their young at once. */
 	public void pair(Dinosaur other, com.lostworld.block.NestEntity nest) {
 		Bond his = other.bond();
 		com.lostworld.item.Clutch clutch = new com.lostworld.item.Clutch(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(self.getType()),
 			Genes.child(self.genes(), other.genes(), self.getRandom()).pack(), self.getDisplayName().getString(), other.getDisplayName().getString());
 		courting = his.courting = 0;
 		breeding = his.breeding = GROWN;
-		if (self.getType() == LostWorld.MAMMOTH && owner() instanceof Player player && self.level() instanceof ServerLevel server) {
+		if (self.bears() && owner() instanceof Player player && self.level() instanceof ServerLevel server) {
 			Dinosaur.hatch(server, nest.getBlockPos().above(), player, clutch);
 		} else {
 			nest.lay(clutch, self.ownerId());

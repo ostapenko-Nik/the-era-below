@@ -91,17 +91,25 @@ public class CavernMapItem extends MapItem {
 		}
 	}
 
-	/** Maps that were drawn before the sea existed learn of the way down to it. */
+	/** Maps that were drawn before the sea or the tunnels were known learn of the ways to them. */
 	protected void refresh(ServerLevel server, ItemStack stack) {
 		MapDecorations marks = stack.getOrDefault(DataComponents.MAP_DECORATIONS, MapDecorations.EMPTY);
 		CustomData centre = stack.get(DataComponents.CUSTOM_DATA);
-		if (server.dimension() != Level.OVERWORLD || centre == null || marks.decorations().isEmpty() || marks.decorations().containsKey(Landmark.SINKHOLE.id)
+		if (server.dimension() != Level.OVERWORLD || centre == null || marks.decorations().isEmpty() || centre.contains("Tunnel")
 			|| !(server.getChunkSource().getGenerator().getBiomeSource() instanceof CavernHost host) || host.lostworld$getLocator() == null) {
 			return;
 		}
 		CompoundTag tag = centre.copyTag();
-		Point point = Landmark.SINKHOLE.in(host.lostworld$getLocator().closest(tag.getInt("CentreX"), tag.getInt("CentreZ")));
-		stack.set(DataComponents.MAP_DECORATIONS, marks.withDecoration(Landmark.SINKHOLE.id, new MapDecorations.Entry(Landmark.SINKHOLE.icon, point.x(), point.z(), 180)));
+		Cavern cavern = host.lostworld$getLocator().closest(tag.getInt("CentreX"), tag.getInt("CentreZ"));
+		for (Landmark landmark : new Landmark[] {Landmark.SINKHOLE, Landmark.TUNNEL}) {
+			Point point = marks.decorations().containsKey(landmark.id) ? null : landmark.in(cavern);
+			if (point != null) {
+				marks = marks.withDecoration(landmark.id, new MapDecorations.Entry(landmark.icon, point.x(), point.z(), 180));
+			}
+		}
+		stack.set(DataComponents.MAP_DECORATIONS, marks);
+		tag.putBoolean("Tunnel", true);
+		stack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
 	}
 
 	/** Turns a blank map into a map of the given cavern. */

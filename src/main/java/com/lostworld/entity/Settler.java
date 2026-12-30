@@ -231,11 +231,11 @@ public class Settler extends PathfinderMob implements Merchant {
 
 	private MerchantOffers goods() {
 		List<MerchantOffer> all = switch (role()) {
-			case 0 -> List.of(buys(LostWorld.DINO_HIDE, 6, 1, 6), buys(Items.BONE, 16, 1, 4), sells(1, Items.ARROW, 24, 8), sells(2, LostWorld.COOKED_DINO_MEAT, 8, 6), sells(3, LostWorld.SMOKE_BOMB, 4, 5),
+			case 0 -> List.of(buys(LostWorld.DINO_HIDE, 6, 1, 6), buys(Items.BONE, 16, 1, 4), buys(com.lostworld.Eras.SABRE_FANG, 1, 3, 4), sells(1, Items.ARROW, 24, 8), sells(2, LostWorld.COOKED_DINO_MEAT, 8, 6), sells(3, LostWorld.SMOKE_BOMB, 4, 5),
 				sells(5, LostWorld.BEAST_TRAP.asItem(), 1, 3), sells(8, LostWorld.ROPE_HOOK, 1, 1), sells(14, LostWorld.DEPTH_HARPOON, 1, 1));
 			case 1 -> List.of(buys(LostWorld.HORSETAIL.asItem(), 12, 1, 6), buys(LostWorld.DAWN_BLOOM.asItem(), 6, 1, 4), sells(2, LostWorld.LURE, 2, 6), sells(2, Items.GOLDEN_CARROT, 6, 6), sells(3, Items.GLISTERING_MELON_SLICE, 6, 4),
 				sells(6, LostWorld.DINO_EGG.asItem(), 1, 2), sells(4, Items.BRUSH, 1, 2), sells(5, LostWorld.SPORE_BOMB, 4, 4));
-			case 2 -> List.of(buys(Items.PAPER, 20, 1, 6), buys(Items.AMETHYST_SHARD, 8, 1, 4), sells(3, LostWorld.CAVERN_MAP, 1, 3), sells(8, LostWorld.SEA_CHART, 1, 2), sells(2, Items.SPYGLASS, 1, 2), sells(1, Items.LANTERN, 4, 6),
+			case 2 -> List.of(buys(Items.PAPER, 20, 1, 6), buys(Items.AMETHYST_SHARD, 8, 1, 4), sells(3, LostWorld.CAVERN_MAP, 1, 3), sells(8, LostWorld.SEA_CHART, 1, 2), sells(8, com.lostworld.Eras.ERA_MAP, 1, 2), buys(com.lostworld.Eras.AMBER, 6, 1, 6), sells(2, Items.SPYGLASS, 1, 2), sells(1, Items.LANTERN, 4, 6),
 				sells(12, LostWorld.BONE_GLIDER, 1, 1), sells(1, Items.FIREWORK_ROCKET, 6, 8));
 			default -> List.of(buys(Items.IRON_INGOT, 10, 1, 6), buys(Items.COPPER_INGOT, 16, 1, 6), sells(3, Expedition.PYLON.asItem(), 2, 8), sells(3, Expedition.SPOOL, 1, 8), sells(2, Items.CHAIN, 8, 6), sells(2, Items.LADDER, 32, 6),
 				sells(4, Items.TNT, 4, 4), sells(20, Expedition.BATHYSCAPHE_ITEM, 1, 1));

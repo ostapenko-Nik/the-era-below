@@ -1,0 +1,12 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "lostworld:block/tunnel_relief_mammoth"
+      },
+      {
+        "model": "lostworld:block/tunnel_relief_millipede"
+      }
+    ]
+  }
+}

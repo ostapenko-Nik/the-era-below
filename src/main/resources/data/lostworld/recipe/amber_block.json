@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "AA",
+    "AA"
+  ],
+  "key": {
+    "A": {
+      "item": "lostworld:amber"
+    }
+  },
+  "result": {
+    "id": "lostworld:amber_block",
+    "count": 1
+  }
+}

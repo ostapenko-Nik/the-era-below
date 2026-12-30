@@ -4,6 +4,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 
+import com.lostworld.Eras;
 import com.lostworld.LostWorld;
 import com.lostworld.entity.Dinosaur.Action;
 
@@ -37,7 +38,8 @@ public enum Skill {
 
 	private static final Map<EntityType<?>, Skill> ALL = Map.ofEntries(Map.entry(LostWorld.TRICERATOPS, RAM), Map.entry(LostWorld.ANKYLOSAURUS, MINER), Map.entry(LostWorld.DAKOTARAPTOR, SCENT), Map.entry(LostWorld.TROODON, FETCH),
 		Map.entry(LostWorld.STEGOSAURUS, WARMTH), Map.entry(LostWorld.KENTROSAURUS, THORNS), Map.entry(LostWorld.IGUANODON, GALLOP), Map.entry(LostWorld.PACHYCEPHALOSAURUS, BREAKER), Map.entry(LostWorld.DILOPHOSAURUS, VENOM),
-		Map.entry(LostWorld.GUANLONG, POUNCE), Map.entry(LostWorld.BARYONYX, FISHER), Map.entry(LostWorld.TYRANNOSAUR, TERROR), Map.entry(LostWorld.MAMMOTH, FROST), Map.entry(LostWorld.CRYOLOPHOSAURUS, FROST), Map.entry(LostWorld.LEAELLYNASAURA, LOOKOUT), Map.entry(LostWorld.PLESIOSAUR, TORPEDO), Map.entry(LostWorld.ARCHELON, SHELTER));
+		Map.entry(LostWorld.GUANLONG, POUNCE), Map.entry(LostWorld.BARYONYX, FISHER), Map.entry(LostWorld.TYRANNOSAUR, TERROR), Map.entry(LostWorld.MAMMOTH, FROST), Map.entry(LostWorld.CRYOLOPHOSAURUS, FROST), Map.entry(LostWorld.LEAELLYNASAURA, LOOKOUT), Map.entry(LostWorld.PLESIOSAUR, TORPEDO), Map.entry(LostWorld.ARCHELON, SHELTER),
+		Map.entry(Eras.SMILODON, POUNCE), Map.entry(Eras.CAVE_LION, TERROR), Map.entry(Eras.WOOLLY_RHINO, RAM), Map.entry(Eras.GIANT_SLOTH, BREAKER), Map.entry(Eras.ARTHROPLEURA, MINER), Map.entry(Eras.MEGANEURA, LOOKOUT));
 	/** Ticks until it can be used again. */
 	public final int rest;
 

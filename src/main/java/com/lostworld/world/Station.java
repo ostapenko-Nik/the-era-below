@@ -75,9 +75,9 @@ public final class Station extends SavedData {
 
 	private static final List<List<Errand>> ERRANDS = List.of(
 		List.of(new Errand(HUNT, "lostworld:troodon", 4, 4), new Errand(HUNT, "lostworld:dilophosaurus", 3, 5), new Errand(HUNT, "lostworld:guanlong", 3, 4), new Errand(HUNT, "lostworld:dakotaraptor", 2, 5), new Errand(HUNT, "lostworld:baryonyx", 1, 5),
-			new Errand(HUNT, "lostworld:tyrannosaur", 1, 8), new Errand(BRING, "lostworld:dino_hide", 10, 4), new Errand(BRING, "lostworld:cooked_dino_meat", 16, 4)),
+			new Errand(HUNT, "lostworld:tyrannosaur", 1, 8), new Errand(HUNT, "lostworld:smilodon", 2, 8), new Errand(BRING, "lostworld:woolly_pelt", 6, 5), new Errand(BRING, "lostworld:dino_hide", 10, 4), new Errand(BRING, "lostworld:cooked_dino_meat", 16, 4)),
 		List.of(new Errand(WATCH, "lostworld:triceratops", 3, 4), new Errand(WATCH, "lostworld:brachiosaurus", 2, 4), new Errand(WATCH, "lostworld:stegosaurus", 3, 4), new Errand(WATCH, "lostworld:pteranodon", 3, 5), new Errand(WATCH, "lostworld:tyrannosaur", 1, 5),
-			new Errand(WATCH, "lostworld:mammoth", 4, 4), new Errand(WATCH, "lostworld:archaeopteryx", 2, 4), new Errand(BRING, "lostworld:horsetail", 12, 3), new Errand(BRING, "lostworld:dawn_bloom", 8, 4), new Errand(BRING, "lostworld:snapper_plant", 3, 4)),
+			new Errand(WATCH, "lostworld:mammoth", 4, 4), new Errand(WATCH, "lostworld:woolly_rhino", 2, 7), new Errand(WATCH, "lostworld:meganeura", 3, 7), new Errand(BRING, "lostworld:amber", 8, 5), new Errand(WATCH, "lostworld:archaeopteryx", 2, 4), new Errand(BRING, "lostworld:horsetail", 12, 3), new Errand(BRING, "lostworld:dawn_bloom", 8, 4), new Errand(BRING, "lostworld:snapper_plant", 3, 4)),
 		List.of(new Errand(VISIT, "", 1, 5), new Errand(VISIT, "", 1, 5), new Errand(VISIT, "", 1, 5), new Errand(BRING, "minecraft:paper", 24, 3), new Errand(BRING, "minecraft:ink_sac", 6, 3), new Errand(BRING, "minecraft:amethyst_shard", 10, 4)),
 		List.of(new Errand(BRING, "minecraft:copper_ingot", 32, 4), new Errand(BRING, "minecraft:redstone", 24, 4), new Errand(BRING, "lostworld:crumbling_basalt", 16, 4), new Errand(BRING, "lostworld:raw_amberite", 6, 5), new Errand(BRING, "minecraft:iron_ingot", 20, 5), new Errand(RIDE, "", 300, 5)));
 

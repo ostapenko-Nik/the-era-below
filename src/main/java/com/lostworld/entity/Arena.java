@@ -39,8 +39,8 @@ public final class Arena {
 	/** How long a gong waits for a second owner. */
 	private static final int WAIT = 100;
 	private static final List<Bout> BOUTS = new ArrayList<>();
-	private static final List<EntityType<? extends Dinosaur>> SMALL = List.of(LostWorld.TROODON, LostWorld.GUANLONG, LostWorld.PACHYCEPHALOSAURUS, LostWorld.DILOPHOSAURUS, LostWorld.CRYOLOPHOSAURUS, LostWorld.KENTROSAURUS, LostWorld.DAKOTARAPTOR);
-	private static final List<EntityType<? extends Dinosaur>> LARGE = List.of(LostWorld.BARYONYX, LostWorld.IGUANODON, LostWorld.STEGOSAURUS, LostWorld.TRICERATOPS, LostWorld.ANKYLOSAURUS, LostWorld.TYRANNOSAUR, LostWorld.MAMMOTH);
+	private static final List<EntityType<? extends Dinosaur>> SMALL = List.of(LostWorld.TROODON, LostWorld.GUANLONG, LostWorld.PACHYCEPHALOSAURUS, LostWorld.DILOPHOSAURUS, LostWorld.CRYOLOPHOSAURUS, LostWorld.KENTROSAURUS, LostWorld.DAKOTARAPTOR, com.lostworld.Eras.SMILODON, com.lostworld.Eras.CAVE_LION);
+	private static final List<EntityType<? extends Dinosaur>> LARGE = List.of(LostWorld.BARYONYX, LostWorld.IGUANODON, LostWorld.STEGOSAURUS, LostWorld.TRICERATOPS, LostWorld.ANKYLOSAURUS, LostWorld.TYRANNOSAUR, LostWorld.MAMMOTH, com.lostworld.Eras.WOOLLY_RHINO, com.lostworld.Eras.GIANT_SLOTH);
 
 	/** One fight. Without a second fighter it is still waiting for one. */
 	static final class Bout {

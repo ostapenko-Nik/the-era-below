@@ -23,7 +23,7 @@ import net.minecraft.world.level.levelgen.structure.BoundingBox;
 
 /** Finds the one cavern belonging to each 3072x3072 cell of a level. */
 public final class CavernLocator {
-	private static final int CELL = 3072;
+	public static final int CELL = 3072;
 	private static final int MARGIN = 940;
 	private static final int CANDIDATES = 24;
 	/** Terrain mods may make the world higher. */
@@ -60,6 +60,12 @@ public final class CavernLocator {
 		long key = (long) cellX << 32 | cellZ & 0xFFFFFFFFL;
 		Place known = places.get(key);
 		return known != null ? known : places.computeIfAbsent(key, k -> choose(cellX, cellZ));
+	}
+
+	/** Middle of the cavern in the cell of this number. Cheap: nothing is laid out for it. */
+	public net.minecraft.core.BlockPos middleOf(int cellX, int cellZ) {
+		Place place = placeOf(cellX, cellZ);
+		return new net.minecraft.core.BlockPos(place.x, 0, place.z);
 	}
 
 	private record Place(long seed, int x, int z) {

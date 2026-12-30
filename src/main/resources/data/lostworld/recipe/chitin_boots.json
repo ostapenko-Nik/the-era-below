@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "P P",
+    "C C"
+  ],
+  "key": {
+    "C": {
+      "item": "lostworld:chitin_plate"
+    },
+    "P": {
+      "item": "lostworld:woolly_pelt"
+    }
+  },
+  "result": {
+    "id": "lostworld:chitin_boots",
+    "count": 1
+  }
+}

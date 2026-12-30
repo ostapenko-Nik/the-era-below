@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "lostworld:calamite"
+    }
+  ],
+  "result": {
+    "id": "minecraft:bamboo",
+    "count": 2
+  }
+}

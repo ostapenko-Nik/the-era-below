@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import com.lostworld.Eras;
 import com.lostworld.LostWorld;
 import com.lostworld.entity.Dinosaur.Action;
 
@@ -46,9 +47,11 @@ public final class Rivalry {
 		Map.entry(LostWorld.GUANLONG, Set.of(LostWorld.TROODON, LostWorld.ARCHAEOPTERYX, LostWorld.PACHYCEPHALOSAURUS)),
 		Map.entry(LostWorld.TROODON, Set.of(LostWorld.ARCHAEOPTERYX)),
 		Map.entry(LostWorld.CRYOLOPHOSAURUS, Set.of(LostWorld.LEAELLYNASAURA, LostWorld.PACHYCEPHALOSAURUS, LostWorld.IGUANODON)),
+		Map.entry(Eras.SMILODON, Set.of(Eras.WOOLLY_RHINO, Eras.GIANT_SLOTH)),
+		Map.entry(Eras.CAVE_LION, Set.of(Eras.WOOLLY_RHINO, Eras.GIANT_SLOTH, LostWorld.MAMMOTH)),
 		Map.entry(LostWorld.ASHFANG, Set.of(LostWorld.TYRANNOSAUR, LostWorld.BARYONYX, LostWorld.TRICERATOPS, LostWorld.ANKYLOSAURUS, LostWorld.PACHYCEPHALOSAURUS, LostWorld.DILOPHOSAURUS, LostWorld.DAKOTARAPTOR, LostWorld.IGUANODON, LostWorld.STEGOSAURUS)));
 	/** These bring prey down together. */
-	private static final Set<EntityType<?>> PACKS = Set.of(LostWorld.DILOPHOSAURUS, LostWorld.DAKOTARAPTOR, LostWorld.TROODON, LostWorld.GUANLONG);
+	private static final Set<EntityType<?>> PACKS = Set.of(LostWorld.DILOPHOSAURUS, LostWorld.DAKOTARAPTOR, LostWorld.TROODON, LostWorld.GUANLONG, Eras.CAVE_LION);
 	/** Other species driven off the land. Everything but the bosses also duels its own kind. */
 	private static final Map<EntityType<?>, Set<EntityType<?>>> RIVALS = Map.ofEntries(
 		Map.entry(LostWorld.TYRANNOSAUR, Set.of(LostWorld.BARYONYX)),
@@ -59,7 +62,9 @@ public final class Rivalry {
 		Map.entry(LostWorld.DIPLODOCUS, Set.of(LostWorld.TYRANNOSAUR)),
 		Map.entry(LostWorld.STEGOSAURUS, Set.of(LostWorld.TYRANNOSAUR, LostWorld.DAKOTARAPTOR)),
 		Map.entry(LostWorld.KENTROSAURUS, Set.of(LostWorld.DILOPHOSAURUS, LostWorld.DAKOTARAPTOR)),
-		Map.entry(LostWorld.DAKOTARAPTOR, Set.of(LostWorld.DILOPHOSAURUS)));
+		Map.entry(LostWorld.DAKOTARAPTOR, Set.of(LostWorld.DILOPHOSAURUS)),
+		Map.entry(Eras.SMILODON, Set.of(Eras.CAVE_LION)),
+		Map.entry(Eras.WOOLLY_RHINO, Set.of(Eras.SMILODON, Eras.CAVE_LION)));
 
 	private final Dinosaur self;
 	private int wins;

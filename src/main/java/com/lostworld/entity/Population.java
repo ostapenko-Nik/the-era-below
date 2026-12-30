@@ -3,12 +3,14 @@ package com.lostworld.entity;
 import java.util.List;
 import java.util.Map;
 
+import com.lostworld.Eras;
 import com.lostworld.LostWorld;
 import com.lostworld.world.Cavern;
 import com.lostworld.world.Cavern.Column;
 import com.lostworld.world.Cavern.Fluid;
 import com.lostworld.world.CavernHost;
 import com.lostworld.world.CavernLocator;
+import com.lostworld.world.EraShape;
 import com.lostworld.world.SeaGenerator;
 import com.lostworld.world.SeaShape;
 
@@ -274,6 +276,74 @@ public final class Population {
 			}
 			if (placed > 0) {
 				return;
+			}
+		}
+	}
+
+	private static final List<Herd> COLD = List.of(new Herd(LostWorld.MAMMOTH, 3, 2, 3), new Herd(Eras.WOOLLY_RHINO, 4, 1, 2), new Herd(Eras.GIANT_SLOTH, 3, 1, 2));
+	private static final List<Herd> FANGS = List.of(new Herd(Eras.SMILODON, 4, 1, 2), new Herd(Eras.CAVE_LION, 2, 1, 2));
+
+	/** The caverns of other ages. */
+	public static void eras(ServerLevel level, EraShape shape) {
+		RandomSource random = level.random;
+		for (ServerPlayer player : level.players()) {
+			EraShape.Column here = shape.column(player.getBlockX(), player.getBlockZ());
+			if (player.isSpectator() || here.d > 1.15) {
+				continue;
+			}
+			int grazers = 0;
+			int hunters = 0;
+			int flyers = 0;
+			for (Dinosaur one : level.getEntitiesOfClass(Dinosaur.class, player.getBoundingBox().inflate(150, 90, 150), one -> one.isAlive() && one.ownerId() == null)) {
+				grazers += one instanceof Grazer ? 1 : 0;
+				hunters += one instanceof Hunter ? 1 : 0;
+				flyers += one instanceof Meganeura ? 1 : 0;
+			}
+			if (here.ice) {
+				if (grazers < 9) {
+					arrive(level, player, shape, here.hall, pick(COLD, random));
+				}
+				if (hunters < 6 && random.nextInt(3) == 0) {
+					arrive(level, player, shape, here.hall, pick(FANGS, random));
+				}
+			} else {
+				if (grazers < 6) {
+					arrive(level, player, shape, here.hall, new Herd(Eras.ARTHROPLEURA, 1, 1, 2));
+				}
+				if (flyers < 9) {
+					arrive(level, player, shape, here.hall, new Herd(Eras.MEGANEURA, 1, 2, 4));
+				}
+			}
+		}
+	}
+
+	private static void arrive(ServerLevel level, ServerPlayer player, EraShape shape, EraShape.Hall hall, Herd herd) {
+		RandomSource random = level.random;
+		int left = Mth.nextInt(random, herd.min(), herd.max());
+		for (int attempt = 0; attempt < 24 && left > 0; attempt++) {
+			double a = random.nextDouble() * Math.PI * 2;
+			double r = 26 + random.nextDouble() * 80;
+			for (int k = 0; k < 6 && left > 0; k++) {
+				int x = Mth.floor(player.getX() + Math.cos(a) * r + (k == 0 ? 0 : random.nextGaussian() * 6));
+				int z = Mth.floor(player.getZ() + Math.sin(a) * r + (k == 0 ? 0 : random.nextGaussian() * 6));
+				EraShape.Column c = shape.column(x, z);
+				boolean flies = herd.type() == Eras.MEGANEURA;
+				if (c.hall != hall || c.d > 0.86 || c.glacier > 0 || !flies && c.floor < hall.level() || hall.den.to(x, z) < 16 || !level.isPositionEntityTicking(new BlockPos(x, 0, z))) {
+					break;
+				}
+				Dinosaur one = herd.type().create(level);
+				for (int lift = 0; lift < 4 && one != null; lift++) {
+					one.moveTo(x + 0.5, Math.max(c.floor, hall.level()) + 1 + lift + (flies ? 3 : 0), z + 0.5, random.nextFloat() * 360, 0);
+					if (level.noCollision(one, one.getBoundingBox()) && !level.containsAnyLiquid(one.getBoundingBox())) {
+						if (!seen(level, player, one.getBoundingBox())) {
+							one.finalizeSpawn(level, level.getCurrentDifficultyAt(one.blockPosition()), MobSpawnType.NATURAL, null);
+							one.rollAlpha();
+							level.addFreshEntity(one);
+							left--;
+						}
+						break;
+					}
+				}
 			}
 		}
 	}

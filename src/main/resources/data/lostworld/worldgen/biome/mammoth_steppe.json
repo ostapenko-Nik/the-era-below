@@ -1,0 +1,45 @@
+{
+  "has_precipitation": false,
+  "temperature": 0.0,
+  "downfall": 0.5,
+  "effects": {
+    "fog_color": 11060960,
+    "sky_color": 11060960,
+    "water_color": 4027576,
+    "water_fog_color": 1324636,
+    "grass_color": 10466179,
+    "foliage_color": 8166008,
+    "mood_sound": {
+      "sound": "minecraft:ambient.cave",
+      "tick_delay": 6000,
+      "block_search_extent": 8,
+      "offset": 2.0
+    },
+    "music": {
+      "sound": "lostworld:music.glacier",
+      "min_delay": 1200,
+      "max_delay": 5000,
+      "replace_current_music": false
+    },
+    "particle": {
+      "options": {
+        "type": "minecraft:snowflake"
+      },
+      "probability": 0.004
+    }
+  },
+  "carvers": {},
+  "features": [],
+  "creature_spawn_probability": 0.0,
+  "spawn_costs": {},
+  "spawners": {
+    "monster": [],
+    "creature": [],
+    "ambient": [],
+    "axolotls": [],
+    "misc": [],
+    "water_creature": [],
+    "underground_water_creature": [],
+    "water_ambient": []
+  }
+}

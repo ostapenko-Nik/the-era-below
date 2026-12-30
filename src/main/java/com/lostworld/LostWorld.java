@@ -430,11 +430,11 @@ public class LostWorld implements ModInitializer {
 		return block;
 	}
 
-	private static <T extends net.minecraft.world.entity.Entity> EntityType<T> entity(String name, EntityType.Builder<T> builder) {
+	static <T extends net.minecraft.world.entity.Entity> EntityType<T> entity(String name, EntityType.Builder<T> builder) {
 		return Registry.register(BuiltInRegistries.ENTITY_TYPE, id(name), builder.build());
 	}
 
-	private static Item egg(String name, EntityType<? extends Mob> type, int back, int spots) {
+	static Item egg(String name, EntityType<? extends Mob> type, int back, int spots) {
 		return Registry.register(BuiltInRegistries.ITEM, id(name + "_spawn_egg"), new SpawnEggItem(type, back, spots, new Item.Properties()));
 	}
 
@@ -445,6 +445,7 @@ public class LostWorld implements ModInitializer {
 		Homestead.register();
 		Glacier.register();
 		Expedition.register();
+		Eras.register();
 		com.lostworld.world.Season.RULE = net.fabricmc.fabric.api.gamerule.v1.GameRuleRegistry.register("eraBelowEvents", net.minecraft.world.level.GameRules.Category.UPDATES, net.fabricmc.fabric.api.gamerule.v1.GameRuleFactory.createBooleanRule(true));
 		PayloadTypeRegistry.playS2C().register(com.lostworld.world.SeasonNote.TYPE, com.lostworld.world.SeasonNote.CODEC);
 		settle(BRACHIOSAURUS, stats(180, 12, 0.19, 1, 24), new Traits(SoundEvents.CAMEL_AMBIENT, SoundEvents.CAMEL_HURT, SoundEvents.CAMEL_DEATH, 0.42F, Action.STOMP, Action.TAIL, 1, 0));
@@ -504,6 +505,8 @@ public class LostWorld implements ModInitializer {
 				Glacier.ITEMS.forEach(output::accept);
 				Expedition.BLOCKS.forEach(output::accept);
 				Expedition.ITEMS.forEach(output::accept);
+				Eras.BLOCKS.forEach(output::accept);
+				Eras.ITEMS.forEach(output::accept);
 				for (Item item : ITEMS) {
 					output.accept(item);
 				}
@@ -566,12 +569,12 @@ public class LostWorld implements ModInitializer {
 		});
 	}
 
-	private static AttributeSupplier.Builder stats(double health, double damage, double speed, double steady, double follow) {
+	static AttributeSupplier.Builder stats(double health, double damage, double speed, double steady, double follow) {
 		return Mob.createMobAttributes().add(Attributes.MAX_HEALTH, health).add(Attributes.ATTACK_DAMAGE, damage).add(Attributes.ATTACK_KNOCKBACK, damage * 0.12)
 			.add(Attributes.MOVEMENT_SPEED, speed).add(Attributes.KNOCKBACK_RESISTANCE, steady).add(Attributes.FOLLOW_RANGE, follow).add(Attributes.STEP_HEIGHT, health > 60 ? 2.1 : 1.1);
 	}
 
-	private static void settle(EntityType<? extends Mob> type, AttributeSupplier.Builder stats, Traits traits) {
+	static void settle(EntityType<? extends Mob> type, AttributeSupplier.Builder stats, Traits traits) {
 		FabricDefaultAttributeRegistry.register(type, stats);
 		Traits.put(type, traits);
 	}

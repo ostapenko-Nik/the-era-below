@@ -1,0 +1,20 @@
+{
+  "parent": "lostworld:second_era",
+  "display": {
+    "icon": {
+      "id": "lostworld:sabre"
+    },
+    "title": {
+      "translate": "advancement.lostworld.backstab"
+    },
+    "description": {
+      "translate": "advancement.lostworld.backstab.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

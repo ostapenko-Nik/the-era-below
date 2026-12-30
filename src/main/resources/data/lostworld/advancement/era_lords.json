@@ -1,0 +1,23 @@
+{
+  "parent": "lostworld:second_era",
+  "display": {
+    "icon": {
+      "id": "lostworld:amber_block"
+    },
+    "title": {
+      "translate": "advancement.lostworld.era_lords"
+    },
+    "description": {
+      "translate": "advancement.lostworld.era_lords.text"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "lion": {
+      "trigger": "minecraft:impossible"
+    },
+    "millipede": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "parent": "lostworld:second_era",
+  "display": {
+    "icon": {
+      "id": "lostworld:coal_rune"
+    },
+    "title": {
+      "translate": "advancement.lostworld.era_tunnels"
+    },
+    "description": {
+      "translate": "advancement.lostworld.era_tunnels.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

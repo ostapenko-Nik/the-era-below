@@ -132,6 +132,12 @@ public class LostWorldClient implements ClientModInitializer {
 		animal(LostWorld.TROODON, "troodon", TroodonLayer::create, 1.1F, 0.85F, false);
 		animal(LostWorld.CRYOLOPHOSAURUS, "cryolophosaurus", CryolophosaurusLayer::create, 2.1F, 0.62F, false);
 		animal(LostWorld.LEAELLYNASAURA, "leaellynasaura", LeaellynasauraLayer::create, 0.95F, 0.85F, false);
+		animal(com.lostworld.Eras.SMILODON, "smilodon", com.lostworld.client.model.SmilodonLayer::create, 1.9F, 0.7F, false);
+		animal(com.lostworld.Eras.CAVE_LION, "cave_lion", com.lostworld.client.model.CaveLionLayer::create, 2F, 0.68F, false);
+		animal(com.lostworld.Eras.WOOLLY_RHINO, "woolly_rhino", com.lostworld.client.model.WoollyRhinoLayer::create, 2.6F, 0.62F, false);
+		animal(com.lostworld.Eras.GIANT_SLOTH, "giant_sloth", com.lostworld.client.model.GiantSlothLayer::create, 2.9F, 0.5F, false);
+		animal(com.lostworld.Eras.MEGANEURA, "meganeura", com.lostworld.client.model.MeganeuraLayer::create, 1.2F, 1F, false);
+		animal(com.lostworld.Eras.ARTHROPLEURA, "arthropleura", com.lostworld.client.model.ArthropleuraLayer::create, 2.2F, 1F, false);
 		animal(LostWorld.RIMECREST, "rimecrest", RimecrestLayer::create, 4F, 0.44F, true);
 		animal(LostWorld.ASHFANG, "ashfang", AshfangLayer::create, 3.4F, 0.45F, true);
 		animal(LostWorld.MOSS_MATRIARCH, "moss_matriarch", MossMatriarchLayer::create, 3.2F, 0.48F, true);
@@ -197,6 +203,19 @@ public class LostWorldClient implements ClientModInitializer {
 				return false;
 			}
 		});
+		DimensionRenderingRegistry.registerDimensionEffects(LostWorld.id("eras"), new DimensionSpecialEffects(Float.NaN, true, DimensionSpecialEffects.SkyType.NONE, false, false) {
+			@Override
+			public Vec3 getBrightnessDependentFogColor(Vec3 color, float brightness) {
+				return color;
+			}
+
+			@Override
+			public boolean isFoggyAt(int x, int z) {
+				return false;
+			}
+		});
+		BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(), com.lostworld.Eras.CALAMITE);
+		BlockRenderLayerMap.INSTANCE.putBlock(com.lostworld.Eras.GATE, RenderType.translucent());
 		BlockRenderLayerMap.INSTANCE.putBlock(com.lostworld.Glacier.GATE, RenderType.translucent());
 		BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(), com.lostworld.Glacier.BRAZIER, com.lostworld.Glacier.HEART_BLOCK);
 		ClientPlayNetworking.registerGlobalReceiver(com.lostworld.world.FateNote.TYPE, (note, context) -> Minecraft.getInstance().setScreen(new FateScreen(note.heart())));
