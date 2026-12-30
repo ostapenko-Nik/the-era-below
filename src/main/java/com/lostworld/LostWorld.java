@@ -142,6 +142,8 @@ public class LostWorld implements ModInitializer {
 	/** Armour that holds against the weight of the Abyss, each piece a quarter of it. */
 	public static final TagKey<Item> WITHSTANDS_PRESSURE = TagKey.create(Registries.ITEM, id("withstands_pressure"));
 	/** What dinosaurs simply push through. */
+	/** Ground that eruptions and floods may change. */
+	public static final TagKey<Block> WILD_GROUND = TagKey.create(Registries.BLOCK, id("wild_ground"));
 	public static final TagKey<Block> FOLIAGE = TagKey.create(Registries.BLOCK, id("foliage"));
 
 	/** Set while a server is running; world generation needs the registry entries before any chunk exists. */
@@ -159,8 +161,8 @@ public class LostWorld implements ModInitializer {
 	public static final Block ANCIENT_LEAVES = block("ancient_leaves", new CrownLeavesBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.JUNGLE_LEAVES)));
 	public static final Block FERN_FRONDS = block("fern_fronds", new CrownLeavesBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.AZALEA_LEAVES)));
 	public static final Block GIANT_FERN = block("giant_fern", new DoublePlantBlock(plant().offsetType(BlockBehaviour.OffsetType.XZ)));
-	public static final Block HORSETAIL = block("horsetail", new LostPlantBlock(plant().offsetType(BlockBehaviour.OffsetType.XZ)));
-	public static final Block DAWN_BLOOM = block("dawn_bloom", new LostPlantBlock(plant().lightLevel(s -> 9)));
+	public static final Block HORSETAIL = block("horsetail", new com.lostworld.block.NightPlantBlock(plant().randomTicks().lightLevel(s -> s.getValue(com.lostworld.block.NightPlantBlock.LIT) ? 5 : 0).offsetType(BlockBehaviour.OffsetType.XZ)));
+	public static final Block DAWN_BLOOM = block("dawn_bloom", new com.lostworld.block.NightPlantBlock(plant().randomTicks().lightLevel(s -> s.getValue(com.lostworld.block.NightPlantBlock.LIT) ? 13 : 9)));
 	public static final Block SNAPPER_PLANT = block("snapper_plant", new SnapperPlantBlock(plant()));
 	public static final Block DINO_EGG = block("dino_egg", new DinoEggBlock(
 		BlockBehaviour.Properties.of().mapColor(MapColor.SAND).strength(1.5F, 6F).sound(SoundType.METAL).noOcclusion().randomTicks().pushReaction(PushReaction.DESTROY)));
@@ -212,6 +214,9 @@ public class LostWorld implements ModInitializer {
 		BuiltInRegistries.BLOCK_ENTITY_TYPE, id("beam_lens"), BlockEntityType.Builder.of(com.lostworld.block.BeamLensBlockEntity::new, BEAM_LENS).build(null));
 	public static final BlockEntityType<com.lostworld.block.TideLockBlockEntity> TIDE_LOCK_ENTITY = Registry.register(
 		BuiltInRegistries.BLOCK_ENTITY_TYPE, id("tide_lock"), BlockEntityType.Builder.of(com.lostworld.block.TideLockBlockEntity::new, TIDE_LOCK).build(null));
+	public static final Block COOLING_LAVA = block("cooling_lava", new com.lostworld.block.CoolingLavaBlock(BlockBehaviour.Properties.of().mapColor(MapColor.NETHER).requiresCorrectToolForDrops().strength(1.2F).sound(SoundType.BASALT)
+		.lightLevel(s -> 9).randomTicks().emissiveRendering((state, level, pos) -> true)));
+	public static final Block HIGH_WATER = bare("high_water", new com.lostworld.block.HighWaterBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WATER).replaceable().noCollission().noOcclusion().strength(100).noLootTable().pushReaction(PushReaction.DESTROY).liquid()));
 	public static final Block SPORE_TUFT = block("spore_tuft", new LostPlantBlock(plant().lightLevel(s -> 6)));
 	public static final Block BEAST_TRAP = block("beast_trap", new BeastTrapBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2F).sound(SoundType.CHAIN).noCollission().noOcclusion().pushReaction(PushReaction.DESTROY)));
 	public static final Block SKELETON_STAND = block("skeleton_stand", new SkeletonStandBlock(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(1.5F).sound(SoundType.POLISHED_DEEPSLATE).noOcclusion()));
@@ -432,6 +437,8 @@ public class LostWorld implements ModInitializer {
 		// Registers the sets while the game still accepts new entries.
 		com.lostworld.item.ArmorSets.values();
 		Homestead.register();
+		com.lostworld.world.Season.RULE = net.fabricmc.fabric.api.gamerule.v1.GameRuleRegistry.register("eraBelowEvents", net.minecraft.world.level.GameRules.Category.UPDATES, net.fabricmc.fabric.api.gamerule.v1.GameRuleFactory.createBooleanRule(true));
+		PayloadTypeRegistry.playS2C().register(com.lostworld.world.SeasonNote.TYPE, com.lostworld.world.SeasonNote.CODEC);
 		settle(BRACHIOSAURUS, stats(180, 12, 0.19, 1, 24), new Traits(SoundEvents.CAMEL_AMBIENT, SoundEvents.CAMEL_HURT, SoundEvents.CAMEL_DEATH, 0.42F, Action.STOMP, Action.TAIL, 1, 0));
 		settle(TRICERATOPS, stats(90, 10, 0.26, 0.9, 24), new Traits(SoundEvents.SNIFFER_IDLE, SoundEvents.SNIFFER_HURT, SoundEvents.SNIFFER_DEATH, 0.6F, Action.BUTT, Action.STOMP, 0.9, 0));
 		settle(ANKYLOSAURUS, stats(110, 11, 0.21, 1, 20), new Traits(SoundEvents.SNIFFER_SEARCHING, SoundEvents.SNIFFER_HURT, SoundEvents.SNIFFER_DEATH, 0.5F, Action.TAIL, Action.BUTT, 1.2, 0));
@@ -478,7 +485,7 @@ public class LostWorld implements ModInitializer {
 				for (Block block : new Block[] {ANCIENT_ICE, ANCIENT_ICE_SLAB, SUNLIT_ICE, SUNBEAM_ICE, ANCIENT_LOG, ANCIENT_WOOD, ANCIENT_LEAVES, FERN_TRUNK, FERN_FRONDS, WITHERED_WOOD, GIANT_FERN, HORSETAIL, DAWN_BLOOM, SNAPPER_PLANT, DINO_EGG,
 					AMBERITE_ORE, DEEPSLATE_AMBERITE_ORE, AMBERITE_BLOCK, CRUMBLING_BASALT, ASH_BLOCK, FIRE_VENT, STEAM_VENT, CLEAR_ICE,
 					GLOWCAP, DUSKCAP, GLOWCAP_STEM, GLOWWORMS, SPORE_TUFT, CORALS[0], CORALS[1], CORALS[2], PEARL_CLAM, SMOKER, SUNKEN_BRICKS, SUNKEN_TILES, SUNKEN_RELIEF, STONE_EYE, SEAL_STONE, BRONZE_MIRROR, BEAM_LENS,
-					BEAST_TRAP, SKELETON_STAND, DISPLAY_CASE}) {
+					BEAST_TRAP, SKELETON_STAND, DISPLAY_CASE, COOLING_LAVA}) {
 					output.accept(block);
 				}
 				Homestead.BLOCKS.forEach(output::accept);
@@ -511,6 +518,7 @@ public class LostWorld implements ModInitializer {
 			biomeHolders = Map.copyOf(holders);
 		});
 		ServerTickEvents.END_SERVER_TICK.register(server -> {
+			com.lostworld.world.Season.tick(server.overworld());
 			if (server.getTickCount() % 40 == 0) {
 				server.getPlayerList().getPlayers().forEach(LostWorld::pathfinderBonus);
 				server.getPlayerList().getPlayers().forEach(SteamVentBlock::bathe);
@@ -537,6 +545,7 @@ public class LostWorld implements ModInitializer {
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
 			biomeHolders = null;
 			SeaGate.forget();
+			com.lostworld.world.Season.forget();
 			Naturalist.forget();
 			com.lostworld.entity.SeaSong.forget();
 		});

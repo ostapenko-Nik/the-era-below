@@ -7,6 +7,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.lostworld.client.Atmosphere;
+import com.lostworld.client.Weather;
 import com.mojang.blaze3d.systems.RenderSystem;
 
 import net.minecraft.client.Camera;
@@ -60,6 +61,15 @@ abstract class FogRendererMixin {
 			fogRed = Mth.lerp(s, fogRed, Atmosphere.FOG_RED + 0.02F * high);
 			fogGreen = Mth.lerp(s, fogGreen, Atmosphere.FOG_GREEN + 0.04F * high);
 			fogBlue = Mth.lerp(s, fogBlue, Atmosphere.FOG_BLUE + 0.16F * high);
+			float night = Weather.night(partialTick) * s;
+			fogRed = Mth.lerp(night, fogRed, 0.10F);
+			fogGreen = Mth.lerp(night, fogGreen, 0.16F);
+			fogBlue = Mth.lerp(night, fogBlue, 0.22F);
+			float grey = Weather.ash(partialTick) * s * 0.85F;
+			float dim = 1 - 0.6F * Weather.night(partialTick);
+			fogRed = Mth.lerp(grey, fogRed, 0.31F * dim);
+			fogGreen = Mth.lerp(grey, fogGreen, (0.29F - 0.05F * Weather.fury(partialTick)) * dim);
+			fogBlue = Mth.lerp(grey, fogBlue, (0.27F - 0.08F * Weather.fury(partialTick)) * dim);
 			// Smoke lit from below: rust near the lava, soot under the roof.
 			float hot = Atmosphere.inferno(partialTick) * s;
 			float up = (float) Mth.clamp((camera.getPosition().y + 40) / 70, 0, 1);

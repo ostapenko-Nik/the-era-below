@@ -7,6 +7,7 @@ import com.lostworld.world.Landmark;
 import com.lostworld.world.SeaGenerator;
 import com.lostworld.world.SeaMark;
 import com.lostworld.world.SeaShape;
+import com.lostworld.world.Season;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
@@ -37,6 +38,16 @@ final class LocateCommand {
 			sea.then(Commands.literal(mark.id.substring(4)).executes(context -> sea(context.getSource(), mark)));
 		}
 		dispatcher.register(Commands.literal("locate").requires(source -> source.hasPermission(2)).then(Commands.literal("biome").then(sea)));
+		LiteralArgumentBuilder<CommandSourceStack> event = Commands.literal("event");
+		for (Season.Event one : Season.Event.values()) {
+			event.then(Commands.literal(one.id()).executes(context -> {
+				if (!Season.force(context.getSource().getServer().overworld(), context.getSource().getPosition().x, context.getSource().getPosition().z, one)) {
+					throw NOWHERE.create();
+				}
+				return 1;
+			}));
+		}
+		dispatcher.register(Commands.literal("the_era_below").requires(source -> source.hasPermission(2)).then(event));
 	}
 
 	private static void register(CommandDispatcher<CommandSourceStack> dispatcher, String name) {

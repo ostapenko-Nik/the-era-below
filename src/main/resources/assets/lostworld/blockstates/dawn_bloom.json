@@ -1,7 +1,10 @@
 {
   "variants": {
-    "": {
+    "lit=false": {
       "model": "lostworld:block/dawn_bloom"
+    },
+    "lit=true": {
+      "model": "lostworld:block/dawn_bloom_lit"
     }
   }
 }

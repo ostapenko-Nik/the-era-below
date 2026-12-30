@@ -51,6 +51,9 @@ public final class Population {
 	private static final List<Herd> PREDATORS = List.of(new Herd(LostWorld.TYRANNOSAUR, 2, 1, 1), new Herd(LostWorld.BARYONYX, 3, 1, 1), new Herd(LostWorld.DILOPHOSAURUS, 3, 1, 2),
 		new Herd(LostWorld.DAKOTARAPTOR, 3, 1, 2), new Herd(LostWorld.GUANLONG, 3, 1, 2), new Herd(LostWorld.TROODON, 3, 2, 2));
 
+	/** Out after dark, in packs. */
+	private static final List<Herd> NIGHT = List.of(new Herd(LostWorld.TROODON, 4, 3, 4), new Herd(LostWorld.DAKOTARAPTOR, 3, 2, 2), new Herd(LostWorld.GUANLONG, 2, 1, 2));
+
 	/** Those that live between the lava and in the chasm. */
 	private static final List<Herd> SCORCHED = List.of(new Herd(LostWorld.TROODON, 4, 2, 2), new Herd(LostWorld.DILOPHOSAURUS, 4, 1, 2), new Herd(LostWorld.GUANLONG, 3, 1, 1), new Herd(LostWorld.TYRANNOSAUR, 1, 1, 1));
 	private static final List<Herd> CHASM = List.of(new Herd(LostWorld.ARCHAEOPTERYX, 5, 2, 3), new Herd(LostWorld.TROODON, 3, 1, 2), new Herd(LostWorld.GUANLONG, 2, 1, 1));
@@ -106,6 +109,16 @@ public final class Population {
 			}
 			return;
 		}
+		// How the herds fare decides how many come back.
+		com.lostworld.world.Season.State wild = com.lostworld.world.Season.of(level, cavern);
+		boolean winter = wild.event == com.lostworld.world.Season.Event.ASH_WINTER;
+		int most = Math.round(GROUND * Mth.clamp(wild.prey / 100, 0.25F, 1.4F) * (winter ? 0.6F : 1));
+		int night = level.isNight() ? 2 : 0;
+		int teeth = Math.round((HUNTERS + night) * Mth.clamp(wild.hunters / 100, 0.1F, 1));
+		if (wild.prey < 20) {
+			// Nothing left to hunt: they go elsewhere.
+			teeth = Math.min(teeth, 1);
+		}
 		// Not at once: an empty valley fills up again over a few minutes.
 		if (random.nextInt(5) > 1) {
 			return;
@@ -119,9 +132,10 @@ public final class Population {
 			if (ground < BARREN) {
 				arrive(level, player, cavern, pick(scorched ? SCORCHED : CHASM, random), false);
 			}
-		} else if (ground < GROUND) {
-			boolean predator = hunters < HUNTERS && random.nextInt(3) == 0;
-			arrive(level, player, cavern, pick(predator ? PREDATORS : GRAZERS, random), false);
+		} else if (hunters < teeth && random.nextInt(night > 0 ? 2 : 3) == 0) {
+			arrive(level, player, cavern, pick(night > 0 && random.nextInt(3) > 0 ? NIGHT : PREDATORS, random), false);
+		} else if (ground - hunters < most - teeth) {
+			arrive(level, player, cavern, pick(GRAZERS, random), false);
 		}
 	}
 

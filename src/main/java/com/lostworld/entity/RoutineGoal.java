@@ -40,7 +40,7 @@ class RoutineGoal extends Goal {
 		if (dino.tickCount % 40 != dino.getId() % 20 * 2 || !idle()) {
 			return false;
 		}
-		if (dino.level().isNight() && (dino.ownerId() == null || dino.bond().stays()) && !guard() && dino.getRandom().nextInt(4) == 0) {
+		if (dino.level().isNight() != dino.nocturnal() && (dino.ownerId() == null || dino.bond().stays()) && !guard() && dino.getRandom().nextInt(dino.nocturnal() ? 24 : 4) == 0) {
 			dino.getNavigation().stop();
 			dino.act(Action.SLEEP);
 			return false;
@@ -100,7 +100,7 @@ class RoutineGoal extends Goal {
 		double near = dino.getBbWidth() * 0.5 + 3.5;
 		if (dino.position().subtract(to).horizontalDistanceSqr() > near * near) {
 			if (time % 10 == 1) {
-				dino.getNavigation().moveTo(to.x, to.y, to.z, dino.called() != null ? 1.25 : 1);
+				dino.getNavigation().moveTo(to.x, to.y, to.z, dino.called() == null ? 1 : dino.getTags().contains("lostworld_trek") ? 1.8 : 1.25);
 			}
 			return;
 		}

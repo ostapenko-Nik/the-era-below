@@ -816,4 +816,6 @@ def run():
             if k not in BOOK:
                 assert k in NAMES["entity"], f"guide text missing: {k}"
                 out[f"guide.lostworld.{k}"] = NAMES["entity"][k][i]
+        import seasons
+        out.update({k: v[i] for k, v in seasons.KEYS.items()})
         dump(f"{ASSETS}/lang/{lang}.json", out)

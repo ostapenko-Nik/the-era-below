@@ -1550,6 +1550,17 @@ def write(name, sp, parts=None, java=None):
     Image.fromarray(px.astype(np.uint8)).save(f"{TEX}/{low}.png")
     if gl[..., 3].any():
         Image.fromarray(gl.astype(np.uint8)).save(f"{TEX}/{low}_glow.png")
+    if not java and name in ("Troodon", "Dakotaraptor", "Guanlong", "Dilophosaurus", "Tyrannosaur", "Baryonyx"):
+        # What is left of the head in the dark.
+        shine = np.zeros_like(px)
+        for pname, i, b in boxes:
+            if b["k"] == "eye":
+                u, v = offs[pname, i]
+                (w, h, d) = b["s"]
+                y0, y1, x0, x1 = (int(round(q * RES)) for q in (v, v + h + d, u, u + 2 * (w + d)))
+                bright = px[y0:y1, x0:x1, :3].sum(-1) > 260
+                shine[y0:y1, x0:x1][bright] = (214, 255, 150, 255)
+        Image.fromarray(shine.astype(np.uint8)).save(f"{TEX}/{low}_eyes.png")
     if not java and name in ALPHAS:
         back, side, belly, mark, accent = ALPHAS[name]
         Image.fromarray(paint((sp[0], back, side, belly, mark, accent, sp[6]))[0].astype(np.uint8)).save(f"{TEX}/{low}_alpha.png")

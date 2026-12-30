@@ -208,7 +208,9 @@ public class LostWorldClient implements ClientModInitializer {
 		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> Tracker.clear());
 		ClientTickEvents.END_CLIENT_TICK.register(Tracker::tick);
 
+		ClientTickEvents.END_CLIENT_TICK.register(Weather::tick);
 		ClientTickEvents.END_CLIENT_TICK.register(Atmosphere::tick);
+		ClientPlayNetworking.registerGlobalReceiver(com.lostworld.world.SeasonNote.TYPE, (note, context) -> Weather.hear(note));
 		ClientTickEvents.END_CLIENT_TICK.register(client -> DistantLand.tick());
 	}
 }

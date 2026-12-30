@@ -322,6 +322,11 @@ public abstract class Dinosaur extends PathfinderMob implements PlayerRideableJu
 		return walks() && !(this instanceof Boss) && !(this instanceof Harker) && !(this instanceof SeaBeast) && !(this instanceof Trilobite);
 	}
 
+	/** Sleeps by day and goes out at night. */
+	public boolean nocturnal() {
+		return getType() == LostWorld.TROODON || getType() == LostWorld.DAKOTARAPTOR || getType() == LostWorld.GUANLONG;
+	}
+
 	public Genes genes() {
 		return Genes.of(entityData.get(GENES));
 	}
@@ -521,7 +526,7 @@ public abstract class Dinosaur extends PathfinderMob implements PlayerRideableJu
 				server.sendParticles(net.minecraft.core.particles.ParticleTypes.CLOUD, getX() + getLookAngle().x * getBbWidth(), getY() + 1, getZ() + getLookAngle().z * getBbWidth(), 1, 0.1, 0.1, 0.1, 0.01);
 			}
 		}
-		if (noisy || getTarget() != null || rivalry.fleeing() || isVehicle() || isInWater() || !level().isNight() && random.nextInt(200) == 0) {
+		if (noisy || getTarget() != null || rivalry.fleeing() || isVehicle() || isInWater() || level().isNight() == nocturnal() && random.nextInt(200) == 0) {
 			act(Action.NONE);
 		} else if (tickCount - actionStart >= Action.SLEEP.length - 2) {
 			act(Action.SLEEP);
@@ -806,6 +811,7 @@ public abstract class Dinosaur extends PathfinderMob implements PlayerRideableJu
 		if (carcass) {
 			rivalry.smell();
 		}
+		com.lostworld.world.Season.mourn(this, source.getEntity() instanceof Player || lastHurtByPlayerTime > 0 || source.getEntity() instanceof Dinosaur tame && tame.ownerId() != null);
 		super.die(source);
 	}
 

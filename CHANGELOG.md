@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.6.0 - 2026-12-30
+
+### Added: The Living Cavern
+Things now happen in a cavern by themselves, every 15 to 35 minutes that somebody spends in it.
+- **Migration.** A herd of about a dozen crosses the valley with hunters behind it.
+- **Eruption.** The ground trembles, glowing rocks come down and a stream of lava leaves the burning lake. It cools to stone, and some of that stone is ore. Rocks hurt, but break nothing that was built.
+- **Ash winter.** Often follows an eruption: grey haze, thinner herds, bold hunters. When the ash settles, new plants grow.
+- **Collapse.** A piece of the roof comes down with a frozen beast in it. Its gifts are better than those of anything born today; thaw it by a fire.
+- **Flood.** Rivers rise over their banks, then run off and leave mud and now and then something to brush out of the gravel.
+- **Balance.** Kill many plant eaters and they stay few for a good while: hunters see you from further away, and leave when nothing is left. Kill the hunters and the herds grow. The first page of the journal says how things stand.
+- **Night.** It gets dark under the ice. Horsetails and dawn blooms light up. Troodons, dakotaraptors and guanlongs sleep by day and hunt at night, and the eyes of hunters shine.
+- Three journal pages and one advancement for seeing all five events.
+- Game rule `eraBelowEvents` turns the events off. Operators can start one with `/the_era_below event <name>`.
+
+Ground is only changed where it is still as the cavern was made. Existing worlds can be used as they are.
+
 ## 1.5.0 - 2026-12-30
 
 ### Added: Lineage

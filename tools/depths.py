@@ -450,3 +450,5 @@ def run():
     tides.run()
     import lineage
     lineage.run()
+    import seasons
+    seasons.run()

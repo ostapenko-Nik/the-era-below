@@ -26,6 +26,7 @@ public final class Quake {
 		before = now;
 		float want = 0;
 		if (client.level != null && client.player != null) {
+			want = Weather.tremor(client);
 			for (RisingChest chest : client.level.getEntitiesOfClass(RisingChest.class, client.player.getBoundingBox().inflate(56))) {
 				want = Math.max(want, chest.shake() * Mth.clamp(1.3F - chest.distanceTo(client.player) / 50, 0, 1));
 			}

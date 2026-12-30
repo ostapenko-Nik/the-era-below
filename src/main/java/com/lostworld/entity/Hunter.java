@@ -30,6 +30,10 @@ public class Hunter extends Dinosaur {
 		// Only hunts what comes close and can be seen, so sneaking through the ferns works.
 		targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, 10, true, false, target -> {
 			double sight = traits().sight() * Stealth.seen(target);
+			if (level() instanceof net.minecraft.server.level.ServerLevel server) {
+				// Hunger makes bold, and the night belongs to some of them.
+				sight *= (nocturnal() && server.isNight() ? 1.35 : 1) * (com.lostworld.world.Season.hungry(server, blockPosition()) ? 1.4 : 1);
+			}
 			return target.distanceToSqr(this) < sight * sight;
 		}));
 	}

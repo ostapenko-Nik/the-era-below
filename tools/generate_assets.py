@@ -305,7 +305,7 @@ def block_models():
         "axis=x": {"model": "lostworld:block/fern_trunk", "x": 90, "y": 90},
         "axis=z": {"model": "lostworld:block/fern_trunk", "x": 90}}})
     for n in ("horsetail", "dawn_bloom", "snapper_plant"):
-        blockstate(n, {"variants": {"": {"model": f"lostworld:block/{n}"}}})
+        blockstate(n, {"variants": {"": {"model": f"lostworld:block/{n}"}} if n == "snapper_plant" else {"lit=false": {"model": f"lostworld:block/{n}"}, "lit=true": {"model": f"lostworld:block/{n}_lit"}}})
         model("block", n, {"parent": "minecraft:block/cross", "textures": {"cross": f"lostworld:block/{n}"}})
         model("item", n, {"parent": "minecraft:item/generated", "textures": {"layer0": f"lostworld:block/{n}"}})
     for half, part in (("lower", "bottom"), ("upper", "top")):

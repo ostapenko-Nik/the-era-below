@@ -264,6 +264,40 @@
             "danger.2"
           ]
         ]
+      },
+      {
+        "id": "living",
+        "icon": "lostworld:cooling_lava",
+        "pages": [
+          [
+            "text",
+            "living.1"
+          ],
+          [
+            "text",
+            "living.2"
+          ]
+        ]
+      },
+      {
+        "id": "balance",
+        "icon": "lostworld:dino_meat",
+        "pages": [
+          [
+            "text",
+            "balance.1"
+          ]
+        ]
+      },
+      {
+        "id": "night",
+        "icon": "lostworld:dawn_bloom",
+        "pages": [
+          [
+            "text",
+            "night.1"
+          ]
+        ]
       }
     ]
   },

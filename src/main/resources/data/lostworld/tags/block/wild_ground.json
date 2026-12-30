@@ -1,0 +1,20 @@
+{
+  "values": [
+    "minecraft:basalt",
+    "minecraft:smooth_basalt",
+    "minecraft:blackstone",
+    "minecraft:magma_block",
+    "minecraft:gravel",
+    "minecraft:sand",
+    "minecraft:moss_block",
+    "minecraft:cobbled_deepslate",
+    "minecraft:mud",
+    "minecraft:clay",
+    "minecraft:podzol",
+    "minecraft:calcite",
+    "minecraft:dripstone_block",
+    "lostworld:ash_block",
+    "lostworld:crumbling_basalt",
+    "lostworld:cooling_lava"
+  ]
+}

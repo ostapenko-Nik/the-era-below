@@ -5,6 +5,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.lostworld.client.Atmosphere;
+import com.lostworld.client.Weather;
 import com.mojang.blaze3d.shaders.FogShape;
 import com.mojang.blaze3d.systems.RenderSystem;
 
@@ -37,6 +38,7 @@ abstract class FogDistanceMixin {
 		if (s > 0) {
 			float deep = Atmosphere.abyss(partialTick);
 			float end = Mth.lerp(deep, Math.min(viewDistance, Mth.lerp(Atmosphere.inferno(partialTick), 280F, 170F)), 62F);
+			end = Mth.lerp(Weather.ash(partialTick), Mth.lerp(Weather.night(partialTick), end, Math.min(end, 200F)), Math.min(end, 105F));
 			end = Mth.lerp(Atmosphere.storm(partialTick), end, 24F);
 			RenderSystem.setShaderFogStart(Mth.lerp(s, RenderSystem.getShaderFogStart(), Mth.lerp(deep, Mth.lerp(Atmosphere.inferno(partialTick), 32F, 10F), 3F) * (1 - 0.8F * Atmosphere.storm(partialTick))));
 			RenderSystem.setShaderFogEnd(Mth.lerp(s, RenderSystem.getShaderFogEnd(), end));

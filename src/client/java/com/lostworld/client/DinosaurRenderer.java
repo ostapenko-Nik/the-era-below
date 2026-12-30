@@ -18,6 +18,8 @@ import net.minecraft.util.FastColor;
 import net.minecraft.util.Mth;
 
 public class DinosaurRenderer<T extends Dinosaur> extends MobRenderer<T, DinoModel<T>> {
+	/** Those whose eyes catch the last light. */
+	private static final java.util.Set<String> NIGHT_EYES = java.util.Set.of("troodon", "dakotaraptor", "guanlong", "dilophosaurus", "tyrannosaur", "baryonyx");
 	private final ResourceLocation texture;
 	private final ResourceLocation alpha;
 	private final ResourceLocation barding;
@@ -38,6 +40,18 @@ public class DinosaurRenderer<T extends Dinosaur> extends MobRenderer<T, DinoMod
 				}
 			}
 		});
+		if (NIGHT_EYES.contains(name)) {
+			RenderType shine = RenderType.eyes(LostWorld.id("textures/entity/" + name + "_eyes.png"));
+			addLayer(new RenderLayer<T, DinoModel<T>>(this) {
+				@Override
+				public void render(PoseStack pose, MultiBufferSource buffers, int light, T entity, float walk, float speed, float partial, float age, float yaw, float pitch) {
+					int level = (int) (255 * Weather.night(partial));
+					if (level > 8 && !entity.isInvisible() && entity.isAlive() && entity.action() != com.lostworld.entity.Dinosaur.Action.SLEEP) {
+						getParentModel().renderToBuffer(pose, buffers.getBuffer(shine), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, FastColor.ARGB32.color(255, level, level, level));
+					}
+				}
+			});
+		}
 		addLayer(new GearLayer<>(this, barding));
 		if (glows) {
 			RenderType glow = RenderType.eyes(LostWorld.id("textures/entity/" + name + "_glow.png"));

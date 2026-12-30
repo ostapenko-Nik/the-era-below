@@ -1,7 +1,10 @@
 {
   "variants": {
-    "": {
+    "lit=false": {
       "model": "lostworld:block/horsetail"
+    },
+    "lit=true": {
+      "model": "lostworld:block/horsetail_lit"
     }
   }
 }

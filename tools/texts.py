@@ -154,3 +154,5 @@ def add():
     tides.add()
     import lineage
     lineage.add()
+    import seasons
+    seasons.add()

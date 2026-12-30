@@ -40,7 +40,7 @@ public class Grazer extends Dinosaur {
 	@Override
 	protected void customServerAiStep() {
 		super.customServerAiStep();
-		if (getTarget() != null || isVehicle() || snared() || action() != Action.NONE || tickCount % 40 != 0) {
+		if (getTarget() != null || isVehicle() || snared() || action() != Action.NONE || called() != null || tickCount % 40 != 0) {
 			return;
 		}
 		if (random.nextInt(6) == 0 && getNavigation().isDone()) {

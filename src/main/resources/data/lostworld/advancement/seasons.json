@@ -1,0 +1,32 @@
+{
+  "parent": "lostworld:root",
+  "display": {
+    "icon": {
+      "id": "lostworld:cooling_lava"
+    },
+    "title": {
+      "translate": "advancement.lostworld.seasons"
+    },
+    "description": {
+      "translate": "advancement.lostworld.seasons.text"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "migration": {
+      "trigger": "minecraft:impossible"
+    },
+    "eruption": {
+      "trigger": "minecraft:impossible"
+    },
+    "ash_winter": {
+      "trigger": "minecraft:impossible"
+    },
+    "collapse": {
+      "trigger": "minecraft:impossible"
+    },
+    "flood": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -37,7 +37,7 @@ import net.minecraft.world.phys.Vec3;
 
 /** Shots and plays for the tier below, tame beasts and the museum. */
 final class Depths {
-	static final Set<String> PLAYS = Set.of("pets", "saddle", "trap", "museum", "glide", "storm", "dive", "mosa", "harker", "sets", "sleepers", "boat", "gear", "whirl", "coats", "homestead", "ring");
+	static final Set<String> PLAYS = Set.of("pets", "saddle", "trap", "museum", "glide", "storm", "dive", "mosa", "harker", "sets", "sleepers", "boat", "gear", "whirl", "coats", "homestead", "ring", "migration", "eruption", "ash_winter", "collapse", "flood", "night", "hunger");
 	private static volatile Dinosaur actor;
 	private static Vec3 middle;
 	private static int found;
@@ -417,6 +417,10 @@ final class Depths {
 		middle = new Vec3(f[0], f[1], f[2]);
 		level.getEntitiesOfClass(Dinosaur.class, new AABB(middle, middle).inflate(40)).forEach(net.minecraft.world.entity.Entity::discard);
 		player.getInventory().clearContent();
+		if (Living.PLAYS.contains(scene)) {
+			Living.set(level, player, cavern, scene, middle);
+			return;
+		}
 		if (Legacy.PLAYS.contains(scene)) {
 			Legacy.set(level, player, scene, middle);
 			return;
@@ -523,6 +527,7 @@ final class Depths {
 	static boolean tick(Minecraft client, MinecraftServer server, String scene, String name, int t) {
 		boolean end = switch (scene) {
 			case "pets", "sleepers", "museum", "sets" -> still(client, server, scene, name, t);
+			case "migration", "eruption", "ash_winter", "collapse", "flood", "night", "hunger" -> Living.tick(client, server, scene, name, t);
 			case "coats", "homestead", "ring" -> Legacy.tick(client, server, scene, name, t);
 			case "saddle" -> saddle(client, server, name, t);
 			case "trap" -> trap(client, server, name, t);

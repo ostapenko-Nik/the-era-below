@@ -210,6 +210,12 @@ public class GuideScreen extends Screen {
 			title(g, text("title"), leftPage);
 			body(g, text("intro"), leftPage, top + 34);
 			title(g, text("contents"), rightPage);
+			com.lostworld.world.SeasonNote season = Weather.note();
+			if (season != null) {
+				// What the wild is like today.
+				small(g, Component.translatable("guide.lostworld.herds", text("many." + many(season.prey())), text("many." + many(season.hunters()))), leftPage, top + HEIGHT - 50, PAGE);
+				small(g, Component.translatable("guide.lostworld.season", Component.translatable("event.lostworld." + Weather.event().id() + ".name")), leftPage, top + HEIGHT - 40, PAGE);
+			}
 			small(g, Component.translatable("guide.lostworld.progress", Journal.count(), Journal.total()), leftPage, top + HEIGHT - 30, PAGE);
 			for (int i = 0; i < chapters.size(); i++) {
 				int target = i;
@@ -243,6 +249,10 @@ public class GuideScreen extends Screen {
 		if (!hovered.isEmpty()) {
 			g.renderTooltip(font, hovered, mouseX, mouseY);
 		}
+	}
+
+	private static int many(int percent) {
+		return percent < 20 ? 0 : percent < 50 ? 1 : percent < 85 ? 2 : percent <= 105 ? 3 : 4;
 	}
 
 	private void list(GuiGraphics g, Chapter c, int first, int x, int mouseX, int mouseY) {
