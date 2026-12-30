@@ -60,6 +60,10 @@ public abstract class Dinosaur extends PathfinderMob implements PlayerRideableJu
 	private static final EntityDataAccessor<Optional<UUID>> OWNER = SynchedEntityData.defineId(Dinosaur.class, EntityDataSerializers.OPTIONAL_UUID);
 	/** What the bond has to tell the client, packed by {@link Bond}. */
 	private static final EntityDataAccessor<Integer> PET = SynchedEntityData.defineId(Dinosaur.class, EntityDataSerializers.INT);
+	/** What it was born with, packed by {@link Genes}. */
+	private static final EntityDataAccessor<Integer> GENES = SynchedEntityData.defineId(Dinosaur.class, EntityDataSerializers.INT);
+	/** Names of its parents and its rank in the arena, for the pet screen. */
+	private static final EntityDataAccessor<String> LINE = SynchedEntityData.defineId(Dinosaur.class, EntityDataSerializers.STRING);
 	private static final EntityDataAccessor<Boolean> ALPHA = SynchedEntityData.defineId(Dinosaur.class, EntityDataSerializers.BOOLEAN);
 	private static final java.util.Set<EntityType<?>> ALPHAS = java.util.Set.of(LostWorld.TYRANNOSAUR, LostWorld.BARYONYX, LostWorld.DILOPHOSAURUS, LostWorld.PACHYCEPHALOSAURUS, LostWorld.BRACHIOSAURUS, LostWorld.TRICERATOPS,
 		LostWorld.ANKYLOSAURUS, LostWorld.GUANLONG, LostWorld.DAKOTARAPTOR, LostWorld.TROODON, LostWorld.DIPLODOCUS, LostWorld.STEGOSAURUS, LostWorld.KENTROSAURUS, LostWorld.IGUANODON, LostWorld.MAMMOTH, LostWorld.PLESIOSAUR, LostWorld.ARCHELON, LostWorld.DUNKLEOSTEUS);
@@ -82,6 +86,11 @@ public abstract class Dinosaur extends PathfinderMob implements PlayerRideableJu
 	private int squeeze;
 	/** The boxes of a long body; null for all the rest. */
 	final HullShapes.Shape shape = Hull.shape(this);
+	/** The fight in the ring it is part of; null most of its life. */
+	Arena.Bout bout;
+	/** Its last opponent in the ring, and until when the two leave each other alone. */
+	private Dinosaur met;
+	private int truce;
 	private final Rivalry rivalry = new Rivalry(this);
 	private final Bond bond = new Bond(this);
 	/** Killed by another dinosaur: the body stays for the winner. */
@@ -119,6 +128,8 @@ public abstract class Dinosaur extends PathfinderMob implements PlayerRideableJu
 		builder.define(OWNER, Optional.empty());
 		builder.define(PET, 0);
 		builder.define(ALPHA, false);
+		builder.define(GENES, 0);
+		builder.define(LINE, "");
 	}
 
 	@Override
@@ -194,6 +205,13 @@ public abstract class Dinosaur extends PathfinderMob implements PlayerRideableJu
 	@Override
 	public void tick() {
 		super.tick();
+		if (!level().isClientSide && !Genes.known(entityData.get(GENES)) && breeds()) {
+			setGenes(Genes.wild(random));
+		}
+		if (!level().isClientSide && bout == null && tickCount > 20 && getTags().contains(com.lostworld.Homestead.CHALLENGER)) {
+			discard();
+			return;
+		}
 		if (level() instanceof ServerLevel server && frozen() && tickCount % 20 == 10) {
 			melt(server);
 			thaw(server);
@@ -229,6 +247,16 @@ public abstract class Dinosaur extends PathfinderMob implements PlayerRideableJu
 
 	@Override
 	public boolean hurt(DamageSource source, float amount) {
+		if (source.getEntity() != null && atPeace(source.getEntity())) {
+			return false;
+		}
+		if (bout != null && !source.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+			// In the ring only the opponent counts, and nobody is killed.
+			if (source.getEntity() != bout.against(this) || source.getEntity() == null) {
+				return false;
+			}
+			amount = Math.min(amount, Math.max(0, getHealth() - getMaxHealth() * 0.15F));
+		}
 		if (frozen() && !source.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY) || !super.hurt(source, amount)) {
 			return false;
 		}
@@ -259,6 +287,7 @@ public abstract class Dinosaur extends PathfinderMob implements PlayerRideableJu
 		rivalry.save(tag);
 		bond.save(tag, registryAccess());
 		tag.putBoolean("Alpha", alpha());
+		tag.putInt("Genes", entityData.get(GENES));
 		if (nest != null) {
 			tag.putLong("Nest", nest.asLong());
 		}
@@ -270,6 +299,7 @@ public abstract class Dinosaur extends PathfinderMob implements PlayerRideableJu
 		rivalry.load(tag);
 		bond.load(tag, registryAccess());
 		entityData.set(ALPHA, tag.getBoolean("Alpha"));
+		entityData.set(GENES, tag.getInt("Genes"));
 		nest = tag.contains("Nest") ? BlockPos.of(tag.getLong("Nest")) : null;
 		if (tag.getBoolean("Frozen")) {
 			setFrozen(true);
@@ -285,6 +315,38 @@ public abstract class Dinosaur extends PathfinderMob implements PlayerRideableJu
 	public net.minecraft.world.phys.AABB getBoundingBoxForCulling() {
 		Hull hull = Hull.of(this);
 		return hull != null ? hull.bounds().inflate(1) : getBoundingBox().inflate(getBbWidth() * 1.6, 1, getBbWidth() * 1.6);
+	}
+
+	/** Every animal of flesh that walks can have young. */
+	public boolean breeds() {
+		return walks() && !(this instanceof Boss) && !(this instanceof Harker) && !(this instanceof SeaBeast) && !(this instanceof Trilobite);
+	}
+
+	public Genes genes() {
+		return Genes.of(entityData.get(GENES));
+	}
+
+	public void setGenes(Genes genes) {
+		entityData.set(GENES, genes.pack());
+		genes.apply(this);
+	}
+
+	/** The fight is over, and it stays over. */
+	void shakeHands(Dinosaur other) {
+		met = other;
+		truce = tickCount + 2400;
+	}
+
+	private boolean atPeace(net.minecraft.world.entity.Entity other) {
+		return bout == null && other == met && tickCount < truce;
+	}
+
+	public String line() {
+		return entityData.get(LINE);
+	}
+
+	void setLine(String line) {
+		entityData.set(LINE, line);
 	}
 
 	public boolean alpha() {
@@ -622,14 +684,33 @@ public abstract class Dinosaur extends PathfinderMob implements PlayerRideableJu
 
 	/** A young animal comes out of an egg and takes the player for its parent. */
 	public static void hatch(ServerLevel level, BlockPos pos, Player parent) {
+		hatch(level, pos, parent, new com.lostworld.item.Clutch(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(anyKind(level.random)), Genes.wild(level.random).pack(), "", ""));
+	}
+
+	/** What might be in an egg found in the wild. */
+	public static EntityType<? extends Dinosaur> anyKind(net.minecraft.util.RandomSource random) {
 		List<EntityType<? extends Dinosaur>> kinds = List.of(LostWorld.TRICERATOPS, LostWorld.TRICERATOPS, LostWorld.STEGOSAURUS, LostWorld.STEGOSAURUS, LostWorld.KENTROSAURUS, LostWorld.ANKYLOSAURUS,
 			LostWorld.IGUANODON, LostWorld.IGUANODON, LostWorld.PACHYCEPHALOSAURUS, LostWorld.PACHYCEPHALOSAURUS, LostWorld.DILOPHOSAURUS, LostWorld.GUANLONG, LostWorld.TROODON, LostWorld.TROODON,
 			LostWorld.DAKOTARAPTOR, LostWorld.BARYONYX, LostWorld.TYRANNOSAUR);
-		Dinosaur young = kinds.get(level.random.nextInt(kinds.size())).create(level);
+		return kinds.get(random.nextInt(kinds.size()));
+	}
+
+	public static void hatch(ServerLevel level, BlockPos pos, Player parent, com.lostworld.item.Clutch clutch) {
+		Dinosaur young = clutch.create(level);
 		if (young == null) {
 			return;
 		}
-		young.bond.hatch(parent);
+		young.setGenes(clutch.read());
+		young.bond.hatch(parent, clutch.father(), clutch.mother());
+		if (clutch.read().generation() > 0 && parent instanceof net.minecraft.server.level.ServerPlayer player) {
+			com.lostworld.Homestead.award(player, "lineage", "done");
+			if (clutch.read().mutation() != Genes.Mutation.NONE) {
+				com.lostworld.Homestead.award(player, "mutation", "done");
+			}
+			if (clutch.read().sum() >= 24) {
+				com.lostworld.Homestead.award(player, "dynasty", "done");
+			}
+		}
 		young.moveTo(pos.getX() + 0.5, pos.getY() + 0.05, pos.getZ() + 0.5, parent.getYRot() + 180, 0);
 		young.setPersistenceRequired();
 		level.addFreshEntity(young);
@@ -684,7 +765,13 @@ public abstract class Dinosaur extends PathfinderMob implements PlayerRideableJu
 
 	@Override
 	public void setTarget(LivingEntity target) {
-		if (target == null || !rivalry.settled(target) && !bond.spares(target) && calm <= 0) {
+		if (target != null && atPeace(target)) {
+			return;
+		}
+		if (bout != null && bout.second != null && target != null && target != bout.against(this)) {
+			return;
+		}
+		if (target == null || bout != null || !rivalry.settled(target) && !bond.spares(target) && calm <= 0) {
 			if (target != null && action() == Action.SLEEP) {
 				act(Action.NONE);
 			}
@@ -695,6 +782,12 @@ public abstract class Dinosaur extends PathfinderMob implements PlayerRideableJu
 	/** Goals that remember an old target let go of it here. */
 	@Override
 	public boolean canAttack(LivingEntity target) {
+		if (atPeace(target)) {
+			return false;
+		}
+		if (bout != null || target instanceof Dinosaur dino && dino.bout != null) {
+			return bout != null && target == bout.against(this);
+		}
 		return !rivalry.settled(target) && !bond.spares(target) && super.canAttack(target);
 	}
 

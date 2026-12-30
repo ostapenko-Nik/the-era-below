@@ -29,6 +29,15 @@ public class DinosaurRenderer<T extends Dinosaur> extends MobRenderer<T, DinoMod
 		this.alpha = LostWorld.id("textures/entity/" + name + "_alpha.png");
 		this.barding = LostWorld.id("textures/entity/" + name + "_armor.png");
 		this.scale = scale;
+		addLayer(new RenderLayer<T, DinoModel<T>>(this) {
+			@Override
+			public void render(PoseStack pose, MultiBufferSource buffers, int light, T entity, float walk, float speed, float partial, float age, float yaw, float pitch) {
+				if (entity.breeds() && entity.genes().mutation() == com.lostworld.entity.Genes.Mutation.LUMINOUS && !entity.isInvisible()) {
+					int level = (int) (255 * (0.7F + 0.25F * Mth.sin(age * 0.07F)));
+					getParentModel().renderToBuffer(pose, buffers.getBuffer(RenderType.eyes(Coats.glow(plain(entity)))), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, FastColor.ARGB32.color(255, level, level, level));
+				}
+			}
+		});
 		addLayer(new GearLayer<>(this, barding));
 		if (glows) {
 			RenderType glow = RenderType.eyes(LostWorld.id("textures/entity/" + name + "_glow.png"));
@@ -62,6 +71,10 @@ public class DinosaurRenderer<T extends Dinosaur> extends MobRenderer<T, DinoMod
 
 	@Override
 	public ResourceLocation getTextureLocation(T entity) {
+		return entity.breeds() ? Coats.dyed(plain(entity), entity.genes()) : plain(entity);
+	}
+
+	private ResourceLocation plain(T entity) {
 		return entity.alpha() ? alpha : texture;
 	}
 

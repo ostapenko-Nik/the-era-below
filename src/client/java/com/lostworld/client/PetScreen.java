@@ -2,6 +2,7 @@ package com.lostworld.client;
 
 import com.lostworld.entity.Bond;
 import com.lostworld.entity.Dinosaur;
+import com.lostworld.entity.Genes;
 import com.lostworld.entity.PetOrder;
 import com.lostworld.entity.Pteranodon;
 import com.lostworld.entity.Seat;
@@ -30,6 +31,9 @@ class PetScreen extends Screen {
 	private Button stay;
 	private Button bags;
 	private Button strip;
+	private Button page;
+	/** Turned over to the family side. */
+	private boolean line;
 
 	PetScreen(Dinosaur dino) {
 		super(dino.getDisplayName());
@@ -52,6 +56,12 @@ class PetScreen extends Screen {
 		stay = addRenderableWidget(Button.builder(Component.empty(), button -> order(PetOrder.STAY)).bounds(left + 8, y, 76, 18).build());
 		bags = addRenderableWidget(Button.builder(text("bags"), button -> order(PetOrder.BAGS)).bounds(left + 88, y, 76, 18).build());
 		strip = addRenderableWidget(Button.builder(text("strip"), button -> order(PetOrder.STRIP)).bounds(left + 168, y, 76, 18).build());
+		if (dino.breeds()) {
+			page = addRenderableWidget(Button.builder(text(line ? "about" : "line"), button -> {
+				line = !line;
+				button.setMessage(text(line ? "about" : "line"));
+			}).bounds(left + 8, top + HEIGHT - 48, 84, 14).build());
+		}
 		tick();
 	}
 
@@ -73,7 +83,7 @@ class PetScreen extends Screen {
 		g.fill(left, top, left + WIDTH, top + HEIGHT, 0xF0171310);
 		g.fill(left + 1, top + 1, left + WIDTH - 1, top + HEIGHT - 1, 0xFF6B4A2C);
 		g.fill(left + 3, top + 3, left + WIDTH - 3, top + HEIGHT - 3, 0xF0241B14);
-		g.fill(left + 8, top + 22, left + 92, top + HEIGHT - 32, 0xFF15110D);
+		g.fill(left + 8, top + 22, left + 92, top + HEIGHT - (dino.breeds() ? 50 : 32), 0xFF15110D);
 	}
 
 	private void bar(GuiGraphics g, Component label, float share, int color, int y, String value) {
@@ -92,7 +102,7 @@ class PetScreen extends Screen {
 		Component kind = dino.hasCustomName() ? dino.getType().getDescription() : Component.empty();
 		g.drawString(font, kind, left + WIDTH - 9 - font.width(kind), top + 9, FADED, false);
 
-		g.enableScissor(left + 8, top + 22, left + 92, top + HEIGHT - 32);
+		g.enableScissor(left + 8, top + 22, left + 92, top + HEIGHT - (dino.breeds() ? 50 : 32));
 		float size = 74 / Math.max(dino.getBbHeight() * 1.25F, dino.getBbWidth() * 3.4F);
 		float turn = (dino.tickCount + partial) * 0.012F;
 		float yaw = dino.yBodyRot;
@@ -100,7 +110,7 @@ class PetScreen extends Screen {
 		float head = dino.yHeadRot;
 		float headBefore = dino.yHeadRotO;
 		dino.yBodyRot = dino.yBodyRotO = dino.yHeadRot = dino.yHeadRotO = 180;
-		InventoryScreen.renderEntityInInventory(g, left + 50, top + 86, size, new Vector3f(0, dino.getBbHeight() / 2, 0), new Quaternionf().rotateZ((float) Math.PI).rotateX(0.18F).rotateY(turn), null, dino);
+		InventoryScreen.renderEntityInInventory(g, left + 50, top + (dino.breeds() ? 77 : 86), size, new Vector3f(0, dino.getBbHeight() / 2, 0), new Quaternionf().rotateZ((float) Math.PI).rotateX(0.18F).rotateY(turn), null, dino);
 		dino.yBodyRot = yaw;
 		dino.yBodyRotO = before;
 		dino.yHeadRot = head;
@@ -108,6 +118,10 @@ class PetScreen extends Screen {
 		g.disableScissor();
 
 		int y = top + 24;
+		if (line) {
+			family(g, y);
+			return;
+		}
 		bar(g, text("health"), dino.getHealth() / dino.getMaxHealth(), 0xFFC43C2C, y, (int) Math.ceil(dino.getHealth()) + " / " + (int) dino.getMaxHealth());
 		bar(g, text("trust"), bond.trust() / 100F, 0xFFE0A030, y + 19, bond.trust() + " / 100");
 		if (bond.growth() < 100) {
@@ -139,6 +153,46 @@ class PetScreen extends Screen {
 			}
 			g.pose().popPose();
 		}
+	}
+
+	/** Where it comes from and what it was born with. */
+	private void family(GuiGraphics g, int y) {
+		Genes genes = dino.genes();
+		Bond bond = dino.bond();
+		String[] names = {"vigor", "might", "pace", "build"};
+		int[] gifts = {genes.vigor(), genes.might(), genes.pace(), genes.build()};
+		int[] colors = {0xFFC43C2C, 0xFFE0A030, 0xFF58A8C8, 0xFF6FA84A};
+		for (int i = 0; i < 4; i++) {
+			int x = left + 100;
+			int row = y + i * 12;
+			g.drawString(font, line(names[i]), x, row, FADED, false);
+			for (int k = 0; k < Genes.BEST; k++) {
+				int at = left + WIDTH - 9 - (Genes.BEST - k) * 11;
+				g.fill(at, row + 1, at + 9, row + 7, k < gifts[i] ? colors[i] : 0xFF0E0B08);
+			}
+		}
+		row(g, "coat", line(genes.mutation() == Genes.Mutation.NONE || genes.mutation() == Genes.Mutation.GIANT ? (genes.mutation() == Genes.Mutation.GIANT ? "mutation.giant" : "coat." + genes.coat()) : "mutation." + genes.mutation().id()), y + 52, INK);
+		row(g, "nature", line("temper." + genes.temper().id()), y + 63, INK);
+		row(g, "born", genes.generation() > 0 ? line("generation", genes.generation()) : line(bond.hatched() ? "found" : "wild"), y + 74, INK);
+		if (!bond.father().isEmpty()) {
+			String both = bond.father() + " + " + bond.mother();
+			if (font.width(both) <= WIDTH - 109) {
+				g.drawString(font, both, left + 100, y + 85, INK, false);
+			} else {
+				g.drawString(font, font.plainSubstrByWidth(bond.father(), WIDTH - 109), left + 100, y + 85, INK, false);
+				g.drawString(font, font.plainSubstrByWidth("+ " + bond.mother(), WIDTH - 109), left + 100, y + 95, INK, false);
+			}
+		}
+		row(g, "arena", line("rank", bond.rank(), com.lostworld.entity.Arena.BEST), y + 107, bond.rank() >= com.lostworld.entity.Arena.BEST ? 0xFFFFD24A : INK);
+	}
+
+	private static Component line(String key, Object... values) {
+		return Component.translatable("gui.lostworld.line." + key, values);
+	}
+
+	private void row(GuiGraphics g, String key, Component value, int y, int color) {
+		g.drawString(font, line(key), left + 100, y, FADED, false);
+		g.drawString(font, value, left + WIDTH - 9 - font.width(value), y, color, false);
 	}
 
 	@Override

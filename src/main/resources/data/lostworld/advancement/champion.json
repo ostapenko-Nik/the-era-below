@@ -1,0 +1,20 @@
+{
+  "parent": "lostworld:arena",
+  "display": {
+    "icon": {
+      "id": "lostworld:arena_gong"
+    },
+    "title": {
+      "translate": "advancement.lostworld.champion"
+    },
+    "description": {
+      "translate": "advancement.lostworld.champion.text"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

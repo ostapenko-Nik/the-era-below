@@ -56,6 +56,16 @@ public final class Bond {
 	private int meals;
 	private SimpleContainer bags;
 	private boolean told;
+	/** Ticks left in which it looks for a mate after a meal, and until it can have young again. */
+	private int courting;
+	private int breeding;
+	/** How it was raised: fights won, meals, walks at its owner's side, quiet time at home. */
+	private final int[] raised = new int[4];
+	private String father = "";
+	private String mother = "";
+	/** Victories over challengers at the gong, up to {@link Arena#BEST}. */
+	private int rank;
+	private boolean born;
 
 	Bond(Dinosaur self) {
 		this.self = self;
@@ -93,7 +103,7 @@ public final class Bond {
 		return id == null ? null : self.level().getPlayerByUUID(id);
 	}
 
-	boolean young() {
+	public boolean young() {
 		return self.level().isClientSide ? growth() < 100 : age < GROWN;
 	}
 
@@ -103,8 +113,12 @@ public final class Bond {
 		return id != null && (other instanceof Player || other instanceof Dinosaur dino && id.equals(dino.ownerId()));
 	}
 
-	void hatch(Player player) {
+	void hatch(Player player, String father, String mother) {
 		self.setOwner(player.getUUID());
+		this.father = father;
+		this.mother = mother;
+		born = true;
+		tellLine();
 		age = 0;
 		trust = 10;
 		grow();
@@ -118,6 +132,9 @@ public final class Bond {
 		self.setPersistenceRequired();
 		self.setTarget(null);
 		trust = Math.max(trust, start);
+		if (self.breeds() && self.genes().temper() == Genes.Temper.NONE) {
+			self.setGenes((Genes.known(self.genes().pack()) ? self.genes() : Genes.wild(self.getRandom())).with(Genes.Temper.values()[1 + self.getRandom().nextInt(4)]));
+		}
 		tell();
 		if (self.level() instanceof ServerLevel server) {
 			server.sendParticles(ParticleTypes.HEART, self.getX(), self.getY() + self.getBbHeight(), self.getZ(), 12, 0.9, 0.5, 0.9, 0);
@@ -183,6 +200,110 @@ public final class Bond {
 
 	void sharedKill() {
 		trust(2);
+		raised[0] += 4;
+	}
+
+	// ---- family ------------------------------------------------------------------------------------------------
+
+	private void tellLine() {
+		self.setLine(father + "\u001f" + mother + "\u001f" + rank + "\u001f" + (born ? 1 : 0));
+	}
+
+	public String father() {
+		return part(0);
+	}
+
+	public String mother() {
+		return part(1);
+	}
+
+	/** Out of an egg and into its owner's hands, not won over in the wild. */
+	public boolean hatched() {
+		return part(3).equals("1");
+	}
+
+	public int rank() {
+		return self.level().isClientSide ? part(2).isEmpty() ? 0 : Integer.parseInt(part(2)) : rank;
+	}
+
+	private String part(int which) {
+		String[] parts = self.line().split("\u001f", -1);
+		return which < parts.length ? parts[which] : "";
+	}
+
+	/** A victory in the ring; only challengers of the gong count for the rank. */
+	void won(boolean ranked) {
+		if (ranked && rank < Arena.BEST) {
+			rank++;
+			tellLine();
+		}
+		trust(3);
+		raised[0] += 2;
+	}
+
+	void wait(boolean on) {
+		stay = on;
+		tell();
+	}
+
+	/** Grown, trusting, fed a moment ago and rested since the last egg. */
+	public boolean courts() {
+		return self.ownerId() != null && courting > 0 && breeding <= 0 && age >= GROWN && trust >= ARMOR_TRUST && self.breeds() && self.bout == null && !self.isVehicle();
+	}
+
+	/** Two become three. Dinosaurs lay an egg, a mammoth has its calf at once. */
+	public void pair(Dinosaur other, com.lostworld.block.NestEntity nest) {
+		Bond his = other.bond();
+		com.lostworld.item.Clutch clutch = new com.lostworld.item.Clutch(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(self.getType()),
+			Genes.child(self.genes(), other.genes(), self.getRandom()).pack(), self.getDisplayName().getString(), other.getDisplayName().getString());
+		courting = his.courting = 0;
+		breeding = his.breeding = GROWN;
+		if (self.getType() == LostWorld.MAMMOTH && owner() instanceof Player player && self.level() instanceof ServerLevel server) {
+			Dinosaur.hatch(server, nest.getBlockPos().above(), player, clutch);
+		} else {
+			nest.lay(clutch, self.ownerId());
+		}
+		self.playSound(SoundEvents.SNIFFER_EGG_PLOP, 1, 0.8F);
+	}
+
+	/** Would take something from a trough. */
+	public boolean hungry() {
+		return self.ownerId() != null && !(self instanceof Pteranodon) && self.bout == null && (young() ? full <= 0 : self.getHealth() < self.getMaxHealth() || trust < 100 && full <= 0);
+	}
+
+	/** One meal, from the hand or from a trough. */
+	public void feed() {
+		age = Math.min(GROWN, age + (young() ? GROWN / 12 : 0));
+		if (age >= GROWN) {
+			courting = 1200;
+		}
+		ripen();
+		grow();
+		self.heal(10);
+		raised[1]++;
+		if (full <= 0) {
+			trust(self.genes().temper() == Genes.Temper.GENTLE ? 9 : 6);
+			full = 400;
+		}
+		tell();
+		((ServerLevel) self.level()).sendParticles(ParticleTypes.HEART, self.getX(), self.getY() + self.getBbHeight(), self.getZ(), 5, 0.5, 0.3, 0.5, 0);
+		self.playSound(SoundEvents.GENERIC_EAT, 1, 0.8F);
+	}
+
+	/** Childhood is over: what filled most of it stays with the animal for good. */
+	private void ripen() {
+		if (age < GROWN || !born || !self.breeds() || self.genes().temper() != Genes.Temper.NONE) {
+			return;
+		}
+		int most = self.getRandom().nextInt(4);
+		for (int i = 0; i < 4; i++) {
+			most = raised[i] > raised[most] ? i : most;
+		}
+		Genes.Temper temper = Genes.Temper.values()[1 + most];
+		self.setGenes(self.genes().with(temper));
+		if (owner() instanceof Player player) {
+			player.displayClientMessage(Component.translatable("entity.lostworld.grown", self.getDisplayName(), Component.translatable("gui.lostworld.line.temper." + temper.id())), false);
+		}
 	}
 
 	void tick() {
@@ -192,8 +313,12 @@ public final class Bond {
 		if (!told) {
 			told = true;
 			tell();
+			tellLine();
 		}
-		if (age < GROWN && ++age % 200 == 0) {
+		courting = Math.max(0, courting - 1);
+		breeding = Math.max(0, breeding - 1);
+		if (age < GROWN && (++age % 200 == 0 || age == GROWN)) {
+			ripen();
 			grow();
 			tell();
 		}
@@ -209,8 +334,14 @@ public final class Bond {
 			return;
 		}
 		double close = owner.distanceToSqr(self);
-		if (self.tickCount % 1200 == 0 && close < 32 * 32 && !stay) {
-			trust(1);
+		if (self.tickCount % 1200 == 0 && close < 32 * 32) {
+			if (!stay) {
+				trust(1);
+			}
+			raised[stay ? 3 : 2]++;
+		}
+		if (self.tickCount % 100 == 0 && self.genes().temper() == Genes.Temper.GENTLE && self.breeds()) {
+			self.heal(1);
 		}
 		if (self instanceof Pteranodon) {
 			return;
@@ -334,23 +465,14 @@ public final class Bond {
 			return InteractionResult.PASS;
 		}
 		boolean server = !self.level().isClientSide;
-		if (self.eats(stack) && (young() || self.getHealth() < self.getMaxHealth() || trust() < 100)) {
+		if (self.eats(stack)) {
 			if (server) {
 				if (full > 0 && !young() && self.getHealth() >= self.getMaxHealth()) {
 					player.displayClientMessage(Component.translatable("entity.lostworld.full", self.getDisplayName()), true);
 					return done();
 				}
 				stack.consume(1, player);
-				age = Math.min(GROWN, age + GROWN / 12);
-				grow();
-				self.heal(10);
-				if (full <= 0) {
-					trust(6);
-					full = 400;
-				}
-				tell();
-				((ServerLevel) self.level()).sendParticles(ParticleTypes.HEART, self.getX(), self.getY() + self.getBbHeight(), self.getZ(), 5, 0.5, 0.3, 0.5, 0);
-				self.playSound(SoundEvents.GENERIC_EAT, 1, 0.8F);
+				feed();
 			}
 			return done();
 		}
@@ -422,6 +544,12 @@ public final class Bond {
 		tag.putInt("BondAge", age);
 		tag.putInt("Trust", trust);
 		tag.putInt("Gear", gear);
+		tag.putInt("Breeding", breeding);
+		tag.putIntArray("Raised", raised);
+		tag.putString("Father", father);
+		tag.putString("Mother", mother);
+		tag.putInt("Rank", rank);
+		tag.putBoolean("Born", born);
 		if (bags != null) {
 			ContainerHelper.saveAllItems(tag, bags.getItems(), registries);
 		}
@@ -437,6 +565,13 @@ public final class Bond {
 		// Animals raised before trust existed have earned some.
 		trust = tag.contains("Trust") ? tag.getInt("Trust") : 40;
 		gear = tag.getInt("Gear");
+		breeding = tag.getInt("Breeding");
+		int[] past = tag.getIntArray("Raised");
+		System.arraycopy(past, 0, raised, 0, Math.min(past.length, raised.length));
+		father = tag.getString("Father");
+		mother = tag.getString("Mother");
+		rank = tag.getInt("Rank");
+		born = tag.getBoolean("Born");
 		if ((gear & BAGS) != 0) {
 			NonNullList<ItemStack> items = NonNullList.withSize(bags().getContainerSize(), ItemStack.EMPTY);
 			ContainerHelper.loadAllItems(tag, items, registries);

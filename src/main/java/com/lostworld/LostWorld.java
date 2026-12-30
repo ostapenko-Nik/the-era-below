@@ -377,7 +377,7 @@ public class LostWorld implements ModInitializer {
 		return BlockBehaviour.Properties.of().mapColor(MapColor.DEEPSLATE).requiresCorrectToolForDrops().strength(strength, 3F).sound(sound).lightLevel(s -> 5);
 	}
 
-	private static Item item(String name, Item item) {
+	static Item item(String name, Item item) {
 		return Registry.register(BuiltInRegistries.ITEM, id(name), item);
 	}
 
@@ -411,7 +411,7 @@ public class LostWorld implements ModInitializer {
 		return Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, id(name), BlockEntityType.Builder.of((pos, state) -> new Exhibit(self.get(), pos, state), block).build(null));
 	}
 
-	private static Block block(String name, Block block) {
+	static Block block(String name, Block block) {
 		Registry.register(BuiltInRegistries.BLOCK, id(name), block);
 		if (!name.equals("laughing_gas")) {
 			Registry.register(BuiltInRegistries.ITEM, id(name), new BlockItem(block, new Item.Properties()));
@@ -431,6 +431,7 @@ public class LostWorld implements ModInitializer {
 	public void onInitialize() {
 		// Registers the sets while the game still accepts new entries.
 		com.lostworld.item.ArmorSets.values();
+		Homestead.register();
 		settle(BRACHIOSAURUS, stats(180, 12, 0.19, 1, 24), new Traits(SoundEvents.CAMEL_AMBIENT, SoundEvents.CAMEL_HURT, SoundEvents.CAMEL_DEATH, 0.42F, Action.STOMP, Action.TAIL, 1, 0));
 		settle(TRICERATOPS, stats(90, 10, 0.26, 0.9, 24), new Traits(SoundEvents.SNIFFER_IDLE, SoundEvents.SNIFFER_HURT, SoundEvents.SNIFFER_DEATH, 0.6F, Action.BUTT, Action.STOMP, 0.9, 0));
 		settle(ANKYLOSAURUS, stats(110, 11, 0.21, 1, 20), new Traits(SoundEvents.SNIFFER_SEARCHING, SoundEvents.SNIFFER_HURT, SoundEvents.SNIFFER_DEATH, 0.5F, Action.TAIL, Action.BUTT, 1.2, 0));
@@ -480,6 +481,7 @@ public class LostWorld implements ModInitializer {
 					BEAST_TRAP, SKELETON_STAND, DISPLAY_CASE}) {
 					output.accept(block);
 				}
+				Homestead.BLOCKS.forEach(output::accept);
 				for (Item item : ITEMS) {
 					output.accept(item);
 				}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "egg=false": {
+      "model": "lostworld:block/nest"
+    },
+    "egg=true": {
+      "model": "lostworld:block/nest_egg"
+    }
+  }
+}

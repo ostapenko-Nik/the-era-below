@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.5.0 - 2026-12-30
+
+### Added: Lineage
+- **Nest.** Two grown tame beasts of one kind with trust of 70 or more, fed beside a nest, lay an egg. It hatches in ten minutes, in about three next to heat, and can be taken out, carried and given away. Mammoths have their calf at once.
+- **Inheritance.** Every walking beast has four gifts (vigour, might, pace, build) and a coat in one of eight colours. A child takes each from one of its parents, more often the better one, and sometimes goes a step beyond.
+- **Mutations.** Very rarely a beast is albino, night-black, glowing or a giant. With such a parent the chance is far better.
+- **Upbringing.** What fills the childhood of a hatched beast stays with it: fights make it fierce, food hardy, walks with you swift, quiet days at home gentle.
+- **Trough.** Feeds every tame beast within 16 blocks.
+- **Arena gong.** Challengers come out of the smoke, ten ranks with prizes that grow, or the beasts of two players meet. Nobody dies in the ring.
+- **Family page** on the screen of a beast: gifts, coat, nature, parents, rank. New journal pages and five advancements.
+
+### Fixed
+- The Deep Maw is in the boss tag now. The notes of 1.4.1 already said so, but the change was missing from the file.
+
 ## 1.4.1 - 2026-12-29
 
 ### Alex's Caves

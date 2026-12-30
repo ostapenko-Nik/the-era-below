@@ -1,0 +1,20 @@
+{
+  "parent": "lostworld:lineage",
+  "display": {
+    "icon": {
+      "id": "lostworld:bred_egg"
+    },
+    "title": {
+      "translate": "advancement.lostworld.mutation"
+    },
+    "description": {
+      "translate": "advancement.lostworld.mutation.text"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -864,6 +864,52 @@
             "skills.2"
           ]
         ]
+      },
+      {
+        "id": "lineage",
+        "icon": "lostworld:nest",
+        "pages": [
+          [
+            "text",
+            "lineage.1"
+          ],
+          [
+            "recipe",
+            "lostworld:nest"
+          ],
+          [
+            "text",
+            "lineage.2"
+          ]
+        ]
+      },
+      {
+        "id": "upbringing",
+        "icon": "lostworld:trough",
+        "pages": [
+          [
+            "text",
+            "upbringing.1"
+          ],
+          [
+            "recipe",
+            "lostworld:trough"
+          ]
+        ]
+      },
+      {
+        "id": "arena",
+        "icon": "lostworld:arena_gong",
+        "pages": [
+          [
+            "text",
+            "arena.1"
+          ],
+          [
+            "recipe",
+            "lostworld:arena_gong"
+          ]
+        ]
       }
     ]
   },

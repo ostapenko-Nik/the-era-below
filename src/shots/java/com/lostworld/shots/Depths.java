@@ -37,7 +37,7 @@ import net.minecraft.world.phys.Vec3;
 
 /** Shots and plays for the tier below, tame beasts and the museum. */
 final class Depths {
-	static final Set<String> PLAYS = Set.of("pets", "saddle", "trap", "museum", "glide", "storm", "dive", "mosa", "harker", "sets", "sleepers", "boat", "gear", "whirl");
+	static final Set<String> PLAYS = Set.of("pets", "saddle", "trap", "museum", "glide", "storm", "dive", "mosa", "harker", "sets", "sleepers", "boat", "gear", "whirl", "coats", "homestead", "ring");
 	private static volatile Dinosaur actor;
 	private static Vec3 middle;
 	private static int found;
@@ -49,11 +49,11 @@ final class Depths {
 		System.out.println("SHOT PLAY " + String.format(java.util.Locale.ROOT, text, args));
 	}
 
-	private static void photo(Minecraft client, String name) {
+	static void photo(Minecraft client, String name) {
 		net.minecraft.client.Screenshot.grab(client.gameDirectory, name + ".png", client.getMainRenderTarget(), text -> { });
 	}
 
-	private static void look(ServerPlayer player, ServerLevel level, Vec3 eye, Vec3 to) {
+	static void look(ServerPlayer player, ServerLevel level, Vec3 eye, Vec3 to) {
 		Vec3 way = to.subtract(eye);
 		player.teleportTo(level, eye.x, eye.y - 1.62, eye.z, (float) Math.toDegrees(Math.atan2(way.z, way.x)) - 90, (float) -Math.toDegrees(Math.atan2(way.y, way.horizontalDistance())));
 	}
@@ -348,7 +348,7 @@ final class Depths {
 
 	// ---- plays -------------------------------------------------------------------------------------------------
 
-	private static Dinosaur tame(ServerLevel level, ServerPlayer player, String type, Vec3 at, float yaw, int gear, boolean still, boolean alpha) {
+	static Dinosaur tame(ServerLevel level, ServerPlayer player, String type, Vec3 at, float yaw, int gear, boolean still, boolean alpha) {
 		Dinosaur one = (Dinosaur) BuiltInRegistries.ENTITY_TYPE.get(LostWorld.id(type)).create(level);
 		CompoundTag tag = new CompoundTag();
 		one.saveWithoutId(tag);
@@ -417,6 +417,10 @@ final class Depths {
 		middle = new Vec3(f[0], f[1], f[2]);
 		level.getEntitiesOfClass(Dinosaur.class, new AABB(middle, middle).inflate(40)).forEach(net.minecraft.world.entity.Entity::discard);
 		player.getInventory().clearContent();
+		if (Legacy.PLAYS.contains(scene)) {
+			Legacy.set(level, player, scene, middle);
+			return;
+		}
 		if (Set.of("pets", "sleepers", "museum", "sets").contains(scene)) {
 			player.setGameMode(GameType.SPECTATOR);
 		}
@@ -519,6 +523,7 @@ final class Depths {
 	static boolean tick(Minecraft client, MinecraftServer server, String scene, String name, int t) {
 		boolean end = switch (scene) {
 			case "pets", "sleepers", "museum", "sets" -> still(client, server, scene, name, t);
+			case "coats", "homestead", "ring" -> Legacy.tick(client, server, scene, name, t);
 			case "saddle" -> saddle(client, server, name, t);
 			case "trap" -> trap(client, server, name, t);
 			case "glide" -> glide(client, name, t);

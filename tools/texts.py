@@ -152,3 +152,5 @@ def add():
     content.GUIDE.insert(names.index("bosses") + 1, COMPANIONS)
     import tides
     tides.add()
+    import lineage
+    lineage.add()

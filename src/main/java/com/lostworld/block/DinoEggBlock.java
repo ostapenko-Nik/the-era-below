@@ -47,7 +47,7 @@ public class DinoEggBlock extends Block {
 	}
 
 	/** Heat from below or from any side. */
-	private static boolean warm(BlockGetter level, BlockPos pos) {
+	static boolean warm(BlockGetter level, BlockPos pos) {
 		for (Direction side : Direction.values()) {
 			if (side != Direction.UP && hot(level.getBlockState(pos.relative(side)))) {
 				return true;

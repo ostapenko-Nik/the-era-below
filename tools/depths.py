@@ -336,6 +336,8 @@ def recipes(shaped):
     shaped("display_case", ["GGG", "G G", "PPP"], {"G": M + "glass_pane", "P": M + "dark_oak_planks"}, 1, "misc")
     import tides
     tides.recipes(shaped)
+    import lineage
+    lineage.recipes(shaped)
     shapes = {"helmet": ["HHH", "X X"], "chestplate": ["H H", "XYX", "HHH"], "leggings": ["HHH", "X X", "H H"], "boots": ["X X", "H H"]}
     for name, x, y in (("shadow", "silent_membrane", "silent_membrane"), ("rider", M + "gold_ingot", "amberite_ingot"), ("firewalker", M + "magma_cream", "amberite_block")):
         for piece, pattern in shapes.items():
@@ -446,3 +448,5 @@ def run():
     advancements()
     import tides
     tides.run()
+    import lineage
+    lineage.run()

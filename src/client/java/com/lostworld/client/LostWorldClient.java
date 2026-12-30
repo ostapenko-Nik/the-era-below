@@ -103,6 +103,8 @@ public class LostWorldClient implements ClientModInitializer {
 
 	@Override
 	public void onInitializeClient() {
+		Coats.register();
+		BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(), com.lostworld.Homestead.NEST, com.lostworld.Homestead.TROUGH, com.lostworld.Homestead.GONG);
 		BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(),
 			LostWorld.GIANT_FERN, LostWorld.HORSETAIL, LostWorld.DAWN_BLOOM, LostWorld.SNAPPER_PLANT);
 		BlockRenderLayerMap.INSTANCE.putBlock(LostWorld.CLEAR_ICE, RenderType.translucent());

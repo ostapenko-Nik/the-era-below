@@ -1,0 +1,20 @@
+{
+  "parent": "lostworld:saddle",
+  "display": {
+    "icon": {
+      "id": "lostworld:arena_gong"
+    },
+    "title": {
+      "translate": "advancement.lostworld.arena"
+    },
+    "description": {
+      "translate": "advancement.lostworld.arena.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

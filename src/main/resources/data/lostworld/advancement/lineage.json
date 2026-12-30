@@ -1,0 +1,20 @@
+{
+  "parent": "lostworld:saddle",
+  "display": {
+    "icon": {
+      "id": "lostworld:nest"
+    },
+    "title": {
+      "translate": "advancement.lostworld.lineage"
+    },
+    "description": {
+      "translate": "advancement.lostworld.lineage.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -5,6 +5,9 @@
     "lostworld:duskcap",
     "lostworld:glowcap_stem",
     "lostworld:display_case",
-    "lostworld:trophy"
+    "lostworld:trophy",
+    "lostworld:nest",
+    "lostworld:trough",
+    "lostworld:arena_gong"
   ]
 }

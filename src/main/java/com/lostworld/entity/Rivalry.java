@@ -147,7 +147,7 @@ public final class Rivalry {
 	}
 
 	private boolean active() {
-		return self.ownerId() == null && self.walks() && !(self instanceof Boss) || self.getType() == LostWorld.ASHFANG;
+		return self.bout == null && self.ownerId() == null && self.walks() && !(self instanceof Boss) || self.getType() == LostWorld.ASHFANG;
 	}
 
 	private static float health(Dinosaur one) {

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "S S",
+    "FHF",
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:stick"
+    },
+    "F": {
+      "item": "lostworld:giant_fern"
+    },
+    "H": {
+      "item": "lostworld:dino_hide"
+    }
+  },
+  "result": {
+    "id": "lostworld:nest",
+    "count": 1
+  }
+}
