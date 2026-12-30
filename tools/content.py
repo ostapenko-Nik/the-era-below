@@ -818,4 +818,6 @@ def run():
                 out[f"guide.lostworld.{k}"] = NAMES["entity"][k][i]
         import seasons
         out.update({k: v[i] for k, v in seasons.KEYS.items()})
+        import glacier
+        out.update({k: v[i] for k, v in glacier.KEYS.items()})
         dump(f"{ASSETS}/lang/{lang}.json", out)

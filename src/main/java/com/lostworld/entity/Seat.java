@@ -11,6 +11,7 @@ import net.minecraft.world.entity.EntityType;
  */
 public record Seat(double up, double ahead, float y, float z, float width, float size) {
 	private static final Map<String, Seat> ALL = Map.ofEntries(
+		Map.entry("cryolophosaurus", new Seat(5.12, 0.65, -12.27F, -5.70F, 11.0F, 2.1F)),
 		Map.entry("tyrannosaur", new Seat(8.82, 1.56, -14.40F, -9.21F, 15.0F, 3.0F)),
 		Map.entry("baryonyx", new Seat(6.23, 1.01, -11.75F, -7.21F, 11.5F, 2.5F)),
 		Map.entry("dilophosaurus", new Seat(3.99, 0.54, -8.75F, -5.36F, 8.5F, 1.8F)),

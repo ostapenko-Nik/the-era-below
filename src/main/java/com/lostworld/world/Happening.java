@@ -494,7 +494,7 @@ final class Happening {
 		beast.setYBodyRot(yaw);
 		beast.setYHeadRot(yaw);
 		// Old blood: better gifts than anything that is born today.
-		beast.setGenes(Genes.gifted(random, 5));
+		beast.setGenes(Genes.gifted(random, Fate.at(level, cavern) == Fate.KEPT ? 7 : 5));
 		beast.setFrozen(true);
 		level.addFreshEntity(beast);
 		level.playSound(null, spot, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.BLOCKS, 3, 0.5F);

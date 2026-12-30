@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "ID",
+    "DI"
+  ],
+  "key": {
+    "I": {
+      "item": "lostworld:ancient_ice"
+    },
+    "D": {
+      "item": "minecraft:deepslate_tiles"
+    }
+  },
+  "result": {
+    "id": "lostworld:rime_bricks",
+    "count": 4
+  }
+}

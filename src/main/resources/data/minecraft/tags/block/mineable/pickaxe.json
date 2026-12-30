@@ -26,6 +26,11 @@
     "lostworld:bronze_mirror",
     "lostworld:beam_lens",
     "lostworld:tide_lock",
-    "lostworld:cooling_lava"
+    "lostworld:cooling_lava",
+    "lostworld:rime_bricks",
+    "lostworld:rime_tiles",
+    "lostworld:rime_lamp",
+    "lostworld:sign_relief",
+    "lostworld:glacier_brazier"
   ]
 }

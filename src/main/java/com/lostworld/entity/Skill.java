@@ -33,11 +33,11 @@ import net.minecraft.world.phys.Vec3;
 
 /** What each species does for its owner. Set off with the jump key from the saddle; a few work on their own once trust is high. */
 public enum Skill {
-	RAM(160), MINER(100), SCENT(300), FETCH(100), WARMTH(500), THORNS(140), GALLOP(240), BREAKER(50), VENOM(120), POUNCE(70), FISHER(160), TERROR(400), FROST(260), TORPEDO(80), SHELTER(400);
+	RAM(160), MINER(100), SCENT(300), FETCH(100), WARMTH(500), THORNS(140), GALLOP(240), BREAKER(50), VENOM(120), POUNCE(70), FISHER(160), TERROR(400), FROST(260), TORPEDO(80), SHELTER(400), LOOKOUT(200);
 
 	private static final Map<EntityType<?>, Skill> ALL = Map.ofEntries(Map.entry(LostWorld.TRICERATOPS, RAM), Map.entry(LostWorld.ANKYLOSAURUS, MINER), Map.entry(LostWorld.DAKOTARAPTOR, SCENT), Map.entry(LostWorld.TROODON, FETCH),
 		Map.entry(LostWorld.STEGOSAURUS, WARMTH), Map.entry(LostWorld.KENTROSAURUS, THORNS), Map.entry(LostWorld.IGUANODON, GALLOP), Map.entry(LostWorld.PACHYCEPHALOSAURUS, BREAKER), Map.entry(LostWorld.DILOPHOSAURUS, VENOM),
-		Map.entry(LostWorld.GUANLONG, POUNCE), Map.entry(LostWorld.BARYONYX, FISHER), Map.entry(LostWorld.TYRANNOSAUR, TERROR), Map.entry(LostWorld.MAMMOTH, FROST), Map.entry(LostWorld.PLESIOSAUR, TORPEDO), Map.entry(LostWorld.ARCHELON, SHELTER));
+		Map.entry(LostWorld.GUANLONG, POUNCE), Map.entry(LostWorld.BARYONYX, FISHER), Map.entry(LostWorld.TYRANNOSAUR, TERROR), Map.entry(LostWorld.MAMMOTH, FROST), Map.entry(LostWorld.CRYOLOPHOSAURUS, FROST), Map.entry(LostWorld.LEAELLYNASAURA, LOOKOUT), Map.entry(LostWorld.PLESIOSAUR, TORPEDO), Map.entry(LostWorld.ARCHELON, SHELTER));
 	/** Ticks until it can be used again. */
 	public final int rest;
 
@@ -103,6 +103,7 @@ public enum Skill {
 					friend.addEffect(new MobEffectInstance(LostWorld.DEEP_CALM, (int) (900 * power)));
 				}
 			}
+			case LOOKOUT -> watch(self, rider);
 			case WARMTH -> {
 				for (LivingEntity friend : level.getEntitiesOfClass(LivingEntity.class, self.getBoundingBox().inflate(12), one -> one instanceof Player || self.bond().spares(one) || one == self)) {
 					friend.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, (int) (900 * power)));
@@ -348,6 +349,21 @@ public enum Skill {
 			fetch(self, owner, 18);
 		} else if (this == WARMTH && self.tickCount % 40 == 0) {
 			owner.setTicksFrozen(0);
+		} else if (this == LOOKOUT && self.tickCount % 80 == 0) {
+			watch(self, owner);
+		}
+	}
+
+	/** Large eyes, made for the polar night: whoever means harm to its owner stands out in the dark. */
+	private static void watch(Dinosaur self, Player owner) {
+		boolean seen = false;
+		for (LivingEntity one : self.level().getEntitiesOfClass(LivingEntity.class, self.getBoundingBox().inflate(26, 10, 26), one -> one.isAlive() && (one instanceof net.minecraft.world.entity.monster.Enemy
+			|| one instanceof Hunter wild && wild.ownerId() == null && !wild.frozen()))) {
+			seen |= !one.hasEffect(MobEffects.GLOWING);
+			one.addEffect(new MobEffectInstance(MobEffects.GLOWING, 100, 0, false, false));
+		}
+		if (seen) {
+			self.playSound(SoundEvents.PARROT_IMITATE_HOGLIN, 1, 1.4F);
 		}
 	}
 }

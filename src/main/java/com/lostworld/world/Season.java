@@ -164,6 +164,10 @@ public final class Season extends SavedData {
 			State state = of(level, cavern);
 			if (level.getGameTime() % 1200 == 0) {
 				live(state);
+				if (Fate.at(level, cavern) == Fate.MELTED) {
+					// Light and grass: the herds recover faster.
+					state.prey = Math.min(140, state.prey + 0.7F);
+				}
 			}
 			state.left -= STEP;
 			if (state.event == Event.NONE) {
@@ -218,7 +222,7 @@ public final class Season extends SavedData {
 		state.now.finish(players);
 		state.now = null;
 		// A great eruption darkens the sky under the ice for a while.
-		if (over == Event.ERUPTION && level.random.nextInt(5) < 3) {
+		if (over == Event.ERUPTION && Fate.at(level, cavern) != Fate.KEPT && level.random.nextInt(5) < 3) {
 			begin(level, cavern, state, Event.ASH_WINTER, players);
 			return;
 		}

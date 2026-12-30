@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "lit=false,sign=0": {
+      "model": "lostworld:block/glacier_brazier_root"
+    },
+    "lit=true,sign=0": {
+      "model": "lostworld:block/glacier_brazier_root_lit"
+    },
+    "lit=false,sign=1": {
+      "model": "lostworld:block/glacier_brazier_moss"
+    },
+    "lit=true,sign=1": {
+      "model": "lostworld:block/glacier_brazier_moss_lit"
+    },
+    "lit=false,sign=2": {
+      "model": "lostworld:block/glacier_brazier_ember"
+    },
+    "lit=true,sign=2": {
+      "model": "lostworld:block/glacier_brazier_ember_lit"
+    },
+    "lit=false,sign=3": {
+      "model": "lostworld:block/glacier_brazier_tide"
+    },
+    "lit=true,sign=3": {
+      "model": "lostworld:block/glacier_brazier_tide_lit"
+    }
+  }
+}

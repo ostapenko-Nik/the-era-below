@@ -39,6 +39,7 @@ public final class Population {
 	private static final int HUNTERS = 3;
 	private static final int FLYERS = 3;
 	private static final int MAMMOTHS = 4;
+	private static final int POLAR = 6;
 	/** Newcomers keep this far from everybody already there. */
 	private static final double APART = 36;
 
@@ -103,7 +104,15 @@ public final class Population {
 			}
 		}
 		RandomSource random = level.random;
+		BlockPos vale = above ? null : com.lostworld.world.Fate.vale(level, cavern);
+		if (vale != null && vale.distToCenterSqr(player.getX(), vale.getY(), player.getZ()) < 110 * 110) {
+			vale(level, player, vale);
+		}
 		if (above) {
+			if (com.lostworld.world.Fate.at(level, cavern) == com.lostworld.world.Fate.KEPT && random.nextInt(4) == 0 && ground < POLAR) {
+				// The ice stays, and with it those who are at home on it.
+				arrive(level, player, cavern, hunters == 0 ? new Herd(LostWorld.CRYOLOPHOSAURUS, 1, 1, 1) : new Herd(LostWorld.LEAELLYNASAURA, 1, 3, 5), true);
+			}
 			if (mammoths < MAMMOTHS) {
 				arrive(level, player, cavern, new Herd(LostWorld.MAMMOTH, 1, 2, 3), true);
 			}
@@ -278,6 +287,41 @@ public final class Population {
 			}
 		}
 		return herds.getFirst();
+	}
+
+	/** Around the lake and on the terraces of a melted vale. */
+	private static void vale(ServerLevel level, ServerPlayer player, BlockPos middle) {
+		RandomSource random = level.random;
+		List<Dinosaur> there = level.getEntitiesOfClass(Dinosaur.class, new AABB(middle).inflate(64, 90, 64), one -> one.isAlive() && one.ownerId() == null);
+		long hunters = there.stream().filter(one -> one.getType() == LostWorld.CRYOLOPHOSAURUS).count();
+		long small = there.stream().filter(one -> one.getType() == LostWorld.LEAELLYNASAURA).count();
+		EntityType<? extends Dinosaur> type = small < 8 ? LostWorld.LEAELLYNASAURA : hunters < 2 ? LostWorld.CRYOLOPHOSAURUS : null;
+		if (type == null || random.nextInt(3) > 0) {
+			return;
+		}
+		double a = random.nextDouble() * Math.PI * 2;
+		boolean high = type == LostWorld.LEAELLYNASAURA && random.nextInt(3) == 0;
+		double r = high ? 26 + random.nextDouble() * 18 : 22 + random.nextDouble() * 16;
+		for (int k = 0; k < (type == LostWorld.LEAELLYNASAURA ? 4 : 1); k++) {
+			int x = Mth.floor(middle.getX() + Math.cos(a) * r + random.nextGaussian() * 2);
+			int z = Mth.floor(middle.getZ() + Math.sin(a) * r + random.nextGaussian() * 2);
+			if (!level.isPositionEntityTicking(new BlockPos(x, 0, z))) {
+				continue;
+			}
+			int y = high ? level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) : middle.getY() - 1;
+			Dinosaur animal = type.create(level);
+			for (int lift = 0; animal != null && lift < 8; lift++) {
+				animal.moveTo(x + 0.5, y + lift, z + 0.5, random.nextFloat() * 360, 0);
+				if (level.noCollision(animal) && !level.containsAnyLiquid(animal.getBoundingBox())) {
+					if (!seen(level, player, animal.getBoundingBox())) {
+						animal.finalizeSpawn(level, level.getCurrentDifficultyAt(animal.blockPosition()), MobSpawnType.NATURAL, null);
+						animal.rollAlpha();
+						level.addFreshEntity(animal);
+					}
+					break;
+				}
+			}
+		}
 	}
 
 	private static void arrive(ServerLevel level, ServerPlayer player, Cavern cavern, Herd herd, boolean glacier) {

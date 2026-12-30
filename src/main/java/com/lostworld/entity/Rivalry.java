@@ -45,6 +45,7 @@ public final class Rivalry {
 		Map.entry(LostWorld.DAKOTARAPTOR, Set.of(LostWorld.IGUANODON, LostWorld.PACHYCEPHALOSAURUS, LostWorld.KENTROSAURUS, LostWorld.TROODON)),
 		Map.entry(LostWorld.GUANLONG, Set.of(LostWorld.TROODON, LostWorld.ARCHAEOPTERYX, LostWorld.PACHYCEPHALOSAURUS)),
 		Map.entry(LostWorld.TROODON, Set.of(LostWorld.ARCHAEOPTERYX)),
+		Map.entry(LostWorld.CRYOLOPHOSAURUS, Set.of(LostWorld.LEAELLYNASAURA, LostWorld.PACHYCEPHALOSAURUS, LostWorld.IGUANODON)),
 		Map.entry(LostWorld.ASHFANG, Set.of(LostWorld.TYRANNOSAUR, LostWorld.BARYONYX, LostWorld.TRICERATOPS, LostWorld.ANKYLOSAURUS, LostWorld.PACHYCEPHALOSAURUS, LostWorld.DILOPHOSAURUS, LostWorld.DAKOTARAPTOR, LostWorld.IGUANODON, LostWorld.STEGOSAURUS)));
 	/** These bring prey down together. */
 	private static final Set<EntityType<?>> PACKS = Set.of(LostWorld.DILOPHOSAURUS, LostWorld.DAKOTARAPTOR, LostWorld.TROODON, LostWorld.GUANLONG);

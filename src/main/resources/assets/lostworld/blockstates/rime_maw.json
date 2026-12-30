@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "lostworld:block/rime_maw"
+    },
+    "facing=east": {
+      "model": "lostworld:block/rime_maw",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "lostworld:block/rime_maw",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "lostworld:block/rime_maw",
+      "y": 270
+    }
+  }
+}

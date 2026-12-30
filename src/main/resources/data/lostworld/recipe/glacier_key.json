@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " R ",
+    "MAE",
+    " T "
+  ],
+  "key": {
+    "R": {
+      "item": "lostworld:root_shard"
+    },
+    "M": {
+      "item": "lostworld:moss_shard"
+    },
+    "E": {
+      "item": "lostworld:ember_shard"
+    },
+    "T": {
+      "item": "lostworld:tide_shard"
+    },
+    "A": {
+      "item": "lostworld:amberite_block"
+    }
+  },
+  "result": {
+    "id": "lostworld:glacier_key",
+    "count": 1
+  }
+}

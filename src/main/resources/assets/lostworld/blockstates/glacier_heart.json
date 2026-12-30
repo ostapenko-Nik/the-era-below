@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "fate=0": {
+      "model": "lostworld:block/glacier_heart_0"
+    },
+    "fate=1": {
+      "model": "lostworld:block/glacier_heart_1"
+    },
+    "fate=2": {
+      "model": "lostworld:block/glacier_heart_2"
+    }
+  }
+}

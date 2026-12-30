@@ -356,7 +356,7 @@ def data_files():
             entry["functions"] = [{"function": "minecraft:set_count", "count": 2, "conditions": [
                 {"condition": "minecraft:block_state_property", "block": "lostworld:ancient_ice_slab", "properties": {"type": "double"}}]}]
         dump(f"{DATA}/lostworld/loot_table/blocks/{n}.json", {"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [entry]}]})
-    under = ["lost_world", "misty_lakes", "leaning_stones", "bone_chasm", "scorched_lands"]
+    under = ["lost_world", "misty_lakes", "leaning_stones", "bone_chasm", "scorched_lands", "thawed_vale"]
     dump(f"{DATA}/minecraft/tags/worldgen/biome/is_overworld.json", {"values": [f"lostworld:{n}" for n in under + ["ancient_glacier"]]})
     dump(f"{DATA}/lostworld/tags/worldgen/biome/cavern.json", {"values": [f"lostworld:{n}" for n in under]})
 
@@ -386,6 +386,7 @@ def data_files():
     biome("bone_chasm", 0x5A6A5C, (0x2F7A70, 0x0C3833), 0x5E8E46, 0x588A40, None, ("lostworld:ambient.chasm_echo", 0.0022), music="lostworld:music.chasm", fish=False)
     biome("scorched_lands", 0x5C2012, (0x6E5A4C, 0x33241C), 0x6A5A3A, 0x6A5232, ("minecraft:ash", 0.02), ("minecraft:ambient.basalt_deltas.additions", 0.008),
           music="lostworld:music.fire", mood="minecraft:ambient.basalt_deltas.mood", sky=0x5C2012, fish=False)
+    biome("thawed_vale", 0xB4D2C8, (0x3FC4C0, 0x145A5C), 0x74C94A, 0x68C244, ("minecraft:cherry_leaves", 0.0006), birds, creatures=parrots, sky=0x8FC4E8)
     biome("ancient_glacier", 0xC4DCEE, (0x3D57D6, 0x050533), 0x80B497, 0x60A17B, ("minecraft:snowflake", 0.0015), None, music="lostworld:music.glacier", snow=True, sky=0x8FB8E8,
           creatures=[("polar_bear", 2, 1, 2)], monsters=[("stray", 20, 1, 2)], fish=False)
 

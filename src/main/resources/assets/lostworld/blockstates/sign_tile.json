@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "sign=0": {
+      "model": "lostworld:block/sign_tile_root"
+    },
+    "sign=1": {
+      "model": "lostworld:block/sign_tile_moss"
+    },
+    "sign=2": {
+      "model": "lostworld:block/sign_tile_ember"
+    },
+    "sign=3": {
+      "model": "lostworld:block/sign_tile_tide"
+    }
+  }
+}

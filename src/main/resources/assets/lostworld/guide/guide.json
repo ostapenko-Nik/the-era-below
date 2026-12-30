@@ -298,6 +298,52 @@
             "night.1"
           ]
         ]
+      },
+      {
+        "id": "heart",
+        "icon": "lostworld:glacier_key",
+        "pages": [
+          [
+            "text",
+            "heart.1"
+          ],
+          [
+            "recipe",
+            "lostworld:glacier_key"
+          ],
+          [
+            "text",
+            "heart.2"
+          ]
+        ]
+      },
+      {
+        "id": "temple",
+        "icon": "lostworld:rime_seal",
+        "pages": [
+          [
+            "text",
+            "temple.1"
+          ],
+          [
+            "text",
+            "temple.2"
+          ]
+        ]
+      },
+      {
+        "id": "fate",
+        "icon": "lostworld:glacier_heart",
+        "pages": [
+          [
+            "text",
+            "fate.1"
+          ],
+          [
+            "text",
+            "fate.2"
+          ]
+        ]
       }
     ]
   },
@@ -814,6 +860,34 @@
             "lostworld:trilobite"
           ]
         ]
+      },
+      {
+        "id": "cryolophosaurus",
+        "icon": "lostworld:cryolophosaurus_spawn_egg",
+        "pages": [
+          [
+            "text",
+            "cryolophosaurus.1"
+          ],
+          [
+            "entity",
+            "lostworld:cryolophosaurus"
+          ]
+        ]
+      },
+      {
+        "id": "leaellynasaura",
+        "icon": "lostworld:leaellynasaura_spawn_egg",
+        "pages": [
+          [
+            "text",
+            "leaellynasaura.1"
+          ],
+          [
+            "entity",
+            "lostworld:leaellynasaura"
+          ]
+        ]
       }
     ]
   },
@@ -1024,6 +1098,28 @@
           [
             "text",
             "mosasaur.2"
+          ]
+        ]
+      },
+      {
+        "id": "rimecrest",
+        "icon": "lostworld:winter_heart",
+        "pages": [
+          [
+            "text",
+            "rimecrest.1"
+          ],
+          [
+            "entity",
+            "lostworld:rimecrest"
+          ],
+          [
+            "text",
+            "rimecrest.2"
+          ],
+          [
+            "text",
+            "rimecrest.3"
           ]
         ]
       }

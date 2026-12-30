@@ -39,7 +39,7 @@ public final class Arena {
 	/** How long a gong waits for a second owner. */
 	private static final int WAIT = 100;
 	private static final List<Bout> BOUTS = new ArrayList<>();
-	private static final List<EntityType<? extends Dinosaur>> SMALL = List.of(LostWorld.TROODON, LostWorld.GUANLONG, LostWorld.PACHYCEPHALOSAURUS, LostWorld.DILOPHOSAURUS, LostWorld.KENTROSAURUS, LostWorld.DAKOTARAPTOR);
+	private static final List<EntityType<? extends Dinosaur>> SMALL = List.of(LostWorld.TROODON, LostWorld.GUANLONG, LostWorld.PACHYCEPHALOSAURUS, LostWorld.DILOPHOSAURUS, LostWorld.CRYOLOPHOSAURUS, LostWorld.KENTROSAURUS, LostWorld.DAKOTARAPTOR);
 	private static final List<EntityType<? extends Dinosaur>> LARGE = List.of(LostWorld.BARYONYX, LostWorld.IGUANODON, LostWorld.STEGOSAURUS, LostWorld.TRICERATOPS, LostWorld.ANKYLOSAURUS, LostWorld.TYRANNOSAUR, LostWorld.MAMMOTH);
 
 	/** One fight. Without a second fighter it is still waiting for one. */

@@ -1,0 +1,20 @@
+{
+  "parent": "lostworld:rimecrest",
+  "display": {
+    "icon": {
+      "id": "lostworld:glacier_heart"
+    },
+    "title": {
+      "translate": "advancement.lostworld.fate"
+    },
+    "description": {
+      "translate": "advancement.lostworld.fate.text"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

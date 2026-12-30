@@ -1,0 +1,29 @@
+{
+  "parent": "lostworld:root",
+  "display": {
+    "icon": {
+      "id": "lostworld:glacier_key"
+    },
+    "title": {
+      "translate": "advancement.lostworld.glacier_key"
+    },
+    "description": {
+      "translate": "advancement.lostworld.glacier_key.text"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "rootmaw": {
+      "trigger": "minecraft:impossible"
+    },
+    "matriarch": {
+      "trigger": "minecraft:impossible"
+    },
+    "ashfang": {
+      "trigger": "minecraft:impossible"
+    },
+    "mosasaur": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

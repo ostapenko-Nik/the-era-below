@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "lostworld:block/rime_maw",
+    "side": "lostworld:block/rime_tiles",
+    "top": "lostworld:block/rime_tiles"
+  }
+}

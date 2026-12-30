@@ -13,11 +13,11 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-/** The game warns of experimental settings at every start of a world with a dimension it does not know. It may know this one. */
+/** The game warns of experimental settings at every start of a world with a dimension it does not know. It may know ours. */
 @Mixin(WorldDimensions.class)
 abstract class WorldDimensionsMixin {
 	@Inject(method = "isVanillaLike", at = @At("HEAD"), cancellable = true, require = 0)
-	private static void lostworld$knowTheSea(ResourceKey<LevelStem> key, LevelStem stem, CallbackInfoReturnable<Boolean> info) {
+	private static void lostworld$knowOurs(ResourceKey<LevelStem> key, LevelStem stem, CallbackInfoReturnable<Boolean> info) {
 		if (key.location().getNamespace().equals(LostWorld.ID)) {
 			info.setReturnValue(true);
 		}
@@ -25,7 +25,7 @@ abstract class WorldDimensionsMixin {
 
 	/** More dimensions than the three it was made for alone are enough to alarm it. */
 	@ModifyExpressionValue(method = "bake", at = @At(value = "INVOKE", target = "Ljava/util/List;size()I"), require = 0)
-	private int lostworld$countWithoutTheSea(int size, Registry<LevelStem> known) {
-		return known.registryKeySet().stream().anyMatch(key -> key.location().getNamespace().equals(LostWorld.ID)) ? size - 1 : size;
+	private int lostworld$countWithoutOurs(int size, Registry<LevelStem> known) {
+		return size - (int) known.registryKeySet().stream().filter(key -> key.location().getNamespace().equals(LostWorld.ID)).count();
 	}
 }

@@ -112,6 +112,11 @@ public class ShotBot implements ClientModInitializer {
 		if (client.player == null || server == null) {
 			return;
 		}
+		if (client.player.isDeadOrDying()) {
+			client.player.respawn();
+			client.setScreen(null);
+			return;
+		}
 		if (index < 0) {
 			client.options.hideGui = true;
 			client.options.pauseOnLostFocus = false;

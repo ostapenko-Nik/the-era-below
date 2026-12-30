@@ -413,6 +413,47 @@ def dilophosaur():
                     (9.5, 4.8, 4.8, 0.62, 1.5), (5.4, 5.6, 7), (1.8, 5), spine=keel(torso, 1.4), extras={"head": crest})
 
 
+def cryolophosaur():
+    """Hunter of the polar forests. The crest stands across the skull like a comb, not along it."""
+    torso = [(-15, -5, 8, 10.5), (-8, -4, 11, 14), (2, -3.5, 11, 14), (11, -4, 7.5, 9.5)]
+    crest = [mid(0, -7.4, -6.2, 6.4, 3, 1, "crest"), mid(0, -9.2, -5.8, 8.6, 2.6, 1, "crest"), mid(0, -10.8, -5.4, 6.4, 1.4, 1, "crest")] + pair(3.4, -11.4, -5.4, 1, 3, 1, "crest") + pair(0.9, -12.2, -5.2, 1, 2, 1, "crest")
+    parts = theropod(torso, (10, 10.5, 7), 7.4, 5, [7, 6], [0.95, -0.36], [(8, 10), (6.8, 8), (6, 6.8)],
+                     [11, 11, 11, 10, 9], [(7.6, 9.6), (6.2, 7.4), (4.8, 5.4), (3.2, 3.6), (2, 2.2), (1, 1)],
+                     (10, 6, 6, 0.64, 1.9), (7, 7, 8), (2.2, 6), spine=keel(torso, 1.4), extras={"head": crest})
+    return feathered(parts, "neck")
+
+
+def rimecrest():
+    """Original boss: a giant of that kind, grown into the ice it guards. The parts named rime fall off with its armour."""
+    parts = cryolophosaur()
+    r = np.random.default_rng(11)
+
+    def shards(x, y, z, n, long, spread, sides=(-1, 1)):
+        out = []
+        for i in range(n):
+            q = (i + 0.5) / n
+            t = long * (0.6 + 0.5 * r.random())
+            w = 1.6 + 1.4 * r.random()
+            for s in sides:
+                out.append(mid(s * (x * (0.7 + 0.4 * r.random())), y - t / 2 + 2.4 * r.random(), z + spread * q, w, t, w + 0.6, "ice"))
+        return out
+    plates = [mid(0, -9.6, -14, 9, 3, 11, "ice"), mid(0, -10.4, -2, 10, 3, 12, "ice"), mid(-6, -5, -9, 1.6, 8, 14, "ice"), mid(6, -5, -9, 1.6, 8, 14, "ice")]
+    parts.append(("rime_body", "body", (0, 0, 0), (0, 0, 0), plates + shards(3.6, -9, -14, 5, 9, 24)))
+    parts.append(("rime_neck", "neck1", (0, 0, 0), (0, 0, 0), [mid(0, -4, 2.4, 6, 8, 3, "ice")] + shards(1.8, -1, 4, 2, 6, 3)))
+    parts.append(("rime_head", "head", (0, 0, 0), (0, 0, 0), [mid(0, -5.6, -13, 4.4, 1.6, 7, "ice")] + shards(3.4, -8, -5, 2, 7, 5)))
+    for i in (1, 2, 3):
+        parts.append((f"rime_tail{i}", f"tail{i}", (0, 0, 0), (0, 0, 0), [mid(0, -4.6 + i * 0.7, 1, 6.4 - i * 1.2, 2, 8, "ice")] + shards(1.6, -3.6 + i * 0.6, 1, 2, 7 - i, 8)))
+    return parts
+
+
+def leaellynasaura():
+    """Small plant eater of the polar night: huge eyes, a warm coat and a tail three times as long as the rest."""
+    torso = [(-10, -4, 5.5, 7.5), (-4, -3, 8, 10), (3, -3, 8, 10), (9, -4, 5.4, 7)]
+    return feathered(theropod(torso, (7.5, 9, 6.5), 5, 3.4, [4.6, 4.4], [0.7, -0.3], [(5, 6.4), (4.2, 5), (3.8, 4.4)],
+                              [11, 11, 11, 11, 11, 10, 9], [(5.6, 6.6), (5, 5.6), (4.4, 4.8), (3.8, 4), (3.2, 3.4), (2.6, 2.8), (2, 2.2), (1.4, 1.4)],
+                              (4, 4, 3.8, 0.7, 0.5), (5.2, 5.4, 6), (1.4, 4), extras={"head": pair(2, -4.4, -3.6, 0.9, 2.2, 2.2, "eye")}), "body", "neck", "tail")
+
+
 def pachycephalosaur():
     """Upright on two legs, deep belly, a smooth dome ringed with knobs."""
     torso = [(-13, -4, 7, 9.5), (-6, -2.5, 11, 14), (3, -2.5, 11.5, 14), (11, -4, 7.5, 10)]
@@ -808,6 +849,9 @@ SPECIES = {
     "Iguanodon": (iguanodon, (80, 88, 66), (126, 132, 94), (206, 200, 160), (56, 62, 50), (120, 104, 70), ("stripes", 0.34, 0.5)),
     "Mammoth": (mammoth, (150, 102, 60), (104, 65, 40), (60, 37, 27), (48, 29, 22), (112, 72, 46), ("fur", 0.5, 0.6)),
     "Ashfang": (ashfang, (28, 26, 30), (46, 43, 48), (74, 66, 66), (18, 17, 20), (36, 33, 38), ("cracks", 0.16, 0.05)),
+    "Cryolophosaurus": (cryolophosaur, (58, 70, 82), (112, 126, 134), (222, 224, 214), (34, 42, 54), (206, 92, 58), ("bands", 0.4, 0.45)),
+    "Rimecrest": (rimecrest, (34, 46, 66), (84, 108, 134), (206, 220, 228), (20, 28, 44), (72, 168, 214), ("lights", 0.34, 0.6)),
+    "Leaellynasaura": (leaellynasaura, (86, 78, 70), (156, 144, 124), (232, 226, 208), (54, 48, 46), (120, 156, 160), ("stripes", 0.6, 0.5)),
     "MossMatriarch": (matriarch, (66, 74, 44), (104, 100, 66), (158, 146, 104), (58, 88, 40), (84, 104, 50), ("spots", 0.2, 0.5)),
     "Plesiosaur": (plesiosaur, (44, 70, 84), (84, 118, 128), (206, 212, 200), (30, 48, 60), (70, 126, 136), ("spots", 0.34, 0.6)),
     "Ichthyosaur": (ichthyosaur, (40, 56, 78), (96, 116, 134), (222, 224, 218), (30, 40, 58), (58, 78, 102), ("bands", 0.4, 0.75)),
@@ -825,6 +869,7 @@ SPECIES = {
 # What each animal has in its mouth besides a palate, a tongue and a throat.
 # pegs: blunt teeth of plant eaters, (first, last) as shares of the jaw from its tip; fangs: (pairs, length) of single long teeth.
 MOUTHS = {
+    "Cryolophosaurus": dict(fangs=(3, 1.7)), "Rimecrest": dict(fangs=(4, 2.6)),
     "Tyrannosaur": dict(fangs=(5, 2.8)), "Baryonyx": dict(fangs=(4, 1.8)), "Ashfang": dict(fangs=(5, 3.4)), "Mosasaur": dict(fangs=(6, 2.6)), "MossMatriarch": dict(fangs=(3, 2.6)),
     "Dilophosaurus": dict(fangs=(3, 1.6)), "Dakotaraptor": dict(fangs=(3, 1.4)), "Harker": dict(fangs=(4, 2.4)), "Plesiosaur": dict(fangs=(3, 1.2)),
     "Diplodocus": dict(pegs=(0.0, 0.4)), "Brachiosaurus": dict(pegs=(0.0, 0.6)),
@@ -1065,6 +1110,16 @@ def shade(sp, kind, face, pos, t, gx, gy, w, h, seed):
         alpha[(along > 1.05 - depth) & (depth > 0.2)] = 0
         if face in ("top", "bottom"):
             alpha[:] = 0
+    elif kind == "ice":
+        # Clear at the edges, milky inside, with a few bright cracks.
+        deep = value_noise(seed + 31, pos * 0.5)
+        rgb = c((126, 178, 212)) * (0.8 + 0.42 * deep + 0.08 * (grain - 0.5))[..., None]
+        crack = np.abs(value_noise(seed + 32, pos * 0.8) - 0.5) < 0.035
+        rgb[crack] = (226, 246, 255)
+        glow[crack | (deep > 0.72)] = 150
+        glow_rgb[:] = (70, 130, 170)
+        rim = (gx == 0) | (gx == w - 1) | (gy == 0)
+        rgb[rim] = rgb[rim] * 0.5 + np.array((228, 244, 252)) * 0.5
     elif kind == "eye":
         pupil = np.abs(gx - (w - 1) / 2) < 0.9
         rgb = c((236, 176, 52))
@@ -1252,6 +1307,7 @@ def shade(sp, kind, face, pos, t, gx, gy, w, h, seed):
 
 
 ALPHAS = {
+    "Cryolophosaurus": ((206, 212, 214), (164, 176, 184), (236, 236, 230), (96, 112, 128), (52, 132, 176)),
     # The strongest of a kind wear other colours: back, side, belly, pattern, accent.
     "Tyrannosaur": ((36, 26, 28), (94, 36, 32), (196, 160, 128), (18, 12, 14), (190, 60, 34)), "Baryonyx": ((30, 52, 62), (62, 104, 110), (214, 210, 176), (18, 32, 42), (214, 122, 48)),
     "Dilophosaurus": ((46, 34, 68), (96, 72, 118), (214, 196, 170), (28, 20, 44), (232, 170, 48)), "Pachycephalosaurus": ((44, 58, 88), (92, 112, 142), (222, 214, 190), (26, 34, 56), (204, 78, 52)),
@@ -1265,7 +1321,7 @@ ALPHAS = {
     "Dunkleosteus": ((70, 30, 28), (128, 62, 48), (220, 190, 152), (40, 18, 20), (226, 150, 60)), "Archelon": ((38, 58, 78), (74, 108, 124), (218, 212, 184), (24, 38, 54), (214, 164, 84)),
 }
 # Blocks per 16 model pixels, as in LostWorldClient.
-SIZES = {"Tyrannosaur": 3.0, "Baryonyx": 2.5, "Dilophosaurus": 1.8, "Pachycephalosaurus": 1.9, "Triceratops": 2.8, "Ankylosaurus": 2.6, "Pteranodon": 3.6, "Guanlong": 1.35, "Dakotaraptor": 1.7, "Stegosaurus": 2.6,
+SIZES = {"Cryolophosaurus": 2.1, "Tyrannosaur": 3.0, "Baryonyx": 2.5, "Dilophosaurus": 1.8, "Pachycephalosaurus": 1.9, "Triceratops": 2.8, "Ankylosaurus": 2.6, "Pteranodon": 3.6, "Guanlong": 1.35, "Dakotaraptor": 1.7, "Stegosaurus": 2.6,
          "Kentrosaurus": 1.8, "Iguanodon": 2.4, "Mammoth": 3.0, "Plesiosaur": 2.6, "Brachiosaurus": 4.6, "Diplodocus": 4.2, "Archelon": 3.4}
 # Skeletons that can be dug up and put together.
 BONES = ("Tyrannosaur", "Triceratops", "Stegosaurus", "Brachiosaurus", "Ankylosaurus", "Dakotaraptor", "Pteranodon", "Mammoth", "Plesiosaur", "Mosasaur")

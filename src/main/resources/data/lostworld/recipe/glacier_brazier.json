@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BCB",
+    " B "
+  ],
+  "key": {
+    "B": {
+      "item": "lostworld:rime_tiles"
+    },
+    "C": {
+      "item": "minecraft:coal_block"
+    }
+  },
+  "result": {
+    "id": "lostworld:glacier_brazier",
+    "count": 1
+  }
+}

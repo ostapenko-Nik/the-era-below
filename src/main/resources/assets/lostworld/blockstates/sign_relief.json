@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "sign=0": {
+      "model": "lostworld:block/sign_relief_root"
+    },
+    "sign=1": {
+      "model": "lostworld:block/sign_relief_moss"
+    },
+    "sign=2": {
+      "model": "lostworld:block/sign_relief_ember"
+    },
+    "sign=3": {
+      "model": "lostworld:block/sign_relief_tide"
+    }
+  }
+}

@@ -156,3 +156,5 @@ def add():
     lineage.add()
     import seasons
     seasons.add()
+    import glacier
+    glacier.add()

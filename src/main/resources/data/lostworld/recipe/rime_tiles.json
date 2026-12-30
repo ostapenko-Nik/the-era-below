@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "BB",
+    "BB"
+  ],
+  "key": {
+    "B": {
+      "item": "lostworld:rime_bricks"
+    }
+  },
+  "result": {
+    "id": "lostworld:rime_tiles",
+    "count": 4
+  }
+}

@@ -66,7 +66,7 @@ public abstract class Dinosaur extends PathfinderMob implements PlayerRideableJu
 	private static final EntityDataAccessor<String> LINE = SynchedEntityData.defineId(Dinosaur.class, EntityDataSerializers.STRING);
 	private static final EntityDataAccessor<Boolean> ALPHA = SynchedEntityData.defineId(Dinosaur.class, EntityDataSerializers.BOOLEAN);
 	private static final java.util.Set<EntityType<?>> ALPHAS = java.util.Set.of(LostWorld.TYRANNOSAUR, LostWorld.BARYONYX, LostWorld.DILOPHOSAURUS, LostWorld.PACHYCEPHALOSAURUS, LostWorld.BRACHIOSAURUS, LostWorld.TRICERATOPS,
-		LostWorld.ANKYLOSAURUS, LostWorld.GUANLONG, LostWorld.DAKOTARAPTOR, LostWorld.TROODON, LostWorld.DIPLODOCUS, LostWorld.STEGOSAURUS, LostWorld.KENTROSAURUS, LostWorld.IGUANODON, LostWorld.MAMMOTH, LostWorld.PLESIOSAUR, LostWorld.ARCHELON, LostWorld.DUNKLEOSTEUS);
+		LostWorld.ANKYLOSAURUS, LostWorld.GUANLONG, LostWorld.DAKOTARAPTOR, LostWorld.TROODON, LostWorld.DIPLODOCUS, LostWorld.STEGOSAURUS, LostWorld.KENTROSAURUS, LostWorld.IGUANODON, LostWorld.MAMMOTH, LostWorld.PLESIOSAUR, LostWorld.ARCHELON, LostWorld.DUNKLEOSTEUS, LostWorld.CRYOLOPHOSAURUS);
 	/** Opens the screen about a tame animal; filled in by the client. */
 	public static java.util.function.Consumer<Dinosaur> petScreen = dino -> { };
 	/** Feels a heavy foot come down; filled in by the client. */
@@ -212,7 +212,7 @@ public abstract class Dinosaur extends PathfinderMob implements PlayerRideableJu
 			discard();
 			return;
 		}
-		if (level() instanceof ServerLevel server && frozen() && tickCount % 20 == 10) {
+		if (level() instanceof ServerLevel server && frozen() && !(this instanceof Boss) && tickCount % 20 == 10) {
 			melt(server);
 			thaw(server);
 		}

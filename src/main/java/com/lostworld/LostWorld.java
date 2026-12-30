@@ -247,6 +247,9 @@ public class LostWorld implements ModInitializer {
 	public static final EntityType<Ashfang> ASHFANG = entity("ashfang", EntityType.Builder.of(Ashfang::new, MobCategory.MONSTER).sized(4.8F, 11.4F).eyeHeight(10.6F).fireImmune().clientTrackingRange(12));
 	public static final EntityType<MossMatriarch> MOSS_MATRIARCH = entity("moss_matriarch", EntityType.Builder.of(MossMatriarch::new, MobCategory.MONSTER).sized(5.4F, 6.8F).clientTrackingRange(12));
 	public static final EntityType<Rootmaw> ROOTMAW = entity("rootmaw", EntityType.Builder.of(Rootmaw::new, MobCategory.MONSTER).sized(3.8F, 9F).eyeHeight(7.2F).clientTrackingRange(12));
+	public static final EntityType<com.lostworld.entity.Rimecrest> RIMECREST = entity("rimecrest", EntityType.Builder.of(com.lostworld.entity.Rimecrest::new, MobCategory.MONSTER).sized(4.4F, 10.6F).eyeHeight(9.8F).clientTrackingRange(12));
+	public static final EntityType<Hunter> CRYOLOPHOSAURUS = entity("cryolophosaurus", EntityType.Builder.of(Hunter::new, MobCategory.CREATURE).sized(2.2F, 5.4F).clientTrackingRange(10));
+	public static final EntityType<Grazer> LEAELLYNASAURA = entity("leaellynasaura", EntityType.Builder.of(Grazer::new, MobCategory.CREATURE).sized(0.8F, 2.1F).clientTrackingRange(8));
 	public static final EntityType<SporeBomb> SPORE_BOMB_ENTITY = entity("spore_bomb", EntityType.Builder.<SporeBomb>of(SporeBomb::new, MobCategory.MISC).sized(0.35F, 0.35F).clientTrackingRange(6).updateInterval(10));
 
 	public static final EntityType<SeaBeast> PLESIOSAUR = entity("plesiosaur", EntityType.Builder.of(SeaBeast::new, MobCategory.WATER_CREATURE).sized(3.4F, 2.6F).clientTrackingRange(10).updateInterval(2));
@@ -365,6 +368,9 @@ public class LostWorld implements ModInitializer {
 		egg("giant_squid", GIANT_SQUID, 0x8E302E, 0x5AE2E6),
 		egg("ammonite", AMMONITE, 0xC48E5C, 0x6E3622),
 		egg("trilobite", TRILOBITE, 0x685646, 0x965F36),
+		egg("cryolophosaurus", CRYOLOPHOSAURUS, 0x707E86, 0xCE5C3A),
+		egg("leaellynasaura", LEAELLYNASAURA, 0x9C907C, 0x789CA0),
+		egg("rimecrest", RIMECREST, 0x222E42, 0x9CDCF4),
 		egg("ashfang", ASHFANG, 0x1C1A1E, 0xFF9E2C),
 		egg("moss_matriarch", MOSS_MATRIARCH, 0x546E2C, 0x348C80),
 		egg("rootmaw", ROOTMAW, 0x4A3828, 0x962C52)
@@ -408,7 +414,7 @@ public class LostWorld implements ModInitializer {
 	}
 
 	/** A block without an item of its own. */
-	private static Block bare(String name, Block block) {
+	static Block bare(String name, Block block) {
 		return Registry.register(BuiltInRegistries.BLOCK, id(name), block);
 	}
 
@@ -437,6 +443,7 @@ public class LostWorld implements ModInitializer {
 		// Registers the sets while the game still accepts new entries.
 		com.lostworld.item.ArmorSets.values();
 		Homestead.register();
+		Glacier.register();
 		com.lostworld.world.Season.RULE = net.fabricmc.fabric.api.gamerule.v1.GameRuleRegistry.register("eraBelowEvents", net.minecraft.world.level.GameRules.Category.UPDATES, net.fabricmc.fabric.api.gamerule.v1.GameRuleFactory.createBooleanRule(true));
 		PayloadTypeRegistry.playS2C().register(com.lostworld.world.SeasonNote.TYPE, com.lostworld.world.SeasonNote.CODEC);
 		settle(BRACHIOSAURUS, stats(180, 12, 0.19, 1, 24), new Traits(SoundEvents.CAMEL_AMBIENT, SoundEvents.CAMEL_HURT, SoundEvents.CAMEL_DEATH, 0.42F, Action.STOMP, Action.TAIL, 1, 0));
@@ -458,6 +465,9 @@ public class LostWorld implements ModInitializer {
 		settle(GUANLONG, stats(30, 5, 0.34, 0.2, 26), new Traits(SoundEvents.FOX_AGGRO, SoundEvents.HOGLIN_HURT, SoundEvents.HOGLIN_DEATH, 0.7F, Action.BITE, Action.BITE, 0.5, 13));
 		settle(DAKOTARAPTOR, stats(50, 8, 0.35, 0.4, 30), new Traits(SoundEvents.HOGLIN_ANGRY, SoundEvents.HOGLIN_HURT, SoundEvents.HOGLIN_DEATH, 1F, Action.BITE, Action.CHARGE, 0.7, 17));
 		settle(TROODON, stats(20, 4, 0.36, 0.1, 24), new Traits(SoundEvents.FOX_AMBIENT, SoundEvents.FOX_HURT, SoundEvents.FOX_DEATH, 0.6F, Action.BITE, Action.BITE, 0.4, 10));
+		settle(CRYOLOPHOSAURUS, stats(70, 9, 0.32, 0.6, 30), new Traits(SoundEvents.HOGLIN_AMBIENT, SoundEvents.HOGLIN_HURT, SoundEvents.HOGLIN_DEATH, 0.75F, Action.BITE, Action.CHARGE, 1, 18));
+		settle(LEAELLYNASAURA, stats(18, 3, 0.34, 0.1, 18), new Traits(SoundEvents.PARROT_AMBIENT, SoundEvents.PARROT_HURT, SoundEvents.PARROT_DEATH, 0.5F, Action.TAIL, Action.TAIL, 0.4, 0));
+		settle(RIMECREST, stats(560, 15, 0.3, 1, 64).add(Attributes.ARMOR, 8), new Traits(SoundEvents.RAVAGER_AMBIENT, SoundEvents.RAVAGER_HURT, SoundEvents.ENDER_DRAGON_GROWL, 0.5F, Action.BITE, Action.TAIL, 2, 34));
 		settle(PLESIOSAUR, stats(80, 9, 0.5, 0.8, 24), new Traits(Sounds.PLESIOSAUR_SONG, Sounds.PLESIOSAUR_HURT, Sounds.PLESIOSAUR_HURT, 1F, Action.BITE, Action.BITE, 1, 0));
 		settle(ICHTHYOSAUR, stats(14, 3, 0.7, 0.1, 16), new Traits(SoundEvents.DOLPHIN_AMBIENT, SoundEvents.DOLPHIN_HURT, SoundEvents.DOLPHIN_DEATH, 0.7F, Action.BITE, Action.BITE, 0.4, 0));
 		settle(MOSASAUR, stats(460, 18, 0.6, 1, 64).add(Attributes.ARMOR, 6), new Traits(Sounds.MOSASAUR_CALL, SoundEvents.RAVAGER_HURT, Sounds.MOSASAUR_ROAR, 1F, Action.BITE, Action.BITE, 2.5, 60));
@@ -489,6 +499,8 @@ public class LostWorld implements ModInitializer {
 					output.accept(block);
 				}
 				Homestead.BLOCKS.forEach(output::accept);
+				Glacier.BLOCKS.forEach(output::accept);
+				Glacier.ITEMS.forEach(output::accept);
 				for (Item item : ITEMS) {
 					output.accept(item);
 				}

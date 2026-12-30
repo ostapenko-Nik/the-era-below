@@ -47,7 +47,21 @@ final class LocateCommand {
 				return 1;
 			}));
 		}
-		dispatcher.register(Commands.literal("the_era_below").requires(source -> source.hasPermission(2)).then(event));
+		dispatcher.register(Commands.literal("the_era_below").requires(source -> source.hasPermission(2)).then(event).then(Commands.literal("fate").then(fate("melt", true)).then(fate("keep", false))));
+	}
+
+	private static LiteralArgumentBuilder<CommandSourceStack> fate(String name, boolean melt) {
+		return Commands.literal(name).executes(context -> {
+			CommandSourceStack source = context.getSource();
+			BlockPos vale = com.lostworld.world.Fate.force(source.getServer().overworld(), source.getPosition().x, source.getPosition().z, melt);
+			if (vale == null) {
+				throw NOWHERE.create();
+			}
+			if (melt) {
+				source.sendSuccess(() -> Component.translatable("commands.lostworld.vale", vale.getX(), vale.getZ()), true);
+			}
+			return 1;
+		});
 	}
 
 	private static void register(CommandDispatcher<CommandSourceStack> dispatcher, String name) {

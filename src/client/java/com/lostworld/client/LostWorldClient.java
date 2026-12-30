@@ -6,6 +6,9 @@ import java.util.function.Supplier;
 
 import com.lostworld.LostWorld;
 import com.lostworld.client.model.AnkylosaurusLayer;
+import com.lostworld.client.model.CryolophosaurusLayer;
+import com.lostworld.client.model.LeaellynasauraLayer;
+import com.lostworld.client.model.RimecrestLayer;
 import com.lostworld.client.model.DiplodocusLayer;
 import com.lostworld.client.model.StegosaurusLayer;
 import com.lostworld.client.model.KentrosaurusLayer;
@@ -127,6 +130,9 @@ public class LostWorldClient implements ClientModInitializer {
 		animal(LostWorld.GUANLONG, "guanlong", GuanlongLayer::create, 1.35F, 0.75F, false);
 		animal(LostWorld.DAKOTARAPTOR, "dakotaraptor", DakotaraptorLayer::create, 1.7F, 0.7F, false);
 		animal(LostWorld.TROODON, "troodon", TroodonLayer::create, 1.1F, 0.85F, false);
+		animal(LostWorld.CRYOLOPHOSAURUS, "cryolophosaurus", CryolophosaurusLayer::create, 2.1F, 0.62F, false);
+		animal(LostWorld.LEAELLYNASAURA, "leaellynasaura", LeaellynasauraLayer::create, 0.95F, 0.85F, false);
+		animal(LostWorld.RIMECREST, "rimecrest", RimecrestLayer::create, 4F, 0.44F, true);
 		animal(LostWorld.ASHFANG, "ashfang", AshfangLayer::create, 3.4F, 0.45F, true);
 		animal(LostWorld.MOSS_MATRIARCH, "moss_matriarch", MossMatriarchLayer::create, 3.2F, 0.48F, true);
 		animal(LostWorld.ROOTMAW, "rootmaw", RootmawLayer::create, 2.6F, 1F, true);
@@ -179,6 +185,20 @@ public class LostWorldClient implements ClientModInitializer {
 				return false;
 			}
 		});
+		DimensionRenderingRegistry.registerDimensionEffects(LostWorld.id("heart"), new DimensionSpecialEffects(Float.NaN, true, DimensionSpecialEffects.SkyType.NONE, false, false) {
+			@Override
+			public Vec3 getBrightnessDependentFogColor(Vec3 color, float brightness) {
+				return color;
+			}
+
+			@Override
+			public boolean isFoggyAt(int x, int z) {
+				return false;
+			}
+		});
+		BlockRenderLayerMap.INSTANCE.putBlock(com.lostworld.Glacier.GATE, RenderType.translucent());
+		BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(), com.lostworld.Glacier.BRAZIER, com.lostworld.Glacier.HEART_BLOCK);
+		ClientPlayNetworking.registerGlobalReceiver(com.lostworld.world.FateNote.TYPE, (note, context) -> Minecraft.getInstance().setScreen(new FateScreen(note.heart())));
 		Dinosaur.petScreen = dino -> Minecraft.getInstance().setScreen(new PetScreen(dino));
 		Dinosaur.footfall = (dino, weight) -> {
 			if (Minecraft.getInstance().player != null) {

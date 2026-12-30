@@ -1,5 +1,19 @@
 # Changelog
 
+## 2.0.0 - 2026-12-30
+
+### Added: Heart of the Glacier
+Who built the drowned city, and why is it warm under so much ice? The answer lies in a temple nobody has entered for a thousand years.
+- **The key.** Rootmaw, the Moss Matriarch, Ashfang and the Deep Maw each leave a shard. Lords you defeated before this version count too. Put together, the four make a key that opens a gate in any wall of ice, in the cavern or on the glacier.
+- **The temple.** A hall where a stone face breathes frost, a floor that only bears those who read the wall, four fires with an order of their own. The order is different in every temple. Tablets on the way tell the story.
+- **Rimecrest**, the fifth lord: a giant Cryolophosaurus frozen into the ice, in armour that stops almost every blow. Lure it to a burning brazier.
+- **Your decision.** Behind the keeper beats the Heart, and it asks once for every cavern. Keep the ice, and there are no more ash winters and polar beasts move onto the glacier. Or melt it: the sky opens over a part of the jungle, and a green vale with terraces, a lake and falls grows there. Each answer comes with a gift of its own.
+- **New beasts:** Cryolophosaurus, a hunter with a comb across its brow, and Leaellynasaura, small, big-eyed, with a tail three times as long as its body. Both can be tamed; the small one shows you who is lying in wait.
+- Rime bricks, tiles, lamps and a brazier to build with, five journal pages, four advancements.
+- Operators can decide with `/the_era_below fate <keep|melt>`.
+
+Existing worlds can be used as they are. Melting only takes ice and wild ground; what you have built stays.
+
 ## 1.6.0 - 2026-12-30
 
 ### Added: The Living Cavern

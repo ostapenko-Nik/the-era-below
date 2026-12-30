@@ -44,6 +44,8 @@ public class DinoModel<T extends Dinosaur> extends HierarchicalModel<T> {
 	private final ModelPart[] parts;
 	/** Teeth, tongue and gullet: too small to be seen from afar. */
 	private final List<ModelPart> mouth = new ArrayList<>();
+	/** The armour of Rimecrest. */
+	private final List<ModelPart> ice = new ArrayList<>();
 
 	public DinoModel(ModelPart root, float pace) {
 		this.root = root;
@@ -61,6 +63,13 @@ public class DinoModel<T extends Dinosaur> extends HierarchicalModel<T> {
 			mouth.add(jaw.getChild("jaw_mouth"));
 		}
 		tail = chain(body, "tail");
+		for (ModelPart part : parts) {
+			for (String name : List.of("rime_body", "rime_neck", "rime_head", "rime_tail1", "rime_tail2", "rime_tail3")) {
+				if (part.hasChild(name)) {
+					ice.add(part.getChild(name));
+				}
+			}
+		}
 		trunk = chain(head, "trunk");
 		petals = new ArrayList<>();
 		for (int i = 1; head.hasChild("petal" + i); i++) {
@@ -163,6 +172,10 @@ public class DinoModel<T extends Dinosaur> extends HierarchicalModel<T> {
 		float yaw = Mth.clamp(headYaw, -70, 70) * Mth.DEG_TO_RAD;
 		float pitch = Mth.clamp(headPitch, -40, 40) * Mth.DEG_TO_RAD;
 		speed = Math.min(1, speed);
+		boolean rime = !(entity instanceof com.lostworld.entity.Rimecrest keeper) || keeper.armored();
+		for (ModelPart part : ice) {
+			part.visible = rime;
+		}
 		if (entity.frozen()) {
 			// Caught in mid-stride; every animal in a pose of its own.
 			phase = entity.getId() * 13;
