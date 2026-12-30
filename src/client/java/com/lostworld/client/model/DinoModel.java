@@ -128,6 +128,16 @@ public class DinoModel<T extends Dinosaur> extends HierarchicalModel<T> {
 		return body;
 	}
 
+	/** Null for those without a hinged jaw. */
+	public ModelPart jaw() {
+		return jaw;
+	}
+
+	/** Stands as it was drawn, every part in view. */
+	public void still() {
+		rest();
+	}
+
 	public ModelPart head() {
 		return head;
 	}

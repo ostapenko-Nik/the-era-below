@@ -323,7 +323,7 @@ public class LostWorld implements ModInitializer {
 	public static final Item FOSSIL_RIBS = item("fossil_ribs", new Item(new Item.Properties().stacksTo(16)));
 	public static final Item FOSSIL_LIMBS = item("fossil_limbs", new Item(new Item.Properties().stacksTo(16)));
 	public static final Item FOSSIL_TAIL = item("fossil_tail", new Item(new Item.Properties().stacksTo(16)));
-	public static final Item TROPHY = item("trophy", new SpeciesItem.Placed(TROPHY_BLOCK, new Item.Properties().stacksTo(16).rarity(Rarity.RARE)));
+	public static final Item TROPHY = item("trophy", new SpeciesItem.Placed(TROPHY_BLOCK, new Item.Properties().stacksTo(16).rarity(Rarity.RARE).fireResistant()));
 	/** Animals whose bones lie in the graveyard. */
 	public static final java.util.List<EntityType<?>> FOSSILS = List.of(TYRANNOSAUR, TRICERATOPS, STEGOSAURUS, BRACHIOSAURUS, ANKYLOSAURUS, DAKOTARAPTOR, PTERANODON, MAMMOTH, PLESIOSAUR, MOSASAUR);
 
@@ -444,6 +444,7 @@ public class LostWorld implements ModInitializer {
 		com.lostworld.item.ArmorSets.values();
 		Homestead.register();
 		Glacier.register();
+		Expedition.register();
 		com.lostworld.world.Season.RULE = net.fabricmc.fabric.api.gamerule.v1.GameRuleRegistry.register("eraBelowEvents", net.minecraft.world.level.GameRules.Category.UPDATES, net.fabricmc.fabric.api.gamerule.v1.GameRuleFactory.createBooleanRule(true));
 		PayloadTypeRegistry.playS2C().register(com.lostworld.world.SeasonNote.TYPE, com.lostworld.world.SeasonNote.CODEC);
 		settle(BRACHIOSAURUS, stats(180, 12, 0.19, 1, 24), new Traits(SoundEvents.CAMEL_AMBIENT, SoundEvents.CAMEL_HURT, SoundEvents.CAMEL_DEATH, 0.42F, Action.STOMP, Action.TAIL, 1, 0));
@@ -501,6 +502,8 @@ public class LostWorld implements ModInitializer {
 				Homestead.BLOCKS.forEach(output::accept);
 				Glacier.BLOCKS.forEach(output::accept);
 				Glacier.ITEMS.forEach(output::accept);
+				Expedition.BLOCKS.forEach(output::accept);
+				Expedition.ITEMS.forEach(output::accept);
 				for (Item item : ITEMS) {
 					output.accept(item);
 				}
@@ -512,7 +515,7 @@ public class LostWorld implements ModInitializer {
 				for (EntityType<?> type : FOSSILS) {
 					output.accept(SpeciesItem.of(FOSSIL_SKULL, type));
 				}
-				for (EntityType<?> type : FOSSILS) {
+				for (EntityType<?> type : Traits.all()) {
 					output.accept(SpeciesItem.of(TROPHY, type));
 				}
 				for (Item egg : EGGS) {

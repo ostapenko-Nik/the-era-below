@@ -223,6 +223,14 @@ def blocks():
             for x in range(16):
                 dx, dy = abs(x - 7.5), abs(y - 7.5)
                 lid = 4.6 * (1 - (dx / 7) ** 2)
+                if name == "stone_eye":
+                    # Shut: one curved line with lashes, not to be mistaken for an open one.
+                    low = 7.5 + 2.6 * (1 - (dx / 7) ** 2)
+                    if dx < 7 and abs(y - low) < 0.9 or dx in (1.5, 4.5) and low < y < low + 3.4:
+                        px[y, x] = (16, 26, 30)
+                    elif dx < 7 and dy < lid + 0.8 and y < low:
+                        px[y, x] = np.array(iris) * (1.15 - 0.03 * dy)
+                    continue
                 if dx < 7 and dy < lid:
                     r = math.hypot(dx, dy)
                     px[y, x] = pupil if r < 1.5 else iris if r < 3.3 else white

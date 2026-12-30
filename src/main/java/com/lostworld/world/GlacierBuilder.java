@@ -290,7 +290,7 @@ public final class GlacierBuilder {
 	}
 
 	/** Straight walls only look right along the block grid. */
-	private static double square(double turn) {
+	static double square(double turn) {
 		return Math.round(turn / (Math.PI / 2)) * (Math.PI / 2);
 	}
 
@@ -447,70 +447,70 @@ public final class GlacierBuilder {
 	private void station(Cavern.Site site, int base) {
 		pad(site, base, 12, 10);
 		double turn = square(site.turn());
-		draw(site, turn, base, 0, 0, 13, 0, 12, (fa, fh, fc, x, y, z) -> {
-			int a = (int) Math.round(fa);
-			int h = (int) Math.round(fh);
-			int c = (int) Math.round(fc);
-			int roof = 8 - Math.abs(c);
-			if (Math.abs(a) <= 6 && Math.abs(c) <= 5 && h == roof && h >= 3) {
-				return Blocks.DARK_OAK_PLANKS.defaultBlockState();
-			}
-			if (Math.abs(a) <= 6 && Math.abs(c) <= 5 && h == roof + 1 && h >= 4) {
-				return Blocks.SNOW.defaultBlockState().setValue(SnowLayerBlock.LAYERS, 3 + (int) (4 * Noise.rand(seed, x, 246, z)));
-			}
-			if (Math.abs(a) <= 5 && Math.abs(c) <= 4 && h < roof) {
-				if (h == 0) {
-					return PLANKS;
-				}
-				boolean corner = Math.abs(a) == 5 && Math.abs(c) == 4;
-				boolean wall = Math.abs(a) == 5 || Math.abs(c) == 4;
-				if (corner) {
-					return Blocks.SPRUCE_LOG.defaultBlockState();
-				}
-				if (wall) {
-					if (a == 5 && c == 0 && h <= 2) {
-						return AIR;
-					}
-					boolean window = h == 2 && (Math.abs(c) == 4 && Math.abs(a) == 2 || a == -5 && c == 0);
-					return window ? Blocks.GLASS.defaultBlockState() : Math.abs(c) == 4 ? Blocks.STRIPPED_SPRUCE_WOOD.defaultBlockState() : PLANKS;
-				}
-				if (h == 1 && a == -4 && c == -3) {
-					return Blocks.BARREL.defaultBlockState();
-				}
-				if (h == 1 && a == -3 && c == -3) {
-					return Blocks.CRAFTING_TABLE.defaultBlockState();
-				}
-				if (h == 1 && a == -1 && c == -3 || h == 2 && a == -4 && c == -3) {
-					return Blocks.BOOKSHELF.defaultBlockState();
-				}
-				if (h == 1 && a == 3 && c == 3) {
-					return Blocks.CAMPFIRE.defaultBlockState();
-				}
-				if (h == 4 && a == 0 && c == 0) {
-					return Blocks.SPRUCE_FENCE.defaultBlockState();
-				}
-				if (h == 3 && a == 0 && c == 0) {
-					return Blocks.LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, true);
-				}
-				return h == 5 && c == 0 && a == 0 || h == 6 && a == 0 && c == 0 || h == 7 && a == 0 && c == 0 ? Blocks.SPRUCE_FENCE.defaultBlockState() : AIR;
-			}
-			// Yard: mast with a lightning rod, crates, a stack of firewood, lamp posts by the path.
-			if (a == -9 && c == 6 && h >= 1 && h <= 11) {
-				return h == 11 ? Blocks.LIGHTNING_ROD.defaultBlockState() : h == 10 ? Blocks.CHAIN.defaultBlockState() : Blocks.SPRUCE_FENCE.defaultBlockState();
-			}
-			if ((a == -7 || a == -8) && c >= -3 && c <= -1 && h >= 1 && h <= (c == -2 ? 2 : 1)) {
-				return Blocks.SPRUCE_LOG.defaultBlockState().setValue(RotatedPillarBlock.AXIS, Math.abs(Math.cos(turn)) > 0.5 ? Direction.Axis.X : Direction.Axis.Z);
-			}
-			if (h == 1 && (a == 1 && c == 6 || a == 2 && c == 6 || a == 1 && c == 7) || h == 2 && a == 1 && c == 6) {
-				return Blocks.BARREL.defaultBlockState();
-			}
-			if (a == 8 && Math.abs(c) == 2 && h >= 1 && h <= 2) {
-				return h == 2 ? Blocks.LANTERN.defaultBlockState() : Blocks.SPRUCE_FENCE.defaultBlockState();
-			}
-			return null;
-		});
+		draw(site, turn, base, 0, 0, 13, 0, 12, (fa, fh, fc, x, y, z) -> hut(seed, turn, (int) Math.round(fa), (int) Math.round(fh), (int) Math.round(fc), x, z));
 		int[] at = world(site, turn, base, 0, 0, -4, 1, 3);
 		builder.chest(at[0], at[1], at[2], "glacier_station");
+	}
+
+	/** The hut of a polar station and its yard, block by block; null where nothing belongs to it. */
+	static BlockState hut(long seed, double turn, int a, int h, int c, int x, int z) {
+		int roof = 8 - Math.abs(c);
+		if (Math.abs(a) <= 6 && Math.abs(c) <= 5 && h == roof && h >= 3) {
+			return Blocks.DARK_OAK_PLANKS.defaultBlockState();
+		}
+		if (Math.abs(a) <= 6 && Math.abs(c) <= 5 && h == roof + 1 && h >= 4) {
+			return Blocks.SNOW.defaultBlockState().setValue(SnowLayerBlock.LAYERS, 3 + (int) (4 * Noise.rand(seed, x, 246, z)));
+		}
+		if (Math.abs(a) <= 5 && Math.abs(c) <= 4 && h < roof) {
+			if (h == 0) {
+				return PLANKS;
+			}
+			boolean corner = Math.abs(a) == 5 && Math.abs(c) == 4;
+			boolean wall = Math.abs(a) == 5 || Math.abs(c) == 4;
+			if (corner) {
+				return Blocks.SPRUCE_LOG.defaultBlockState();
+			}
+			if (wall) {
+				if (a == 5 && c == 0 && h <= 2) {
+					return AIR;
+				}
+				boolean window = h == 2 && (Math.abs(c) == 4 && Math.abs(a) == 2 || a == -5 && c == 0);
+				return window ? Blocks.GLASS.defaultBlockState() : Math.abs(c) == 4 ? Blocks.STRIPPED_SPRUCE_WOOD.defaultBlockState() : PLANKS;
+			}
+			if (h == 1 && a == -4 && c == -3) {
+				return Blocks.BARREL.defaultBlockState();
+			}
+			if (h == 1 && a == -3 && c == -3) {
+				return Blocks.CRAFTING_TABLE.defaultBlockState();
+			}
+			if (h == 1 && a == -1 && c == -3 || h == 2 && a == -4 && c == -3) {
+				return Blocks.BOOKSHELF.defaultBlockState();
+			}
+			if (h == 1 && a == 3 && c == 3) {
+				return Blocks.CAMPFIRE.defaultBlockState();
+			}
+			if (h == 4 && a == 0 && c == 0) {
+				return Blocks.SPRUCE_FENCE.defaultBlockState();
+			}
+			if (h == 3 && a == 0 && c == 0) {
+				return Blocks.LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, true);
+			}
+			return h == 5 && c == 0 && a == 0 || h == 6 && a == 0 && c == 0 || h == 7 && a == 0 && c == 0 ? Blocks.SPRUCE_FENCE.defaultBlockState() : AIR;
+		}
+		// Yard: mast with a lightning rod, crates, a stack of firewood, lamp posts by the path.
+		if (a == -9 && c == 6 && h >= 1 && h <= 11) {
+			return h == 11 ? Blocks.LIGHTNING_ROD.defaultBlockState() : h == 10 ? Blocks.CHAIN.defaultBlockState() : Blocks.SPRUCE_FENCE.defaultBlockState();
+		}
+		if ((a == -7 || a == -8) && c >= -3 && c <= -1 && h >= 1 && h <= (c == -2 ? 2 : 1)) {
+			return Blocks.SPRUCE_LOG.defaultBlockState().setValue(RotatedPillarBlock.AXIS, Math.abs(Math.cos(turn)) > 0.5 ? Direction.Axis.X : Direction.Axis.Z);
+		}
+		if (h == 1 && (a == 1 && c == 6 || a == 2 && c == 6 || a == 1 && c == 7) || h == 2 && a == 1 && c == 6) {
+			return Blocks.BARREL.defaultBlockState();
+		}
+		if (a == 8 && Math.abs(c) == 2 && h >= 1 && h <= 2) {
+			return h == 2 ? Blocks.LANTERN.defaultBlockState() : Blocks.SPRUCE_FENCE.defaultBlockState();
+		}
+		return null;
 	}
 
 	/** A broken watchtower; a stair winds up inside it. */

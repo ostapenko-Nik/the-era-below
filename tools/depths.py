@@ -275,7 +275,15 @@ def blocks():
     blockstate("display_case", {"variants": {"": {"model": L + "block/display_case"}}})
     board = {"0": "minecraft:block/dark_oak_planks", "1": "minecraft:block/spruce_planks", "particle": "minecraft:block/dark_oak_planks"}
     model("block", "trophy", {"parent": "minecraft:block/block", "textures": board, "elements": [cube((2, 1, 15), (14, 15, 16)), cube((1, 3, 14.9), (15, 13, 16)), cube((3, 3, 14), (13, 13, 15), "#1"), cube((6, 1.6, 14.2), (10, 2.6, 15.2), "#1")]})
-    blockstate("trophy", {"variants": {f"facing={d}": {"model": L + "block/trophy", **({"y": y} if y else {})} for d, y in (("north", 0), ("east", 90), ("south", 180), ("west", 270))}})
+    plinth = {**board, "2": "minecraft:block/gold_block"}
+    model("block", "trophy_stand", {"parent": "minecraft:block/block", "textures": plinth, "elements": [cube((2, 0, 2), (14, 1.4, 14)), cube((3, 1.4, 3), (13, 2.4, 13), "#1"), cube((2.4, 2.4, 2.4), (13.6, 3, 13.6)), cube((5.5, 1.5, 2.8), (10.5, 2.3, 3), "#2")]})
+    blockstate("trophy", {"variants": {f"facing={d},standing={'true' if s else 'false'}": {"model": L + "block/trophy" + ("_stand" if s else ""), **({"y": y} if y else {})} for s in (False, True) for d, y in (("north", 0), ("east", 90), ("south", 180), ("west", 270))}})
+    # In the hand and in the bag it is the head itself.
+    hold = lambda r, t, s: {"rotation": list(r), "translation": list(t), "scale": [s, s, s]}
+    model("item", "trophy", {"parent": "minecraft:builtin/entity", "gui_light": "front", "textures": {"particle": "minecraft:block/dark_oak_planks"}, "display": {
+        "gui": hold((18, 38, 0), (0, 0, 0), 0.98), "ground": hold((0, 0, 0), (0, 3, 0), 0.5), "fixed": hold((0, 0, 0), (0, 0, 0), 0.9), "head": hold((0, 180, 0), (0, 13, 0), 1.2),
+        "thirdperson_righthand": hold((60, 0, 0), (0, 2, -2), 0.5), "thirdperson_lefthand": hold((60, 0, 0), (0, 2, -2), 0.5),
+        "firstperson_righthand": hold((0, 40, 0), (0, 3, 0), 0.6), "firstperson_lefthand": hold((0, -40, 0), (0, 3, 0), 0.6)}})
 
 
 # ---- data ------------------------------------------------------------------------------------------------------
@@ -340,6 +348,8 @@ def recipes(shaped):
     lineage.recipes(shaped)
     import glacier
     glacier.recipes(shaped)
+    import expedition
+    expedition.recipes(shaped)
     shapes = {"helmet": ["HHH", "X X"], "chestplate": ["H H", "XYX", "HHH"], "leggings": ["HHH", "X X", "H H"], "boots": ["X X", "H H"]}
     for name, x, y in (("shadow", "silent_membrane", "silent_membrane"), ("rider", M + "gold_ingot", "amberite_ingot"), ("firewalker", M + "magma_cream", "amberite_block")):
         for piece, pattern in shapes.items():
@@ -441,7 +451,8 @@ def whirl():
 def run():
     for n, rows in SPRITES.items():
         content.sprite(n, rows, ALL)
-        model("item", n, {"parent": "minecraft:item/generated", "textures": {"layer0": f"{L}item/{n}"}})
+        if n != "trophy":
+            model("item", n, {"parent": "minecraft:item/generated", "textures": {"layer0": f"{L}item/{n}"}})
     armour_sets()
     skins()
     blocks()
@@ -456,3 +467,5 @@ def run():
     seasons.run()
     import glacier
     glacier.run()
+    import expedition
+    expedition.run()

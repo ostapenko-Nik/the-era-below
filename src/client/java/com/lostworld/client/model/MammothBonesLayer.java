@@ -1,6 +1,7 @@
 package com.lostworld.client.model;
 
 import net.minecraft.client.model.geom.PartPose;
+import net.minecraft.client.model.geom.builders.CubeDeformation;
 import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
@@ -62,52 +63,52 @@ public final class MammothBonesLayer {
 	private static PartDefinition body(PartDefinition parent) {
 		return parent.addOrReplaceChild("body", CubeListBuilder.create()
 			.texOffs(0, 22).addBox(-1.0F, -4.9F, -13.0F, 2.0F, 2.0F, 10.5F)
-			.texOffs(97, 55).addBox(-0.5F, -6.85F, -10.9F, 1.0F, 2.5F, 1.0F)
-			.texOffs(84, 62).addBox(-5.5F, -4.3F, -11.1F, 11.0F, 1.0F, 1.0F)
+			.texOffs(111, 55).addBox(-0.5F, -6.85F, -10.9F, 1.0F, 2.5F, 1.0F)
+			.texOffs(86, 62).addBox(-5.5F, -4.3F, -11.1F, 11.0F, 1.0F, 1.0F)
 			.texOffs(25, 22).addBox(-6.16F, -3.9F, -11.1F, 1.0F, 11.0F, 1.0F)
 			.texOffs(29, 22).addBox(5.16F, -3.9F, -11.1F, 1.0F, 11.0F, 1.0F)
 			.texOffs(20, 68).addBox(-6.16F, 6.92F, -11.1F, 3.5F, 1.0F, 1.0F)
 			.texOffs(29, 68).addBox(2.52F, 6.92F, -11.1F, 3.5F, 1.0F, 1.0F)
-			.texOffs(101, 55).addBox(-0.5F, -6.85F, -5.9F, 1.0F, 2.5F, 1.0F)
+			.texOffs(115, 55).addBox(-0.5F, -6.85F, -5.9F, 1.0F, 2.5F, 1.0F)
 			.texOffs(0, 66).addBox(-5.5F, -4.3F, -6.1F, 11.0F, 1.0F, 1.0F)
 			.texOffs(33, 22).addBox(-6.16F, -3.9F, -6.1F, 1.0F, 11.0F, 1.0F)
 			.texOffs(37, 22).addBox(5.16F, -3.9F, -6.1F, 1.0F, 11.0F, 1.0F)
 			.texOffs(38, 68).addBox(-6.16F, 6.92F, -6.1F, 3.5F, 1.0F, 1.0F)
 			.texOffs(47, 68).addBox(2.52F, 6.92F, -6.1F, 3.5F, 1.0F, 1.0F)
 			.texOffs(62, 22).addBox(-0.75F, -7.9F, -11.0F, 1.5F, 2.0F, 8.5F)
-			.texOffs(105, 55).addBox(-0.5F, -9.85F, -9.4F, 1.0F, 2.5F, 1.0F)
+			.texOffs(119, 55).addBox(-0.5F, -9.85F, -9.4F, 1.0F, 2.5F, 1.0F)
 			.texOffs(70, 66).addBox(-4.0F, -7.3F, -9.6F, 8.0F, 1.0F, 1.0F)
-			.texOffs(109, 55).addBox(-4.4F, -6.9F, -9.6F, 1.0F, 2.5F, 1.0F)
-			.texOffs(113, 55).addBox(3.4F, -6.9F, -9.6F, 1.0F, 2.5F, 1.0F)
+			.texOffs(123, 55).addBox(-4.4F, -6.9F, -9.6F, 1.0F, 2.5F, 1.0F)
+			.texOffs(0, 62).addBox(3.4F, -6.9F, -9.6F, 1.0F, 2.5F, 1.0F)
 			.texOffs(92, 68).addBox(-4.4F, -4.66F, -9.6F, 2.5F, 1.0F, 1.0F)
 			.texOffs(99, 68).addBox(1.8F, -4.66F, -9.6F, 2.5F, 1.0F, 1.0F)
-			.texOffs(117, 55).addBox(-0.5F, -9.85F, -5.4F, 1.0F, 2.5F, 1.0F)
+			.texOffs(4, 62).addBox(-0.5F, -9.85F, -5.4F, 1.0F, 2.5F, 1.0F)
 			.texOffs(88, 66).addBox(-4.0F, -7.3F, -5.6F, 8.0F, 1.0F, 1.0F)
-			.texOffs(121, 55).addBox(-4.4F, -6.9F, -5.6F, 1.0F, 2.5F, 1.0F)
-			.texOffs(0, 62).addBox(3.4F, -6.9F, -5.6F, 1.0F, 2.5F, 1.0F)
+			.texOffs(8, 62).addBox(-4.4F, -6.9F, -5.6F, 1.0F, 2.5F, 1.0F)
+			.texOffs(12, 62).addBox(3.4F, -6.9F, -5.6F, 1.0F, 2.5F, 1.0F)
 			.texOffs(106, 68).addBox(-4.4F, -4.66F, -5.6F, 2.5F, 1.0F, 1.0F)
 			.texOffs(113, 68).addBox(1.8F, -4.66F, -5.6F, 2.5F, 1.0F, 1.0F)
 			.texOffs(99, 0).addBox(-1.25F, -2.9F, -4.0F, 2.5F, 2.0F, 10.5F)
-			.texOffs(4, 62).addBox(-0.5F, -4.85F, -1.9F, 1.0F, 2.5F, 1.0F)
-			.texOffs(32, 62).addBox(-6.0F, -2.3F, -2.1F, 12.0F, 1.0F, 1.0F)
+			.texOffs(16, 62).addBox(-0.5F, -4.85F, -1.9F, 1.0F, 2.5F, 1.0F)
+			.texOffs(34, 62).addBox(-6.0F, -2.3F, -2.1F, 12.0F, 1.0F, 1.0F)
 			.texOffs(12, 35).addBox(-6.6F, -1.9F, -2.1F, 1.0F, 10.0F, 1.0F)
 			.texOffs(16, 35).addBox(5.6F, -1.9F, -2.1F, 1.0F, 10.0F, 1.0F)
 			.texOffs(106, 66).addBox(-6.6F, 7.6F, -2.1F, 4.0F, 1.0F, 1.0F)
 			.texOffs(116, 66).addBox(2.7F, 7.6F, -2.1F, 4.0F, 1.0F, 1.0F)
-			.texOffs(8, 62).addBox(-0.5F, -4.85F, 3.1F, 1.0F, 2.5F, 1.0F)
-			.texOffs(58, 62).addBox(-6.0F, -2.3F, 2.9F, 12.0F, 1.0F, 1.0F)
+			.texOffs(20, 62).addBox(-0.5F, -4.85F, 3.1F, 1.0F, 2.5F, 1.0F)
+			.texOffs(60, 62).addBox(-6.0F, -2.3F, 2.9F, 12.0F, 1.0F, 1.0F)
 			.texOffs(20, 35).addBox(-6.6F, -1.9F, 2.9F, 1.0F, 10.0F, 1.0F)
 			.texOffs(24, 35).addBox(5.6F, -1.9F, 2.9F, 1.0F, 10.0F, 1.0F)
 			.texOffs(0, 68).addBox(-6.6F, 7.6F, 2.9F, 4.0F, 1.0F, 1.0F)
 			.texOffs(10, 68).addBox(2.7F, 7.6F, 2.9F, 4.0F, 1.0F, 1.0F)
 			.texOffs(41, 22).addBox(-1.0F, -0.15F, 5.0F, 2.0F, 2.0F, 8.5F)
-			.texOffs(12, 62).addBox(-0.5F, -2.1F, 6.6F, 1.0F, 2.5F, 1.0F)
+			.texOffs(24, 62).addBox(-0.5F, -2.1F, 6.6F, 1.0F, 2.5F, 1.0F)
 			.texOffs(24, 66).addBox(-5.25F, 0.45F, 6.4F, 10.5F, 1.0F, 1.0F)
 			.texOffs(98, 46).addBox(-5.72F, 0.85F, 6.4F, 1.0F, 8.0F, 1.0F)
 			.texOffs(102, 46).addBox(4.72F, 0.85F, 6.4F, 1.0F, 8.0F, 1.0F)
 			.texOffs(56, 68).addBox(-5.72F, 8.7F, 6.4F, 3.5F, 1.0F, 1.0F)
 			.texOffs(65, 68).addBox(2.34F, 8.7F, 6.4F, 3.5F, 1.0F, 1.0F)
-			.texOffs(16, 62).addBox(-0.5F, -2.1F, 10.6F, 1.0F, 2.5F, 1.0F)
+			.texOffs(28, 62).addBox(-0.5F, -2.1F, 10.6F, 1.0F, 2.5F, 1.0F)
 			.texOffs(47, 66).addBox(-5.25F, 0.45F, 10.4F, 10.5F, 1.0F, 1.0F)
 			.texOffs(106, 46).addBox(-5.72F, 0.85F, 10.4F, 1.0F, 8.0F, 1.0F)
 			.texOffs(110, 46).addBox(4.72F, 0.85F, 10.4F, 1.0F, 8.0F, 1.0F)
@@ -134,8 +135,8 @@ public final class MammothBonesLayer {
 			.texOffs(49, 0).addBox(-4.0F, -6.0F, -8.5F, 8.0F, 9.0F, 8.5F)
 			.texOffs(28, 35).addBox(-3.25F, -9.1F, -7.6F, 6.5F, 3.0F, 7.0F)
 			.texOffs(0, 55).addBox(-2.25F, -10.05F, -6.6F, 4.5F, 1.5F, 5.0F)
-			.texOffs(20, 62).addBox(-5.0F, -2.4F, -7.4F, 1.0F, 1.5F, 1.5F)
-			.texOffs(25, 62).addBox(4.0F, -2.4F, -7.4F, 1.0F, 1.5F, 1.5F),
+			.texOffs(97, 55).addBox(-5.05F, -2.9F, -7.9F, 1.0F, 2.5F, 2.5F)
+			.texOffs(104, 55).addBox(4.05F, -2.9F, -7.9F, 1.0F, 2.5F, 2.5F),
 			PartPose.offsetAndRotation(0.0F, -2.5F, -4.0F, 0.06F, 0.0F, 0.0F));
 	}
 
@@ -259,7 +260,7 @@ public final class MammothBonesLayer {
 	private static PartDefinition tail1(PartDefinition parent) {
 		return parent.addOrReplaceChild("tail1", CubeListBuilder.create()
 			.texOffs(91, 55).addBox(-0.5F, 1.25F, -1.0F, 1.0F, 3.5F, 2.0F)
-			.texOffs(30, 62).addBox(-0.25F, -0.35F, -0.4F, 0.5F, 2.5F, 0.5F),
+			.texOffs(32, 62).addBox(-0.25F, -0.35F, -0.4F, 0.5F, 2.5F, 0.5F),
 			PartPose.offsetAndRotation(0.0F, 3.0F, 14.5F, 0.12F, 0.0F, 0.0F));
 	}
 

@@ -1,0 +1,148 @@
+{
+  "textures": {
+    "0": "lostworld:block/steel_orange",
+    "1": "lostworld:block/steel",
+    "2": "minecraft:block/copper_block",
+    "3": "lostworld:block/rime_lamp",
+    "4": "minecraft:block/light_blue_stained_glass",
+    "particle": "lostworld:block/steel"
+  },
+  "elements": [
+    {
+      "from": [
+        0.533,
+        5.333,
+        13.333
+      ],
+      "to": [
+        15.467,
+        20.267,
+        16.533
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            14.93,
+            14.93
+          ],
+          "texture": "#4"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            14.93,
+            14.93
+          ],
+          "texture": "#4"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            3.2,
+            14.93
+          ],
+          "texture": "#4"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            3.2,
+            14.93
+          ],
+          "texture": "#4"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            14.93,
+            3.2
+          ],
+          "texture": "#4"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            14.93,
+            3.2
+          ],
+          "texture": "#4"
+        }
+      }
+    },
+    {
+      "from": [
+        2.667,
+        7.467,
+        16.533
+      ],
+      "to": [
+        13.333,
+        18.133,
+        18.88
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            10.67,
+            10.67
+          ],
+          "texture": "#4"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            10.67,
+            10.67
+          ],
+          "texture": "#4"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            2.35,
+            10.67
+          ],
+          "texture": "#4"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            2.35,
+            10.67
+          ],
+          "texture": "#4"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            10.67,
+            2.35
+          ],
+          "texture": "#4"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            10.67,
+            2.35
+          ],
+          "texture": "#4"
+        }
+      }
+    }
+  ]
+}

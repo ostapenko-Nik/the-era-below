@@ -1,5 +1,24 @@
 # Changelog
 
+## 2.1.0 - 2026-12-30
+
+### Added: Expedition
+- **The polar station.** The huts on the glacier have a notice board now. Bring what it asks for and the first hut grows into a station in four stages: each time a house builds itself and somebody moves in. Hunter, biologist, cartographer and mechanic give out errands and pay in marks; marks buy maps, eggs, gear and machines. The station belongs to all players of a world.
+- **Cable ways.** Two pylons and a spool make a line of up to 160 blocks, across a chasm or straight up as a lift. The cabin holds four.
+- **Bathyscaphe.** Two people sit dry behind the glass, side by side, over a panel whose dials show the true depth, hull and speed. The Abyss does not crush it, a lamp lights the way, and blows hit the hull instead of the crew.
+- **Trophies you want to keep.** On a wall a trophy is the head of the beast, on the floor a small figurine on a plinth that you can turn. Both have a voice: use them, or wire them to redstone. In the bag and in the hand they look like what they are. The five lords leave trophies too.
+- Three journal pages, five advancements.
+
+### Changed
+- **Eyes.** Every animal has new ones: lids and a brow, an iris in its own colour, a slit pupil for hunters and a round or lying one for the rest.
+- **Camps** are no longer all the same: one large tent, two small ones, an awning, a log cabin, a lookout on posts, and by the hushed sea an overturned boat; each in its own colours and with other things lying about. Camps that already exist stay as they are.
+- The chart of the hushed sea is held open in the hands like the cavern map, and a blank one draws itself when you take it in hand down there.
+- The lock with the five levers in the drowned city says how many of them stand right, and the unlit stone eyes are clearly shut.
+
+### Fixed
+- Flowing water spread out in the air as a flat sheet: it lay on the invisible lights of the cavern.
+- Giant trees on slopes no longer stand on nothing on the low side (in newly explored land).
+
 ## 2.0.0 - 2026-12-30
 
 ### Added: Heart of the Glacier

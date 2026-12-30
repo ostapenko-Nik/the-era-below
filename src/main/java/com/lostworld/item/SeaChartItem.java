@@ -58,6 +58,17 @@ public class SeaChartItem extends CavernMapItem {
 		return chart;
 	}
 
+	/** A blank chart taken in hand on the water draws itself. */
+	@Override
+	public void inventoryTick(ItemStack stack, net.minecraft.world.level.Level level, net.minecraft.world.entity.Entity entity, int slot, boolean selected) {
+		super.inventoryTick(stack, level, entity, slot, selected);
+		if (level instanceof ServerLevel server && entity instanceof Player player && !stack.has(DataComponents.MAP_ID) && entity.tickCount % 10 == 0
+			&& (selected || player.getOffhandItem() == stack) && server.getChunkSource().getGenerator() instanceof SeaGenerator sea) {
+			draw(server, sea.shape(), player.getBlockX(), player.getBlockZ(), stack);
+			level.playSound(null, player.blockPosition(), net.minecraft.sounds.SoundEvents.UI_CARTOGRAPHY_TABLE_TAKE_RESULT, net.minecraft.sounds.SoundSource.PLAYERS, 1, 1);
+		}
+	}
+
 	@Override
 	protected void refresh(ServerLevel level, ItemStack stack) {
 	}

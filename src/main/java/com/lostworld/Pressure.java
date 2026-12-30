@@ -26,7 +26,7 @@ public final class Pressure {
 
 	/** 0 where nothing presses, 1 at the bottom of the Abyss. */
 	public static float at(Player player) {
-		if (player.level().dimension() != LostWorld.SEA_LEVEL || !player.isUnderWater() || !player.level().getBiome(player.blockPosition()).is(LostWorld.ABYSS)) {
+		if (player.level().dimension() != LostWorld.SEA_LEVEL || player.getVehicle() instanceof com.lostworld.entity.Bathyscaphe || !player.isUnderWater() || !player.level().getBiome(player.blockPosition()).is(LostWorld.ABYSS)) {
 			return 0;
 		}
 		return (float) Math.clamp((SeaShape.LEVEL - player.getEyeY() - BEGINS) / (WORST - BEGINS), 0.0, 1.0);

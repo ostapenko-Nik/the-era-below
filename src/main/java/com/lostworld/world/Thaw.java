@@ -111,7 +111,7 @@ final class Thaw {
 		return (int) Math.floor(v);
 	}
 
-	private static boolean frozen(BlockState state) {
+	static boolean frozen(BlockState state) {
 		return state.is(LostWorld.ANCIENT_ICE) || state.is(LostWorld.SUNLIT_ICE) || state.is(LostWorld.SUNBEAM_ICE) || state.is(LostWorld.CLEAR_ICE) || state.is(BlockTags.ICE) || state.is(Blocks.SNOW) || state.is(Blocks.SNOW_BLOCK)
 			|| state.is(Blocks.POWDER_SNOW) || state.is(Blocks.LIGHT_BLUE_CONCRETE_POWDER) || state.is(Blocks.CALCITE) || state.is(Blocks.LIGHT);
 	}

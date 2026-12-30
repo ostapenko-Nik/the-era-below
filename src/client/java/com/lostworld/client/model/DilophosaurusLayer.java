@@ -1,6 +1,7 @@
 package com.lostworld.client.model;
 
 import net.minecraft.client.model.geom.PartPose;
+import net.minecraft.client.model.geom.builders.CubeDeformation;
 import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
@@ -46,11 +47,11 @@ public final class DilophosaurusLayer {
 			.texOffs(64, 20).addBox(-3.5F, -8.53F, -14.0F, 7.0F, 10.0F, 8.0F)
 			.texOffs(0, 0).addBox(-4.25F, -8.75F, -6.0F, 8.5F, 11.5F, 8.0F)
 			.texOffs(33, 20).addBox(-3.75F, -8.381F, 2.0F, 7.5F, 10.0F, 8.0F)
-			.texOffs(45, 103).addBox(-1.25F, -9.367F, -12.8F, 2.5F, 2.0F, 4.5F)
-			.texOffs(113, 94).addBox(-1.5F, -10.04F, -8.48F, 3.0F, 2.5F, 4.5F)
-			.texOffs(0, 103).addBox(-1.5F, -10.1F, -4.16F, 3.0F, 2.5F, 4.5F)
-			.texOffs(15, 103).addBox(-1.5F, -10.036F, 0.16F, 3.0F, 2.5F, 4.5F)
-			.texOffs(59, 103).addBox(-1.25F, -9.168F, 4.48F, 2.5F, 2.0F, 4.5F),
+			.texOffs(67, 103).addBox(-1.25F, -9.367F, -12.8F, 2.5F, 2.0F, 4.5F)
+			.texOffs(7, 103).addBox(-1.5F, -10.04F, -8.48F, 3.0F, 2.5F, 4.5F)
+			.texOffs(22, 103).addBox(-1.5F, -10.1F, -4.16F, 3.0F, 2.5F, 4.5F)
+			.texOffs(37, 103).addBox(-1.5F, -10.036F, 0.16F, 3.0F, 2.5F, 4.5F)
+			.texOffs(81, 103).addBox(-1.25F, -9.168F, 4.48F, 2.5F, 2.0F, 4.5F),
 			PartPose.offsetAndRotation(0.0F, -2.387F, 0.0F, -0.06F, 0.0F, 0.0F));
 	}
 
@@ -71,53 +72,57 @@ public final class DilophosaurusLayer {
 			.texOffs(20, 69).addBox(-2.75F, -4.77F, -3.85F, 5.5F, 4.5F, 7.0F)
 			.texOffs(68, 69).addBox(-2.25F, -5.55F, -3.5F, 4.5F, 5.5F, 6.0F)
 			.texOffs(31, 55).addBox(-2.0F, -4.175F, -13.0F, 4.0F, 4.0F, 9.5F)
-			.texOffs(93, 82).addBox(-1.5F, -0.2F, -12.6F, 3.0F, 1.5F, 7.5F)
-			.texOffs(85, 110).addBox(1.6F, -3.295F, -12.3F, 0.5F, 1.0F, 1.0F)
-			.texOffs(88, 110).addBox(-2.1F, -3.295F, -12.3F, 0.5F, 1.0F, 1.0F)
-			.texOffs(75, 110).addBox(-3.0F, -4.368F, -3.08F, 1.0F, 1.5F, 1.5F)
-			.texOffs(80, 110).addBox(2.0F, -4.368F, -3.08F, 1.0F, 1.5F, 1.5F)
-			.texOffs(85, 103).addBox(1.188F, -5.488F, -3.92F, 1.5F, 1.5F, 3.5F)
-			.texOffs(95, 103).addBox(-2.688F, -5.488F, -3.92F, 1.5F, 1.5F, 3.5F)
+			.texOffs(0, 94).addBox(-1.5F, -0.2F, -12.6F, 3.0F, 1.5F, 7.5F)
+			.texOffs(8, 116).addBox(1.6F, -3.295F, -12.3F, 0.5F, 1.0F, 1.0F)
+			.texOffs(11, 116).addBox(-2.1F, -3.295F, -12.3F, 0.5F, 1.0F, 1.0F)
+			.texOffs(21, 82).addBox(-3.55F, -6.618F, -5.33F, 2.0F, 6.0F, 6.0F, new CubeDeformation(-0.5F, -2.05F, -2.05F))
+			.texOffs(37, 82).addBox(1.55F, -6.618F, -5.33F, 2.0F, 6.0F, 6.0F, new CubeDeformation(-0.5F, -2.05F, -2.05F))
+			.texOffs(0, 111).addBox(1.188F, -5.488F, -3.92F, 1.5F, 1.5F, 3.5F)
+			.texOffs(10, 111).addBox(-2.688F, -5.488F, -3.92F, 1.5F, 1.5F, 3.5F)
 			.texOffs(94, 20).addBox(-1.95F, -7.6F, -11.0F, 0.5F, 4.0F, 13.0F)
 			.texOffs(89, 69).addBox(-2.05F, -9.0F, -9.5F, 0.5F, 2.0F, 10.0F)
-			.texOffs(60, 94).addBox(-2.15F, -10.15F, -7.4F, 0.5F, 1.5F, 6.0F)
+			.texOffs(81, 94).addBox(-2.15F, -10.15F, -7.4F, 0.5F, 1.5F, 6.0F)
 			.texOffs(0, 38).addBox(1.45F, -7.6F, -11.0F, 0.5F, 4.0F, 13.0F)
 			.texOffs(0, 82).addBox(1.55F, -9.0F, -9.5F, 0.5F, 2.0F, 10.0F)
-			.texOffs(73, 94).addBox(1.65F, -10.15F, -7.4F, 0.5F, 1.5F, 6.0F),
+			.texOffs(94, 94).addBox(1.65F, -10.15F, -7.4F, 0.5F, 1.5F, 6.0F)
+			.texOffs(95, 103).addBox(-2.89F, -5.118F, -3.83F, 1.0F, 3.0F, 3.0F, new CubeDeformation(0.0F, -0.15F, -0.15F))
+			.texOffs(51, 111).addBox(-3.35F, -5.278F, -3.83F, 1.0F, 1.0F, 3.0F, new CubeDeformation(0.0F, -0.19F, 0.05F))
+			.texOffs(103, 103).addBox(1.89F, -5.118F, -3.83F, 1.0F, 3.0F, 3.0F, new CubeDeformation(0.0F, -0.15F, -0.15F))
+			.texOffs(59, 111).addBox(2.35F, -5.278F, -3.83F, 1.0F, 1.0F, 3.0F, new CubeDeformation(0.0F, -0.19F, 0.05F)),
 			PartPose.offsetAndRotation(0.0F, -5.0F, 0.0F, -0.5F, 0.0F, 0.0F));
 	}
 
 	private static PartDefinition head_mouth(PartDefinition parent) {
 		return parent.addOrReplaceChild("head_mouth", CubeListBuilder.create()
-			.texOffs(0, 94).addBox(-1.25F, -0.425F, -11.9F, 2.5F, 0.5F, 8.0F)
-			.texOffs(105, 103).addBox(-1.25F, -0.3F, -3.5F, 2.5F, 0.5F, 3.0F)
-			.texOffs(91, 110).addBox(1.45F, -0.575F, -11.6F, 0.5F, 1.5F, 0.5F)
-			.texOffs(93, 110).addBox(-1.95F, -0.575F, -11.6F, 0.5F, 1.5F, 0.5F)
-			.texOffs(95, 110).addBox(1.45F, -0.575F, -9.143F, 0.5F, 1.5F, 0.5F)
-			.texOffs(97, 110).addBox(-1.95F, -0.575F, -9.143F, 0.5F, 1.5F, 0.5F)
-			.texOffs(99, 110).addBox(1.45F, -0.575F, -6.687F, 0.5F, 1.5F, 0.5F)
-			.texOffs(101, 110).addBox(-1.95F, -0.575F, -6.687F, 0.5F, 1.5F, 0.5F),
+			.texOffs(21, 94).addBox(-1.25F, -0.425F, -11.9F, 2.5F, 0.5F, 8.0F)
+			.texOffs(20, 111).addBox(-1.25F, -0.3F, -3.5F, 2.5F, 0.5F, 3.0F)
+			.texOffs(14, 116).addBox(1.45F, -0.575F, -11.6F, 0.5F, 1.5F, 0.5F)
+			.texOffs(16, 116).addBox(-1.95F, -0.575F, -11.6F, 0.5F, 1.5F, 0.5F)
+			.texOffs(18, 116).addBox(1.45F, -0.575F, -9.143F, 0.5F, 1.5F, 0.5F)
+			.texOffs(20, 116).addBox(-1.95F, -0.575F, -9.143F, 0.5F, 1.5F, 0.5F)
+			.texOffs(22, 116).addBox(1.45F, -0.575F, -6.687F, 0.5F, 1.5F, 0.5F)
+			.texOffs(24, 116).addBox(-1.95F, -0.575F, -6.687F, 0.5F, 1.5F, 0.5F),
 			PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
 	}
 
 	private static PartDefinition jaw(PartDefinition parent) {
 		return parent.addOrReplaceChild("jaw", CubeListBuilder.create()
 			.texOffs(0, 55).addBox(-1.75F, 0.568F, -13.4F, 3.5F, 1.5F, 12.0F)
-			.texOffs(42, 94).addBox(-1.25F, -0.65F, -13.0F, 2.5F, 1.0F, 6.5F),
+			.texOffs(63, 94).addBox(-1.25F, -0.65F, -13.0F, 2.5F, 1.0F, 6.5F),
 			PartPose.offsetAndRotation(0.0F, 0.2F, 1.0F, 0.14F, 0.0F, 0.0F));
 	}
 
 	private static PartDefinition jaw_mouth(PartDefinition parent) {
 		return parent.addOrReplaceChild("jaw_mouth", CubeListBuilder.create()
-			.texOffs(21, 94).addBox(-1.25F, 0.318F, -12.9F, 2.5F, 0.5F, 8.0F)
-			.texOffs(116, 103).addBox(-1.25F, 0.318F, -4.5F, 2.5F, 0.5F, 3.0F)
-			.texOffs(86, 94).addBox(-1.5F, -3.502F, -3.312F, 3.0F, 4.5F, 3.5F)
-			.texOffs(30, 103).addBox(-1.0F, -0.332F, -8.308F, 2.0F, 1.0F, 5.5F)
-			.texOffs(0, 110).addBox(-0.75F, 0.018F, -11.256F, 1.5F, 0.5F, 3.0F)
-			.texOffs(103, 110).addBox(0.85F, -0.121F, -11.372F, 0.5F, 1.0F, 0.5F)
-			.texOffs(105, 110).addBox(-1.35F, -0.121F, -11.372F, 0.5F, 1.0F, 0.5F)
-			.texOffs(107, 110).addBox(0.85F, -0.252F, -8.915F, 0.5F, 1.0F, 0.5F)
-			.texOffs(109, 110).addBox(-1.35F, -0.252F, -8.915F, 0.5F, 1.0F, 0.5F),
+			.texOffs(42, 94).addBox(-1.25F, 0.318F, -12.9F, 2.5F, 0.5F, 8.0F)
+			.texOffs(31, 111).addBox(-1.25F, 0.318F, -4.5F, 2.5F, 0.5F, 3.0F)
+			.texOffs(107, 94).addBox(-1.5F, -3.502F, -3.312F, 3.0F, 4.5F, 3.5F)
+			.texOffs(52, 103).addBox(-1.0F, -0.332F, -8.308F, 2.0F, 1.0F, 5.5F)
+			.texOffs(42, 111).addBox(-0.75F, 0.018F, -11.256F, 1.5F, 0.5F, 3.0F)
+			.texOffs(26, 116).addBox(0.85F, -0.121F, -11.372F, 0.5F, 1.0F, 0.5F)
+			.texOffs(28, 116).addBox(-1.35F, -0.121F, -11.372F, 0.5F, 1.0F, 0.5F)
+			.texOffs(30, 116).addBox(0.85F, -0.252F, -8.915F, 0.5F, 1.0F, 0.5F)
+			.texOffs(32, 116).addBox(-1.35F, -0.252F, -8.915F, 0.5F, 1.0F, 0.5F),
 			PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
 	}
 
@@ -153,16 +158,16 @@ public final class DilophosaurusLayer {
 
 	private static PartDefinition arm_r1(PartDefinition parent) {
 		return parent.addOrReplaceChild("arm_r1", CubeListBuilder.create()
-			.texOffs(99, 94).addBox(-0.75F, -1.0F, -1.0F, 1.5F, 6.0F, 2.0F),
+			.texOffs(120, 94).addBox(-0.75F, -1.0F, -1.0F, 1.5F, 6.0F, 2.0F),
 			PartPose.offsetAndRotation(-3.2F, -2.13F, -11.0F, 0.5F, 0.0F, 0.0F));
 	}
 
 	private static PartDefinition arm_r2(PartDefinition parent) {
 		return parent.addOrReplaceChild("arm_r2", CubeListBuilder.create()
-			.texOffs(73, 103).addBox(-0.75F, 0.0F, -0.75F, 1.5F, 4.0F, 1.5F)
-			.texOffs(51, 110).addBox(-1.13F, 3.75F, -0.6F, 1.0F, 2.5F, 1.0F)
-			.texOffs(55, 110).addBox(-0.5F, 3.75F, -0.6F, 1.0F, 2.5F, 1.0F)
-			.texOffs(59, 110).addBox(0.13F, 3.75F, -0.6F, 1.0F, 2.5F, 1.0F),
+			.texOffs(111, 103).addBox(-0.75F, 0.0F, -0.75F, 1.5F, 4.0F, 1.5F)
+			.texOffs(109, 111).addBox(-1.13F, 3.75F, -0.6F, 1.0F, 2.5F, 1.0F)
+			.texOffs(113, 111).addBox(-0.5F, 3.75F, -0.6F, 1.0F, 2.5F, 1.0F)
+			.texOffs(117, 111).addBox(0.13F, 3.75F, -0.6F, 1.0F, 2.5F, 1.0F),
 			PartPose.offsetAndRotation(0.0F, 5.0F, 0.0F, -1.25F, 0.0F, 0.0F));
 	}
 
@@ -181,31 +186,31 @@ public final class DilophosaurusLayer {
 
 	private static PartDefinition leg_r3(PartDefinition parent) {
 		return parent.addOrReplaceChild("leg_r3", CubeListBuilder.create()
-			.texOffs(21, 82).addBox(-1.5F, -0.5F, -1.5F, 3.0F, 7.5F, 3.0F),
+			.texOffs(53, 82).addBox(-1.5F, -0.5F, -1.5F, 3.0F, 7.5F, 3.0F),
 			PartPose.offsetAndRotation(0.0F, 10.5F, 0.0F, -0.86F, 0.0F, 0.0F));
 	}
 
 	private static PartDefinition leg_r4(PartDefinition parent) {
 		return parent.addOrReplaceChild("leg_r4", CubeListBuilder.create()
-			.texOffs(45, 82).addBox(-2.5F, -0.05F, -4.8F, 5.0F, 2.0F, 7.0F)
-			.texOffs(9, 110).addBox(-2.22F, 0.35F, -7.3F, 1.0F, 1.5F, 2.5F)
-			.texOffs(16, 110).addBox(-0.5F, 0.35F, -7.3F, 1.0F, 1.5F, 2.5F)
-			.texOffs(23, 110).addBox(1.22F, 0.35F, -7.3F, 1.0F, 1.5F, 2.5F),
+			.texOffs(77, 82).addBox(-2.5F, -0.05F, -4.8F, 5.0F, 2.0F, 7.0F)
+			.texOffs(67, 111).addBox(-2.22F, 0.35F, -7.3F, 1.0F, 1.5F, 2.5F)
+			.texOffs(74, 111).addBox(-0.5F, 0.35F, -7.3F, 1.0F, 1.5F, 2.5F)
+			.texOffs(81, 111).addBox(1.22F, 0.35F, -7.3F, 1.0F, 1.5F, 2.5F),
 			PartPose.offsetAndRotation(0.0F, 7.0F, 0.0F, 0.34F, 0.0F, 0.0F));
 	}
 
 	private static PartDefinition arm_l1(PartDefinition parent) {
 		return parent.addOrReplaceChild("arm_l1", CubeListBuilder.create()
-			.texOffs(106, 94).addBox(-0.75F, -1.0F, -1.0F, 1.5F, 6.0F, 2.0F),
+			.texOffs(0, 103).addBox(-0.75F, -1.0F, -1.0F, 1.5F, 6.0F, 2.0F),
 			PartPose.offsetAndRotation(3.2F, -2.13F, -11.0F, 0.5F, 0.0F, 0.0F));
 	}
 
 	private static PartDefinition arm_l2(PartDefinition parent) {
 		return parent.addOrReplaceChild("arm_l2", CubeListBuilder.create()
-			.texOffs(79, 103).addBox(-0.75F, 0.0F, -0.75F, 1.5F, 4.0F, 1.5F)
-			.texOffs(63, 110).addBox(-1.13F, 3.75F, -0.6F, 1.0F, 2.5F, 1.0F)
-			.texOffs(67, 110).addBox(-0.5F, 3.75F, -0.6F, 1.0F, 2.5F, 1.0F)
-			.texOffs(71, 110).addBox(0.13F, 3.75F, -0.6F, 1.0F, 2.5F, 1.0F),
+			.texOffs(117, 103).addBox(-0.75F, 0.0F, -0.75F, 1.5F, 4.0F, 1.5F)
+			.texOffs(121, 111).addBox(-1.13F, 3.75F, -0.6F, 1.0F, 2.5F, 1.0F)
+			.texOffs(0, 116).addBox(-0.5F, 3.75F, -0.6F, 1.0F, 2.5F, 1.0F)
+			.texOffs(4, 116).addBox(0.13F, 3.75F, -0.6F, 1.0F, 2.5F, 1.0F),
 			PartPose.offsetAndRotation(0.0F, 5.0F, 0.0F, -1.25F, 0.0F, 0.0F));
 	}
 
@@ -224,16 +229,16 @@ public final class DilophosaurusLayer {
 
 	private static PartDefinition leg_l3(PartDefinition parent) {
 		return parent.addOrReplaceChild("leg_l3", CubeListBuilder.create()
-			.texOffs(33, 82).addBox(-1.5F, -0.5F, -1.5F, 3.0F, 7.5F, 3.0F),
+			.texOffs(65, 82).addBox(-1.5F, -0.5F, -1.5F, 3.0F, 7.5F, 3.0F),
 			PartPose.offsetAndRotation(0.0F, 10.5F, 0.0F, -0.86F, 0.0F, 0.0F));
 	}
 
 	private static PartDefinition leg_l4(PartDefinition parent) {
 		return parent.addOrReplaceChild("leg_l4", CubeListBuilder.create()
-			.texOffs(69, 82).addBox(-2.5F, -0.05F, -4.8F, 5.0F, 2.0F, 7.0F)
-			.texOffs(30, 110).addBox(-2.22F, 0.35F, -7.3F, 1.0F, 1.5F, 2.5F)
-			.texOffs(37, 110).addBox(-0.5F, 0.35F, -7.3F, 1.0F, 1.5F, 2.5F)
-			.texOffs(44, 110).addBox(1.22F, 0.35F, -7.3F, 1.0F, 1.5F, 2.5F),
+			.texOffs(101, 82).addBox(-2.5F, -0.05F, -4.8F, 5.0F, 2.0F, 7.0F)
+			.texOffs(88, 111).addBox(-2.22F, 0.35F, -7.3F, 1.0F, 1.5F, 2.5F)
+			.texOffs(95, 111).addBox(-0.5F, 0.35F, -7.3F, 1.0F, 1.5F, 2.5F)
+			.texOffs(102, 111).addBox(1.22F, 0.35F, -7.3F, 1.0F, 1.5F, 2.5F),
 			PartPose.offsetAndRotation(0.0F, 7.0F, 0.0F, 0.34F, 0.0F, 0.0F));
 	}
 }

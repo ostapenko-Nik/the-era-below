@@ -43,6 +43,7 @@ public final class CavernBuilder {
 	private static final BlockState LIGHT = Blocks.LIGHT.defaultBlockState();
 	private static final BlockState STONE = Blocks.STONE.defaultBlockState();
 	private static final BlockState DEEPSLATE = Blocks.DEEPSLATE.defaultBlockState();
+	private static final int DEEPEST_ROOT = 22;
 	private static final BlockState WATER = Blocks.WATER.defaultBlockState();
 	private static final BlockState LAVA = Blocks.LAVA.defaultBlockState();
 	private static final BlockState PACKED_ICE = Blocks.PACKED_ICE.defaultBlockState();
@@ -1077,6 +1078,14 @@ public final class CavernBuilder {
 			double r = 1.9 - 0.9 * f + (i < 5 ? (5 - Math.max(i, 0)) * 0.16 : 0);
 			disc(x + leanX * f * f, y + i, z + leanZ * f * f, r, WOOD, false);
 		}
+		// On a slope the foot goes down to the ground on the low side too.
+		for (int i = -3; i <= 3; i++) {
+			for (int j = -3; j <= 3; j++) {
+				if (Noise.hypot(i, j) <= 2.7) {
+					root(x + i, y - 4, z + j);
+				}
+			}
+		}
 		int roots = 5 + random.nextInt(3);
 		for (int i = 0; i < roots; i++) {
 			double a = (i + random.nextDouble() * 0.6) / roots * Math.PI * 2;
@@ -1084,9 +1093,14 @@ public final class CavernBuilder {
 				double top = 5.5 - t * 1.05;
 				int rx = (int) Math.floor(x + 0.5 + Math.cos(a) * t);
 				int rz = (int) Math.floor(z + 0.5 + Math.sin(a) * t);
+				if (inside(rx, rz) && floorAt(rx, rz) < y - DEEPEST_ROOT) {
+					// Nothing to hold on to out there.
+					break;
+				}
 				for (int k = -3; k <= top; k++) {
 					set(rx, y + k, rz, WOOD);
 				}
+				root(rx, y - 4, rz);
 			}
 		}
 		int branches = 4 + random.nextInt(3);
@@ -1103,6 +1117,16 @@ public final class CavernBuilder {
 			canopy(bx + Math.cos(a) * reach, y + start + reach * 0.55 + 1, bz + Math.sin(a) * reach, 3.6 + random.nextDouble() * 1.8, random);
 		}
 		canopy(x + 0.5 + leanX, y + height + 1, z + 0.5 + leanZ, 5.5, random);
+	}
+
+	/** Wood from here down to the ground, if that is not too far. */
+	private void root(int x, int y, int z) {
+		if (inside(x, z)) {
+			int floor = floorAt(x, z);
+			for (int k = y; k > floor && k > y - DEEPEST_ROOT; k--) {
+				set(x, k, z, WOOD);
+			}
+		}
 	}
 
 	private void disc(double cx, double y, double cz, double r, BlockState state, boolean onlyEmpty) {

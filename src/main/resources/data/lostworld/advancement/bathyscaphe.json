@@ -1,0 +1,20 @@
+{
+  "parent": "lostworld:station",
+  "display": {
+    "icon": {
+      "id": "lostworld:bathyscaphe"
+    },
+    "title": {
+      "translate": "advancement.lostworld.bathyscaphe"
+    },
+    "description": {
+      "translate": "advancement.lostworld.bathyscaphe.text"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

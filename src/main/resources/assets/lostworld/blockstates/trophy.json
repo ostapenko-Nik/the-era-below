@@ -1,18 +1,33 @@
 {
   "variants": {
-    "facing=north": {
+    "facing=north,standing=false": {
       "model": "lostworld:block/trophy"
     },
-    "facing=east": {
+    "facing=east,standing=false": {
       "model": "lostworld:block/trophy",
       "y": 90
     },
-    "facing=south": {
+    "facing=south,standing=false": {
       "model": "lostworld:block/trophy",
       "y": 180
     },
-    "facing=west": {
+    "facing=west,standing=false": {
       "model": "lostworld:block/trophy",
+      "y": 270
+    },
+    "facing=north,standing=true": {
+      "model": "lostworld:block/trophy_stand"
+    },
+    "facing=east,standing=true": {
+      "model": "lostworld:block/trophy_stand",
+      "y": 90
+    },
+    "facing=south,standing=true": {
+      "model": "lostworld:block/trophy_stand",
+      "y": 180
+    },
+    "facing=west,standing=true": {
+      "model": "lostworld:block/trophy_stand",
       "y": 270
     }
   }

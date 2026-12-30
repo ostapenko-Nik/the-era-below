@@ -1,6 +1,7 @@
 package com.lostworld.client.model;
 
 import net.minecraft.client.model.geom.PartPose;
+import net.minecraft.client.model.geom.builders.CubeDeformation;
 import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
@@ -63,16 +64,20 @@ public final class PteranodonLayer {
 			.texOffs(82, 39).addBox(-1.25F, -2.4F, -9.4F, 2.5F, 3.0F, 6.0F)
 			.texOffs(98, 49).addBox(-0.75F, -1.4F, -15.0F, 1.5F, 2.0F, 6.0F)
 			.texOffs(0, 57).addBox(-0.5F, -0.5F, -20.0F, 1.0F, 1.0F, 5.5F)
-			.texOffs(77, 68).addBox(-2.1F, -2.4F, -2.4F, 1.0F, 1.5F, 1.5F)
-			.texOffs(82, 68).addBox(1.1F, -2.4F, -2.4F, 1.0F, 1.5F, 1.5F),
+			.texOffs(45, 15).addBox(-2.6F, -4.65F, -4.65F, 2.0F, 6.0F, 6.0F, new CubeDeformation(-0.5F, -2.05F, -2.05F))
+			.texOffs(61, 15).addBox(0.6F, -4.65F, -4.65F, 2.0F, 6.0F, 6.0F, new CubeDeformation(-0.5F, -2.05F, -2.05F))
+			.texOffs(84, 57).addBox(-1.94F, -3.15F, -3.15F, 1.0F, 3.0F, 3.0F, new CubeDeformation(0.0F, -0.15F, -0.15F))
+			.texOffs(69, 64).addBox(-2.26F, -3.31F, -3.15F, 1.0F, 1.0F, 3.0F, new CubeDeformation(0.0F, -0.19F, 0.05F))
+			.texOffs(92, 57).addBox(0.94F, -3.15F, -3.15F, 1.0F, 3.0F, 3.0F, new CubeDeformation(0.0F, -0.15F, -0.15F))
+			.texOffs(77, 64).addBox(1.26F, -3.31F, -3.15F, 1.0F, 1.0F, 3.0F, new CubeDeformation(0.0F, -0.19F, 0.05F)),
 			PartPose.offsetAndRotation(0.0F, -4.0F, 0.0F, -1.0F, 0.0F, 0.0F));
 	}
 
 	private static PartDefinition head_mouth(PartDefinition parent) {
 		return parent.addOrReplaceChild("head_mouth", CubeListBuilder.create()
-			.texOffs(29, 68).addBox(-0.25F, 0.25F, -17.5F, 0.5F, 0.5F, 2.5F)
+			.texOffs(59, 68).addBox(-0.25F, 0.25F, -17.5F, 0.5F, 0.5F, 2.5F)
 			.texOffs(36, 57).addBox(-0.25F, 0.35F, -15.0F, 0.5F, 0.5F, 5.5F)
-			.texOffs(36, 71).addBox(-0.25F, 0.35F, -9.4F, 0.5F, 0.5F, 0.5F)
+			.texOffs(73, 71).addBox(-0.25F, 0.35F, -9.4F, 0.5F, 0.5F, 0.5F)
 			.texOffs(48, 57).addBox(-0.5F, 0.35F, -9.0F, 1.0F, 0.5F, 5.0F)
 			.texOffs(61, 64).addBox(-0.5F, 0.55F, -4.0F, 1.0F, 0.5F, 3.0F),
 			PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
@@ -87,14 +92,14 @@ public final class PteranodonLayer {
 
 	private static PartDefinition jaw_mouth(PartDefinition parent) {
 		return parent.addOrReplaceChild("jaw_mouth", CubeListBuilder.create()
-			.texOffs(35, 68).addBox(-0.25F, -0.65F, -16.5F, 0.5F, 0.5F, 2.5F)
+			.texOffs(65, 68).addBox(-0.25F, -0.65F, -16.5F, 0.5F, 0.5F, 2.5F)
 			.texOffs(60, 57).addBox(-0.25F, -0.65F, -14.0F, 0.5F, 0.5F, 5.5F)
-			.texOffs(38, 71).addBox(-0.25F, -0.65F, -8.4F, 0.5F, 0.5F, 0.5F)
+			.texOffs(75, 71).addBox(-0.25F, -0.65F, -8.4F, 0.5F, 0.5F, 0.5F)
 			.texOffs(72, 57).addBox(-0.5F, -0.7F, -8.0F, 1.0F, 0.5F, 5.0F)
-			.texOffs(69, 64).addBox(-0.5F, -0.7F, -3.0F, 1.0F, 0.5F, 3.0F)
-			.texOffs(84, 57).addBox(-0.75F, -3.39F, -2.304F, 1.5F, 3.5F, 2.5F)
+			.texOffs(85, 64).addBox(-0.5F, -0.7F, -3.0F, 1.0F, 0.5F, 3.0F)
+			.texOffs(100, 57).addBox(-0.75F, -3.39F, -2.304F, 1.5F, 3.5F, 2.5F)
 			.texOffs(19, 39).addBox(-0.25F, -1.3F, -10.54F, 0.5F, 1.0F, 9.0F)
-			.texOffs(100, 57).addBox(-0.25F, -0.95F, -14.28F, 0.5F, 0.5F, 4.0F),
+			.texOffs(116, 57).addBox(-0.25F, -0.95F, -14.28F, 0.5F, 0.5F, 4.0F),
 			PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
 	}
 
@@ -125,17 +130,17 @@ public final class PteranodonLayer {
 
 	private static PartDefinition wing_r2(PartDefinition parent) {
 		return parent.addOrReplaceChild("wing_r2", CubeListBuilder.create()
-			.texOffs(0, 68).addBox(-13.0F, -0.95F, -0.75F, 13.0F, 1.5F, 1.5F)
-			.texOffs(45, 15).addBox(-13.0F, -0.25F, 0.6F, 13.0F, 0.5F, 10.5F)
-			.texOffs(41, 68).addBox(-11.65F, -0.25F, -3.0F, 0.5F, 0.5F, 2.5F)
-			.texOffs(47, 68).addBox(-12.35F, -0.25F, -3.0F, 0.5F, 0.5F, 2.5F)
-			.texOffs(53, 68).addBox(-13.05F, -0.25F, -3.0F, 0.5F, 0.5F, 2.5F),
+			.texOffs(30, 68).addBox(-13.0F, -0.95F, -0.75F, 13.0F, 1.5F, 1.5F)
+			.texOffs(77, 15).addBox(-13.0F, -0.25F, 0.6F, 13.0F, 0.5F, 10.5F)
+			.texOffs(71, 68).addBox(-11.65F, -0.25F, -3.0F, 0.5F, 0.5F, 2.5F)
+			.texOffs(77, 68).addBox(-12.35F, -0.25F, -3.0F, 0.5F, 0.5F, 2.5F)
+			.texOffs(83, 68).addBox(-13.05F, -0.25F, -3.0F, 0.5F, 0.5F, 2.5F),
 			PartPose.offsetAndRotation(-13.0F, 0.0F, 0.0F, 0.0F, -0.0F, 0.0F));
 	}
 
 	private static PartDefinition wing_r3(PartDefinition parent) {
 		return parent.addOrReplaceChild("wing_r3", CubeListBuilder.create()
-			.texOffs(0, 71).addBox(-17.0F, -0.7F, -0.5F, 17.0F, 1.0F, 1.0F)
+			.texOffs(37, 71).addBox(-17.0F, -0.7F, -0.5F, 17.0F, 1.0F, 1.0F)
 			.texOffs(0, 49).addBox(-17.0F, -0.25F, 0.6F, 17.0F, 0.5F, 7.5F),
 			PartPose.offsetAndRotation(-13.0F, 0.0F, 0.0F, 0.0F, 0.3F, 0.0F));
 	}
@@ -148,8 +153,8 @@ public final class PteranodonLayer {
 
 	private static PartDefinition leg_r2(PartDefinition parent) {
 		return parent.addOrReplaceChild("leg_r2", CubeListBuilder.create()
-			.texOffs(92, 57).addBox(-0.5F, 0.0F, -0.5F, 1.0F, 5.0F, 1.0F)
-			.texOffs(77, 64).addBox(-0.75F, 4.9F, -2.0F, 1.5F, 1.0F, 2.5F),
+			.texOffs(108, 57).addBox(-0.5F, 0.0F, -0.5F, 1.0F, 5.0F, 1.0F)
+			.texOffs(93, 64).addBox(-0.75F, 4.9F, -2.0F, 1.5F, 1.0F, 2.5F),
 			PartPose.offsetAndRotation(0.0F, 6.0F, 0.0F, 0.2F, 0.0F, 0.0F));
 	}
 
@@ -162,17 +167,17 @@ public final class PteranodonLayer {
 
 	private static PartDefinition wing_l2(PartDefinition parent) {
 		return parent.addOrReplaceChild("wing_l2", CubeListBuilder.create()
-			.texOffs(93, 64).addBox(0.0F, -0.95F, -0.75F, 13.5F, 1.5F, 1.5F)
+			.texOffs(0, 68).addBox(0.0F, -0.95F, -0.75F, 13.5F, 1.5F, 1.5F)
 			.texOffs(0, 28).addBox(0.0F, -0.25F, 0.6F, 13.0F, 0.5F, 10.5F)
-			.texOffs(59, 68).addBox(11.15F, -0.25F, -3.0F, 0.5F, 0.5F, 2.5F)
-			.texOffs(65, 68).addBox(11.85F, -0.25F, -3.0F, 0.5F, 0.5F, 2.5F)
-			.texOffs(71, 68).addBox(12.55F, -0.25F, -3.0F, 0.5F, 0.5F, 2.5F),
+			.texOffs(89, 68).addBox(11.15F, -0.25F, -3.0F, 0.5F, 0.5F, 2.5F)
+			.texOffs(95, 68).addBox(11.85F, -0.25F, -3.0F, 0.5F, 0.5F, 2.5F)
+			.texOffs(101, 68).addBox(12.55F, -0.25F, -3.0F, 0.5F, 0.5F, 2.5F),
 			PartPose.offsetAndRotation(13.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
 	}
 
 	private static PartDefinition wing_l3(PartDefinition parent) {
 		return parent.addOrReplaceChild("wing_l3", CubeListBuilder.create()
-			.texOffs(87, 68).addBox(0.0F, -0.7F, -0.5F, 17.5F, 1.0F, 1.0F)
+			.texOffs(0, 71).addBox(0.0F, -0.7F, -0.5F, 17.5F, 1.0F, 1.0F)
 			.texOffs(49, 49).addBox(0.0F, -0.25F, 0.6F, 17.0F, 0.5F, 7.5F),
 			PartPose.offsetAndRotation(13.0F, 0.0F, 0.0F, 0.0F, -0.3F, 0.0F));
 	}
@@ -185,8 +190,8 @@ public final class PteranodonLayer {
 
 	private static PartDefinition leg_l2(PartDefinition parent) {
 		return parent.addOrReplaceChild("leg_l2", CubeListBuilder.create()
-			.texOffs(96, 57).addBox(-0.5F, 0.0F, -0.5F, 1.0F, 5.0F, 1.0F)
-			.texOffs(85, 64).addBox(-0.75F, 4.9F, -2.0F, 1.5F, 1.0F, 2.5F),
+			.texOffs(112, 57).addBox(-0.5F, 0.0F, -0.5F, 1.0F, 5.0F, 1.0F)
+			.texOffs(101, 64).addBox(-0.75F, 4.9F, -2.0F, 1.5F, 1.0F, 2.5F),
 			PartPose.offsetAndRotation(0.0F, 6.0F, 0.0F, 0.2F, 0.0F, 0.0F));
 	}
 }

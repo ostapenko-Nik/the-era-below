@@ -1,7 +1,10 @@
 package com.lostworld.item;
 
+import java.util.List;
+
 import com.lostworld.LostWorld;
 
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -9,6 +12,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.block.Block;
 
 /** Something that belongs to one kind of animal, such as a skull: the species is a component and part of the name. */
@@ -47,6 +51,13 @@ public class SpeciesItem extends Item {
 		@Override
 		public Component getName(ItemStack stack) {
 			return name(this, stack);
+		}
+
+		@Override
+		public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
+			for (int i = 1; i < 3; i++) {
+				lines.add(Component.translatable(getDescriptionId() + ".hint" + i).withStyle(ChatFormatting.GRAY));
+			}
 		}
 	}
 }

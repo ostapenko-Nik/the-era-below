@@ -1,0 +1,29 @@
+{
+  "parent": "lostworld:root",
+  "display": {
+    "icon": {
+      "id": "lostworld:expedition_board"
+    },
+    "title": {
+      "translate": "advancement.lostworld.station"
+    },
+    "description": {
+      "translate": "advancement.lostworld.station.text"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "stage1": {
+      "trigger": "minecraft:impossible"
+    },
+    "stage2": {
+      "trigger": "minecraft:impossible"
+    },
+    "stage3": {
+      "trigger": "minecraft:impossible"
+    },
+    "stage4": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

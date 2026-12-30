@@ -21,6 +21,8 @@ public class Exhibit extends BlockEntity {
 	/** 0 small, 1 half as large as life, 2 full size. */
 	public int size = 1;
 	public ItemStack item = ItemStack.EMPTY;
+	/** When it was last heard, on the client. */
+	public long voice = -1000;
 
 	public Exhibit(BlockEntityType<?> type, BlockPos pos, BlockState state) {
 		super(type, pos, state);

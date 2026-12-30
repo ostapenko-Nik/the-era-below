@@ -344,6 +344,24 @@
             "fate.2"
           ]
         ]
+      },
+      {
+        "id": "station",
+        "icon": "lostworld:expedition_board",
+        "pages": [
+          [
+            "text",
+            "station.1"
+          ],
+          [
+            "recipe",
+            "lostworld:expedition_board"
+          ],
+          [
+            "text",
+            "station.2"
+          ]
+        ]
       }
     ]
   },
@@ -1376,6 +1394,38 @@
           [
             "recipe",
             "lostworld:depth_harpoon"
+          ]
+        ]
+      },
+      {
+        "id": "cable",
+        "icon": "lostworld:cable_pylon",
+        "pages": [
+          [
+            "text",
+            "cable.1"
+          ],
+          [
+            "recipe",
+            "lostworld:cable_pylon,lostworld:cable_spool"
+          ],
+          [
+            "text",
+            "cable.2"
+          ]
+        ]
+      },
+      {
+        "id": "bathyscaphe",
+        "icon": "lostworld:bathyscaphe",
+        "pages": [
+          [
+            "text",
+            "bathyscaphe.1"
+          ],
+          [
+            "text",
+            "bathyscaphe.2"
           ]
         ]
       }

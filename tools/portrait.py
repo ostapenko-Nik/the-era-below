@@ -33,12 +33,14 @@ def cloud(name, gape, head_only, bones=False):
         for i, b in enumerate(bs):
             u, v = offs[pname, i]
             (w, h, deep), p, q = b["s"], np.array(b["p"]), 7
-            for face, fx, fy, fw, fh, light in (("top", u + deep, v, w, deep, 1.0), ("bottom", u + deep + w, v, w, deep, 0.62), ("right", u, v + deep, deep, h, 0.8),
-                                                ("front", u + deep, v + deep, w, h, 0.92), ("left", u + deep + w, v + deep, deep, h, 0.8), ("back", u + 2 * deep + w, v + deep, w, h, 0.7)):
+            tw, th, td = d.sheet_size(b)
+            su, sv, sd = tw / w, th / h, td / deep
+            for face, fx, fy, fw, fh, light, ka, ke in (("top", u + td, v, w, deep, 1.0, su, sd), ("bottom", u + td + tw, v, w, deep, 0.62, su, sd), ("right", u, v + td, deep, h, 0.8, sd, sv),
+                                                ("front", u + td, v + td, w, h, 0.92, su, sv), ("left", u + td + tw, v + td, deep, h, 0.8, sd, sv), ("back", u + 2 * td + tw, v + td, w, h, 0.7, su, sv)):
                 A, B = np.meshgrid((np.arange(int(fw * q)) + 0.5) / q, (np.arange(int(fh * q)) + 0.5) / q)
                 a, e, z = A.ravel(), B.ravel(), np.zeros(A.size)
                 at = {"top": (a, z, deep - e), "bottom": (a, z + h, deep - e), "right": (z, e, deep - a), "front": (a, e, z), "left": (z + w, e, a), "back": (w - a, e, z + deep)}[face]
-                rgba = sheet[((fy + e) * d.RES).astype(int), ((fx + a) * d.RES).astype(int)]
+                rgba = sheet[((fy + e * ke) * d.RES).astype(int), ((fx + a * ka) * d.RES).astype(int)]
                 seen = rgba[:, 3] > 25
                 points.append(((np.stack(at, 1) + p) @ mats[pname][:3, :3].T + mats[pname][:3, 3])[seen])
                 colours.append(rgba[seen, :3] * light)

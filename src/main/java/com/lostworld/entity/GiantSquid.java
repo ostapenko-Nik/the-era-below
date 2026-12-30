@@ -113,6 +113,12 @@ public class GiantSquid extends SeaHunter {
 	}
 
 	private void seize(LivingEntity target) {
+		if (target.getVehicle() instanceof Bathyscaphe craft) {
+			// Iron does not give way so easily: it can only squeeze it.
+			craft.struck(26);
+			pause = 90;
+			return;
+		}
 		if (target.getVehicle() instanceof Boat boat) {
 			// The boat cracks like a nut.
 			boat.ejectPassengers();

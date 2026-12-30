@@ -41,6 +41,9 @@ public final class Naturalist {
 			Watch before = WATCHING.get(player.getUUID());
 			int looks = before != null && before.animal == seen.getId() ? before.looks + 1 : 1;
 			WATCHING.put(player.getUUID(), new Watch(seen.getId(), looks));
+			if (looks == LOOKS) {
+				com.lostworld.world.Station.watched(player, seen);
+			}
 			if (looks == LOOKS && award(player, "naturalist", BuiltInRegistries.ENTITY_TYPE.getKey(seen.getType()).getPath())) {
 				player.displayClientMessage(Component.translatable("entity.lostworld.studied", seen.getType().getDescription()), true);
 				player.playNotifySound(SoundEvents.BOOK_PAGE_TURN, player.getSoundSource(), 1, 1);

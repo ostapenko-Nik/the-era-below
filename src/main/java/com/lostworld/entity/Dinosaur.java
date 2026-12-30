@@ -418,7 +418,7 @@ public abstract class Dinosaur extends PathfinderMob implements PlayerRideableJu
 	@Override
 	protected void dropCustomDeathLoot(ServerLevel level, DamageSource source, boolean byPlayer) {
 		super.dropCustomDeathLoot(level, source, byPlayer);
-		if (alpha() && ownerId() == null) {
+		if (this instanceof Boss || alpha() && ownerId() == null) {
 			spawnAtLocation(com.lostworld.item.SpeciesItem.of(LostWorld.TROPHY, getType()));
 		}
 	}

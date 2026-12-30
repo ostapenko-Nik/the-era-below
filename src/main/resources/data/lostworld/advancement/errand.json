@@ -1,0 +1,20 @@
+{
+  "parent": "lostworld:station",
+  "display": {
+    "icon": {
+      "id": "lostworld:expedition_mark"
+    },
+    "title": {
+      "translate": "advancement.lostworld.errand"
+    },
+    "description": {
+      "translate": "advancement.lostworld.errand.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

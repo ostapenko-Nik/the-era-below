@@ -86,7 +86,7 @@ public final class Season extends SavedData {
 		return of(level).states.computeIfAbsent(key(cavern), k -> new State());
 	}
 
-	static Cavern cavern(ServerLevel level, double x, double z) {
+	public static Cavern cavern(ServerLevel level, double x, double z) {
 		return level.getChunkSource().getGenerator().getBiomeSource() instanceof CavernHost host && host.lostworld$getLocator() != null
 			? host.lostworld$getLocator().near((int) Math.floor(x), (int) Math.floor(z), 0) : null;
 	}

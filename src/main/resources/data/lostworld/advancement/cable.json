@@ -1,0 +1,20 @@
+{
+  "parent": "lostworld:station",
+  "display": {
+    "icon": {
+      "id": "lostworld:cable_pylon"
+    },
+    "title": {
+      "translate": "advancement.lostworld.cable"
+    },
+    "description": {
+      "translate": "advancement.lostworld.cable.text"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

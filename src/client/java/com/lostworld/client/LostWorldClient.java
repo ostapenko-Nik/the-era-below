@@ -83,7 +83,7 @@ import net.minecraft.world.entity.EntityType;
 
 public class LostWorldClient implements ClientModInitializer {
 	/** How each animal is drawn, for whatever else shows one. */
-	record Look(ModelLayerLocation layer, ResourceLocation texture, float size, float pace) {
+	record Look(ModelLayerLocation layer, ResourceLocation texture, float size, float pace, boolean glows) {
 	}
 
 	static final Map<ResourceLocation, Look> LOOKS = new HashMap<>();
@@ -93,14 +93,14 @@ public class LostWorldClient implements ClientModInitializer {
 		ModelLayerLocation location = new ModelLayerLocation(LostWorld.id(name + "_bones"), "main");
 		EntityModelLayerRegistry.registerModelLayer(location, layer::get);
 		Look alive = LOOKS.get(LostWorld.id(name));
-		BONES.put(LostWorld.id(name), new Look(location, LostWorld.id("textures/entity/" + name + "_bones.png"), alive.size(), alive.pace()));
+		BONES.put(LostWorld.id(name), new Look(location, LostWorld.id("textures/entity/" + name + "_bones.png"), alive.size(), alive.pace(), false));
 	}
 
 	/** Size is blocks per 16 model pixels; pace slows the legs of big animals down. */
 	private static <T extends Dinosaur> void animal(EntityType<T> type, String name, Supplier<LayerDefinition> layer, float size, float pace, boolean glows) {
 		ModelLayerLocation location = new ModelLayerLocation(LostWorld.id(name), "main");
 		EntityModelLayerRegistry.registerModelLayer(location, layer::get);
-		LOOKS.put(LostWorld.id(name), new Look(location, LostWorld.id("textures/entity/" + name + ".png"), size, pace));
+		LOOKS.put(LostWorld.id(name), new Look(location, LostWorld.id("textures/entity/" + name + ".png"), size, pace, glows));
 		EntityRendererRegistry.register(type, context -> new DinosaurRenderer<>(context, new DinoModel<>(context.bakeLayer(location), pace), name, size, type.getWidth() * 0.6F, glows));
 	}
 
@@ -160,6 +160,7 @@ public class LostWorldClient implements ClientModInitializer {
 		net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.registerGlobalReceiver(com.lostworld.item.PageNote.TYPE, (note, context) -> PageScreen.open(note.page(), note.way()));
 		BlockRenderLayerMap.INSTANCE.putBlock(LostWorld.UNDERTOW, RenderType.translucent());
 		BlockEntityRenderers.register(LostWorld.MAELSTROM_ENTITY, context -> new MaelstromRenderer());
+		Trophies.register();
 		BlockEntityRenderers.register(LostWorld.TROPHY_ENTITY, ExhibitRenderer::new);
 		BlockEntityRenderers.register(LostWorld.SKELETON_STAND_ENTITY, ExhibitRenderer::new);
 		BlockEntityRenderers.register(LostWorld.DISPLAY_CASE_ENTITY, ExhibitRenderer::new);
@@ -199,6 +200,20 @@ public class LostWorldClient implements ClientModInitializer {
 		BlockRenderLayerMap.INSTANCE.putBlock(com.lostworld.Glacier.GATE, RenderType.translucent());
 		BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(), com.lostworld.Glacier.BRAZIER, com.lostworld.Glacier.HEART_BLOCK);
 		ClientPlayNetworking.registerGlobalReceiver(com.lostworld.world.FateNote.TYPE, (note, context) -> Minecraft.getInstance().setScreen(new FateScreen(note.heart())));
+		SolidModels.register();
+		BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(), com.lostworld.Expedition.BOARD, com.lostworld.Expedition.PYLON);
+		BlockEntityRenderers.register(com.lostworld.Expedition.PYLON_ENTITY, context -> new CableRenderer());
+		EntityRendererRegistry.register(com.lostworld.Expedition.SETTLER, SettlerRenderer::new);
+		EntityRendererRegistry.register(com.lostworld.Expedition.CABIN, CableCabinRenderer::new);
+		EntityRendererRegistry.register(com.lostworld.Expedition.BATHYSCAPHE, BathyscapheRenderer::new);
+		ClientPlayNetworking.registerGlobalReceiver(com.lostworld.world.StationNote.TYPE, (note, context) -> StationScreen.show(note.data()));
+		com.lostworld.entity.Bathyscaphe.helm = () -> {
+			var player = Minecraft.getInstance().player;
+			if (player == null) {
+				return 0;
+			}
+			return (player.input.jumping ? 1 : 0) | (Minecraft.getInstance().options.keySprint.isDown() ? 2 : 0) | (player.input.up ? 4 : 0) | (player.input.down ? 8 : 0);
+		};
 		Dinosaur.petScreen = dino -> Minecraft.getInstance().setScreen(new PetScreen(dino));
 		Dinosaur.footfall = (dino, weight) -> {
 			if (Minecraft.getInstance().player != null) {

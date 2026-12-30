@@ -1,6 +1,7 @@
 package com.lostworld.client.model;
 
 import net.minecraft.client.model.geom.PartPose;
+import net.minecraft.client.model.geom.builders.CubeDeformation;
 import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
@@ -43,39 +44,39 @@ public final class DakotaraptorBonesLayer {
 	private static PartDefinition body(PartDefinition parent) {
 		return parent.addOrReplaceChild("body", CubeListBuilder.create()
 			.texOffs(53, 29).addBox(-0.75F, -7.96F, -13.0F, 1.5F, 2.0F, 8.0F)
-			.texOffs(14, 56).addBox(-0.5F, -9.91F, -11.525F, 1.0F, 2.5F, 1.0F)
+			.texOffs(26, 56).addBox(-0.5F, -9.91F, -11.525F, 1.0F, 2.5F, 1.0F)
 			.texOffs(15, 60).addBox(-3.0F, -7.36F, -11.725F, 6.0F, 1.0F, 1.0F)
 			.texOffs(92, 40).addBox(-3.3F, -6.96F, -11.725F, 1.0F, 6.5F, 1.0F)
 			.texOffs(96, 40).addBox(2.3F, -6.96F, -11.725F, 1.0F, 6.5F, 1.0F)
 			.texOffs(71, 60).addBox(-3.3F, -0.76F, -11.725F, 2.0F, 1.0F, 1.0F)
 			.texOffs(77, 60).addBox(1.35F, -0.76F, -11.725F, 2.0F, 1.0F, 1.0F)
-			.texOffs(18, 56).addBox(-0.5F, -9.91F, -7.775F, 1.0F, 2.5F, 1.0F)
+			.texOffs(30, 56).addBox(-0.5F, -9.91F, -7.775F, 1.0F, 2.5F, 1.0F)
 			.texOffs(29, 60).addBox(-3.0F, -7.36F, -7.975F, 6.0F, 1.0F, 1.0F)
 			.texOffs(100, 40).addBox(-3.3F, -6.96F, -7.975F, 1.0F, 6.5F, 1.0F)
 			.texOffs(104, 40).addBox(2.3F, -6.96F, -7.975F, 1.0F, 6.5F, 1.0F)
 			.texOffs(83, 60).addBox(-3.3F, -0.76F, -7.975F, 2.0F, 1.0F, 1.0F)
 			.texOffs(89, 60).addBox(1.35F, -0.76F, -7.975F, 2.0F, 1.0F, 1.0F)
 			.texOffs(72, 29).addBox(-0.75F, -8.15F, -5.333F, 1.5F, 2.0F, 8.0F)
-			.texOffs(22, 56).addBox(-0.5F, -10.1F, -3.858F, 1.0F, 2.5F, 1.0F)
-			.texOffs(72, 56).addBox(-3.5F, -7.55F, -4.058F, 7.0F, 1.0F, 1.0F)
+			.texOffs(34, 56).addBox(-0.5F, -10.1F, -3.858F, 1.0F, 2.5F, 1.0F)
+			.texOffs(74, 56).addBox(-3.5F, -7.55F, -4.058F, 7.0F, 1.0F, 1.0F)
 			.texOffs(51, 40).addBox(-3.96F, -7.15F, -4.058F, 1.0F, 7.5F, 1.0F)
 			.texOffs(55, 40).addBox(2.96F, -7.15F, -4.058F, 1.0F, 7.5F, 1.0F)
 			.texOffs(43, 60).addBox(-3.96F, 0.04F, -4.058F, 2.5F, 1.0F, 1.0F)
 			.texOffs(50, 60).addBox(1.62F, 0.04F, -4.058F, 2.5F, 1.0F, 1.0F)
-			.texOffs(26, 56).addBox(-0.5F, -10.1F, -0.108F, 1.0F, 2.5F, 1.0F)
-			.texOffs(88, 56).addBox(-3.5F, -7.55F, -0.308F, 7.0F, 1.0F, 1.0F)
+			.texOffs(38, 56).addBox(-0.5F, -10.1F, -0.108F, 1.0F, 2.5F, 1.0F)
+			.texOffs(90, 56).addBox(-3.5F, -7.55F, -0.308F, 7.0F, 1.0F, 1.0F)
 			.texOffs(59, 40).addBox(-3.96F, -7.15F, -0.308F, 1.0F, 7.5F, 1.0F)
 			.texOffs(63, 40).addBox(2.96F, -7.15F, -0.308F, 1.0F, 7.5F, 1.0F)
 			.texOffs(57, 60).addBox(-3.96F, 0.04F, -0.308F, 2.5F, 1.0F, 1.0F)
 			.texOffs(64, 60).addBox(1.62F, 0.04F, -0.308F, 2.5F, 1.0F, 1.0F)
 			.texOffs(91, 29).addBox(-0.75F, -7.567F, 2.333F, 1.5F, 2.0F, 8.0F)
-			.texOffs(30, 56).addBox(-0.5F, -9.517F, 3.808F, 1.0F, 2.5F, 1.0F)
-			.texOffs(104, 56).addBox(-3.25F, -6.967F, 3.608F, 6.5F, 1.0F, 1.0F)
+			.texOffs(42, 56).addBox(-0.5F, -9.517F, 3.808F, 1.0F, 2.5F, 1.0F)
+			.texOffs(106, 56).addBox(-3.25F, -6.967F, 3.608F, 6.5F, 1.0F, 1.0F)
 			.texOffs(108, 40).addBox(-3.52F, -6.567F, 3.608F, 1.0F, 6.5F, 1.0F)
 			.texOffs(112, 40).addBox(2.52F, -6.567F, 3.608F, 1.0F, 6.5F, 1.0F)
 			.texOffs(95, 60).addBox(-3.52F, -0.697F, 3.608F, 2.0F, 1.0F, 1.0F)
 			.texOffs(101, 60).addBox(1.44F, -0.697F, 3.608F, 2.0F, 1.0F, 1.0F)
-			.texOffs(34, 56).addBox(-0.5F, -9.517F, 7.558F, 1.0F, 2.5F, 1.0F)
+			.texOffs(46, 56).addBox(-0.5F, -9.517F, 7.558F, 1.0F, 2.5F, 1.0F)
 			.texOffs(0, 60).addBox(-3.25F, -6.967F, 7.358F, 6.5F, 1.0F, 1.0F)
 			.texOffs(116, 40).addBox(-3.52F, -6.567F, 7.358F, 1.0F, 6.5F, 1.0F)
 			.texOffs(120, 40).addBox(2.52F, -6.567F, 7.358F, 1.0F, 6.5F, 1.0F)
@@ -104,8 +105,8 @@ public final class DakotaraptorBonesLayer {
 			.texOffs(22, 29).addBox(-2.0F, -5.05F, -3.5F, 4.0F, 4.5F, 6.0F)
 			.texOffs(54, 16).addBox(-1.5F, -3.925F, -12.5F, 3.0F, 3.5F, 9.0F)
 			.texOffs(0, 40).addBox(-1.25F, -0.25F, -12.1F, 2.5F, 1.5F, 7.0F)
-			.texOffs(62, 56).addBox(-3.0F, -4.368F, -3.08F, 1.0F, 1.5F, 1.5F)
-			.texOffs(67, 56).addBox(2.0F, -4.368F, -3.08F, 1.0F, 1.5F, 1.5F),
+			.texOffs(14, 56).addBox(-3.05F, -4.568F, -3.28F, 1.0F, 1.9F, 1.9F)
+			.texOffs(20, 56).addBox(2.05F, -4.568F, -3.28F, 1.0F, 1.9F, 1.9F),
 			PartPose.offsetAndRotation(0.0F, -5.0F, 0.0F, -0.36F, 0.0F, 0.0F));
 	}
 
@@ -173,9 +174,9 @@ public final class DakotaraptorBonesLayer {
 	private static PartDefinition arm_r2(PartDefinition parent) {
 		return parent.addOrReplaceChild("arm_r2", CubeListBuilder.create()
 			.texOffs(42, 49).addBox(-0.4F, 0.0F, -0.4F, 1.0F, 5.0F, 1.0F)
-			.texOffs(38, 56).addBox(-1.2F, 4.87F, -0.6F, 1.0F, 2.5F, 1.0F)
-			.texOffs(42, 56).addBox(-0.5F, 4.87F, -0.6F, 1.0F, 2.5F, 1.0F)
-			.texOffs(46, 56).addBox(0.2F, 4.87F, -0.6F, 1.0F, 2.5F, 1.0F),
+			.texOffs(50, 56).addBox(-1.2F, 4.87F, -0.6F, 1.0F, 2.5F, 1.0F)
+			.texOffs(54, 56).addBox(-0.5F, 4.87F, -0.6F, 1.0F, 2.5F, 1.0F)
+			.texOffs(58, 56).addBox(0.2F, 4.87F, -0.6F, 1.0F, 2.5F, 1.0F),
 			PartPose.offsetAndRotation(0.0F, 6.4F, 0.0F, -1.25F, 0.0F, 0.0F));
 	}
 
@@ -217,9 +218,9 @@ public final class DakotaraptorBonesLayer {
 	private static PartDefinition arm_l2(PartDefinition parent) {
 		return parent.addOrReplaceChild("arm_l2", CubeListBuilder.create()
 			.texOffs(46, 49).addBox(-0.4F, 0.0F, -0.4F, 1.0F, 5.0F, 1.0F)
-			.texOffs(50, 56).addBox(-1.2F, 4.87F, -0.6F, 1.0F, 2.5F, 1.0F)
-			.texOffs(54, 56).addBox(-0.5F, 4.87F, -0.6F, 1.0F, 2.5F, 1.0F)
-			.texOffs(58, 56).addBox(0.2F, 4.87F, -0.6F, 1.0F, 2.5F, 1.0F),
+			.texOffs(62, 56).addBox(-1.2F, 4.87F, -0.6F, 1.0F, 2.5F, 1.0F)
+			.texOffs(66, 56).addBox(-0.5F, 4.87F, -0.6F, 1.0F, 2.5F, 1.0F)
+			.texOffs(70, 56).addBox(0.2F, 4.87F, -0.6F, 1.0F, 2.5F, 1.0F),
 			PartPose.offsetAndRotation(0.0F, 6.4F, 0.0F, -1.25F, 0.0F, 0.0F));
 	}
 

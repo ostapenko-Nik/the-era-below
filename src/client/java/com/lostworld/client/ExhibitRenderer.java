@@ -13,7 +13,6 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
@@ -27,7 +26,6 @@ class ExhibitRenderer implements BlockEntityRenderer<Exhibit> {
 	/** Of life size. */
 	private static final float[] SIZES = {0.28F, 0.55F, 1};
 	private final BlockEntityRendererProvider.Context context;
-	private final Map<ResourceLocation, DinoModel<Dinosaur>> skins = new HashMap<>();
 	private final Map<ResourceLocation, DinoModel<Dinosaur>> bones = new HashMap<>();
 
 	ExhibitRenderer(BlockEntityRendererProvider.Context context) {
@@ -54,34 +52,37 @@ class ExhibitRenderer implements BlockEntityRenderer<Exhibit> {
 		if (exhibit.species == null) {
 			return;
 		}
-		boolean trophy = exhibit.getType() == LostWorld.TROPHY_ENTITY;
-		Look look = (trophy ? LostWorldClient.LOOKS : LostWorldClient.BONES).get(exhibit.species);
+		if (exhibit.getType() == LostWorld.TROPHY_ENTITY) {
+			var state = exhibit.getBlockState();
+			float age = exhibit.getLevel() == null ? 1000 : exhibit.getLevel().getGameTime() - exhibit.voice + partial;
+			pose.pushPose();
+			pose.translate(0.5, 0, 0.5);
+			pose.mulPose(Axis.YP.rotationDegrees(180 - state.getValue(TrophyBlock.FACING).toYRot()));
+			if (state.getValue(TrophyBlock.STANDING)) {
+				pose.mulPose(Axis.YP.rotationDegrees(-exhibit.turn * 45));
+				pose.translate(0, 3 / 16F, 0);
+				Trophies.figure(exhibit.species, 1.15F, 0.95F, age, pose, buffers, light, overlay);
+			} else {
+				pose.translate(0, 0.55, 0.3);
+				Trophies.head(exhibit.species, 0, age, pose, buffers, light, overlay);
+			}
+			pose.popPose();
+			return;
+		}
+		Look look = LostWorldClient.BONES.get(exhibit.species);
 		if (look == null) {
 			return;
 		}
-		DinoModel<Dinosaur> model = model(trophy ? skins : bones, exhibit.species, look);
+		DinoModel<Dinosaur> model = model(bones, exhibit.species, look);
 		var buffer = buffers.getBuffer(RenderType.entityCutoutNoCull(look.texture()));
 		pose.pushPose();
-		if (trophy) {
-			ModelPart head = model.head();
-			head.getAllParts().forEach(ModelPart::resetPose);
-			head.setPos(0, 0, 0);
-			head.setRotation(0.12F, 0, 0);
-			pose.translate(0.5, 0.5, 0.5);
-			pose.mulPose(Axis.YP.rotationDegrees(180 - exhibit.getBlockState().getValue(TrophyBlock.FACING).toYRot()));
-			pose.translate(0, 0.05, 0.3);
-			float size = Math.clamp(look.size() * 0.42F, 0.62F, 1.45F);
-			pose.scale(-size, -size, size);
-			head.render(pose, buffer, light, overlay);
-		} else {
-			float size = SIZES[Math.floorMod(exhibit.size, 3)] * look.size();
-			pose.translate(0.5, 0.375, 0.5);
-			pose.mulPose(Axis.YP.rotationDegrees(-exhibit.turn * 45));
-			pose.scale(-size, -size, size);
-			pose.translate(0, -1.501, 0);
-			model.mount(exhibit.bones);
-			model.renderToBuffer(pose, buffer, light, overlay);
-		}
+		float size = SIZES[Math.floorMod(exhibit.size, 3)] * look.size();
+		pose.translate(0.5, 0.375, 0.5);
+		pose.mulPose(Axis.YP.rotationDegrees(-exhibit.turn * 45));
+		pose.scale(-size, -size, size);
+		pose.translate(0, -1.501, 0);
+		model.mount(exhibit.bones);
+		model.renderToBuffer(pose, buffer, light, overlay);
 		pose.popPose();
 	}
 

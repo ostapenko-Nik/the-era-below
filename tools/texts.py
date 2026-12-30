@@ -24,9 +24,10 @@ NAMES = {
         "undertow": ("Undertow", "Восходящая вода"), "maelstrom": ("Maelstrom", "Водоворот"), "glowcap": ("Glowcap", "Светошляпник"), "duskcap": ("Duskcap", "Сумрачник"), "glowcap_stem": ("Glowcap Stem", "Ножка светошляпника"),
         "glowworms": ("Glowworm Rock", "Камень со светлячками"), "spore_tuft": ("Spore Tuft", "Споровый пучок"), "beast_trap": ("Beast Trap", "Капкан на зверя"),
         "skeleton_stand": ("Skeleton Stand", "Постамент для скелета"), "skeleton_stand.has": ("These bones are already in place", "Эти кости уже на месте"), "skeleton_stand.skull": ("Start with a skull", "Начните с черепа"),
-        "display_case": ("Display Case", "Витрина"), "trophy": ("Trophy", "Трофей"), "trophy.of": ("Trophy: %s", "Трофей: %s")},
+        "display_case": ("Display Case", "Витрина"), "trophy": ("Trophy", "Трофей"), "trophy.of": ("Trophy: %s", "Трофей: %s"), "trophy.hint1": ("On a wall: the head. On the floor: a figurine", "На стене: голова. На полу: фигурка"),
+        "trophy.hint2": ("Use: turn the figurine or hear its voice. Redstone wakes it too", "ПКМ: повернуть фигурку или услышать голос. Редстоун тоже его будит")},
     "item": {
-        "sea_chart": ("Chart of the Hushed Sea", "Карта Безмолвного моря"), "sea_chart.blank": ("Use in the Hushed Sea: draws the waters around you", "ПКМ в Безмолвном море: нанести воды вокруг"),
+        "sea_chart": ("Chart of the Hushed Sea", "Карта Безмолвного моря"), "sea_chart.blank": ("Take it in hand in the Hushed Sea: it draws the waters around you", "Возьмите в руку в Безмолвном море: нанесёт воды вокруг"),
         "sea_chart.open": ("Use: unfold", "ПКМ: развернуть"), "sea_chart.nowhere": ("Only the Hushed Sea can be drawn on this", "На неё можно нанести только Безмолвное море"),
         "beast_saddle": ("Beast Saddle", "Седло для зверя"), "pack_bags": ("Pack Bags", "Вьючные сумки"), "barding": ("Barding", "Броня для зверя"),
         "lure": ("Beast Horn", "Манок"), "lure.blank": ("Use on a beast to learn its voice", "ПКМ по зверю, чтобы запомнить его голос"), "lure.voice": ("Voice: %s", "Голос: %s"),
@@ -112,8 +113,8 @@ BOOK = {
     "graveyard": ("Giants' Graveyard", "Кладбище гигантов"), "graveyard.1": ("Giants came here to die. Look for suspicious sand and gravel between the bones and clean it with a brush: skulls, spines, ribs, limbs and tails.\n\nSet them on a stand, skull first: it decides whose skeleton it will be. Empty hand turns it, sneaking changes the size.",
         "Сюда уходили умирать гиганты. Ищите среди костей подозрительный песок и гравий и чистите кистью: там черепа, позвоночники, рёбра, лапы и хвосты.\n\nСтавьте их на постамент, начиная с черепа: он решает, чей это скелет. Пустая рука поворачивает, с приседом меняет размер."),
     "caves": ("Frozen Caves", "Ледяные пещеры"), "caves.1": ("Holes with a ladder and a flag lead into the thick of the glacier. In the halls below beasts stand frozen in clear ice.\n\nPut fire or a torch beside the ice and wait. The beast wakes calm and eats from your hand.", "Проломы с лестницей и флажком ведут в толщу ледника. В залах внизу стоят звери, вмёрзшие в прозрачный лёд.\n\nПоставьте рядом огонь или факел и подождите. Зверь проснётся спокойным и возьмёт еду с руки."),
-    "alphas": ("Alphas and Habits", "Альфы и повадки"), "alphas.1": ("One beast in fourteen is an alpha: larger, tougher, in other colours. Hunters call the pack with a roar and their bites bleed, plant eaters send a wave through the ground.\n\nAn alpha always leaves its head: hang it on a wall.",
-        "Один зверь из четырнадцати альфа: крупнее, крепче, другого цвета. Хищники рёвом зовут стаю, и раны от них кровоточат, травоядные бьют волной по земле.\n\nС альфы всегда падает голова: её вешают на стену."),
+    "alphas": ("Alphas and Habits", "Альфы и повадки"), "alphas.1": ("One beast in fourteen is an alpha: larger, tougher, in other colours. Hunters call the pack with a roar and their bites bleed, plant eaters send a wave through the ground.\n\nAn alpha always leaves its head: hang it on a wall or stand a figurine of the beast on a shelf.",
+        "Один зверь из четырнадцати альфа: крупнее, крепче, другого цвета. Хищники рёвом зовут стаю, и раны от них кровоточат, травоядные бьют волной по земле.\n\nС альфы всегда падает голова: её вешают на стену, а на полке из неё выходит фигурка."),
     "alphas.2": ("Beasts drink at the lakes, sleep in turns with one on guard, and gather at a carcass.\n\nA herd stands by its nest: touch the eggs and all of it comes for you.", "Звери ходят к воде, спят по очереди, оставив сторожа, и сходятся к туше.\n\nСтадо стережёт своё гнездо: троньте яйца, и на вас пойдут все."),
     "plesiosaur.1": ("Long neck, four flippers and no malice. Swims up to look at divers. Takes raw fish, three meals are enough. Ridden under water, and its rider does not run out of air.", "Длинная шея, четыре ласта и никакой злобы. Подплывает посмотреть на ныряльщиков. Берёт сырую рыбу, хватит трёх раз. На нём плавают под водой, и воздух у седока не кончается."),
     "ichthyosaur.1": ("Fast, shy, always in a school. Food for everything larger in this sea.", "Быстрый, пугливый, всегда в стае. Еда для всех, кто в этом море крупнее."),
@@ -158,3 +159,5 @@ def add():
     seasons.add()
     import glacier
     glacier.add()
+    import expedition
+    expedition.add()

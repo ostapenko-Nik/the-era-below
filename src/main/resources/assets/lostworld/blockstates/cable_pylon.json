@@ -1,0 +1,49 @@
+{
+  "variants": {
+    "facing=north,part=0": {
+      "model": "lostworld:block/cable_pylon_0"
+    },
+    "facing=north,part=1": {
+      "model": "lostworld:block/cable_pylon_1"
+    },
+    "facing=north,part=2": {
+      "model": "lostworld:block/cable_pylon_2"
+    },
+    "facing=east,part=0": {
+      "model": "lostworld:block/cable_pylon_0",
+      "y": 90
+    },
+    "facing=east,part=1": {
+      "model": "lostworld:block/cable_pylon_1",
+      "y": 90
+    },
+    "facing=east,part=2": {
+      "model": "lostworld:block/cable_pylon_2",
+      "y": 90
+    },
+    "facing=south,part=0": {
+      "model": "lostworld:block/cable_pylon_0",
+      "y": 180
+    },
+    "facing=south,part=1": {
+      "model": "lostworld:block/cable_pylon_1",
+      "y": 180
+    },
+    "facing=south,part=2": {
+      "model": "lostworld:block/cable_pylon_2",
+      "y": 180
+    },
+    "facing=west,part=0": {
+      "model": "lostworld:block/cable_pylon_0",
+      "y": 270
+    },
+    "facing=west,part=1": {
+      "model": "lostworld:block/cable_pylon_1",
+      "y": 270
+    },
+    "facing=west,part=2": {
+      "model": "lostworld:block/cable_pylon_2",
+      "y": 270
+    }
+  }
+}

@@ -958,8 +958,73 @@ def mouth(name, parts):
     return parts
 
 
+# Colour of the iris and shape of the pupil: hunters look through a slit, plant eaters through a lying bar, the rest through a round one.
+IRIS = {
+    "Tyrannosaur": ((232, 146, 30), "slit"), "Baryonyx": ((196, 200, 60), "slit"), "Dilophosaurus": ((240, 196, 50), "slit"), "Guanlong": ((226, 92, 36), "slit"), "Dakotaraptor": ((244, 206, 60), "slit"),
+    "Troodon": ((128, 214, 96), "slit"), "Ashfang": ((255, 120, 24), "slit"), "Cryolophosaurus": ((120, 196, 226), "slit"), "Rimecrest": ((140, 236, 255), "slit"), "MossMatriarch": ((186, 212, 62), "slit"),
+    "Mosasaur": ((120, 240, 220), "slit"), "Harker": ((236, 226, 214), "slit"), "Rootmaw": ((226, 90, 160), "slit"), "Dunkleosteus": ((212, 200, 150), "round"), "Pteranodon": ((230, 120, 40), "round"),
+    "Archaeopteryx": ((216, 160, 46), "round"), "Leaellynasaura": ((110, 156, 206), "round"), "Ichthyosaur": ((88, 118, 150), "round"), "Plesiosaur": ((74, 150, 150), "round"), "GiantSquid": ((236, 200, 90), "bar"),
+    "Mammoth": ((122, 74, 36), "round"), "Archelon": ((112, 92, 40), "round"), "Ammonite": ((214, 176, 70), "bar"), "Trilobite": ((60, 50, 60), "round"),
+}
+
+
+def lids(name, parts):
+    """Sets every eye into the head: a dark socket around it, a brow over it, and a finely drawn eyeball."""
+    for _, _, _, _, bs in parts:
+        for b in [b for b in bs if b["k"] == "eye" and "tex" not in b]:
+            (x, y, z), (w, h, d) = b["p"], b["s"]
+            if name in ("Ammonite", "Trilobite") or h != d:
+                b["tex"] = (2, 6, 6)
+                continue
+            # Big heads get big eyes, small ones keep theirs.
+            wide = max((q["s"][0] for q in bs if q["k"] in FLESH), default=4)
+            size = h if h > 1.6 else 2.5 if wide >= 8 else 1.9
+            y, z = y - (size - h) / 2, z - (size - d) / 2
+            out = 1 if x + w / 2 > 0 else -1
+            # Never sunk into a part of the skull that is wider than the one it was made for.
+            near = [q for q in bs if q["k"] in FLESH and q["p"][2] < z + size and q["p"][2] + q["s"][2] > z and q["p"][1] < y + size * 0.7 and q["p"][1] + q["s"][1] > y + size * 0.3 and abs(q["p"][0] + q["s"][0] / 2) < 0.4]
+            side = max((q["s"][0] / 2 for q in near), default=0) + 0.3
+            if side > abs(x + w / 2) + w / 2:
+                x = side - w if out > 0 else -side
+            b.update(p=(x, y, z), s=(w, size, size), tex=(2, 6, 6))
+            hunter = IRIS.get(name, (0, "bar"))[1] == "slit"
+            m = 0.4
+            bs.append(dict(p=(x - out * 0.16, y - m, z - m), s=(w, size + 2 * m, size + 2 * m), k="lid", r=b["r"], tex=(1, 3, 3)))
+            bs.append(dict(p=(x + out * (0.3 if hunter else 0.16), y - m - 0.12, z - m - 0.2), s=(w, 0.62, size + 2 * m + 0.4), k="brow", r=b["r"], tex=(1, 1, 3)))
+    return parts
+
+
+def eye(name, face, gx, gy, w, h, back, glows):
+    """The eyeball seen from the side; f runs from the back of the head to the front. Returns colours and where it glows."""
+    iris, pupil = IRIS.get(name, ((190, 124, 52), "bar"))
+    iris = np.array(iris, float)
+    lid = np.array(back, float) * 0.55
+    if face not in ("left", "right"):
+        return np.broadcast_to(lid, gx.shape + (3,)).copy(), np.zeros(gx.shape, bool)
+    f = (gx + 0.5) / w if face == "right" else 1 - (gx + 0.5) / w
+    t = (gy + 0.5) / h
+    x, y = (f - 0.5) * 2, (t - 0.52) * 2
+    r = np.hypot(x, y)
+    fibre = 0.86 + 0.22 * np.sin(np.arctan2(y, x) * 11) * (r > 0.3)
+    rgb = iris * (np.clip(1.28 - 0.62 * r, 0.4, 1.3) * fibre)[..., None]
+    # Lit from above through the lens, so the lower half is the brighter one.
+    rgb *= (0.8 + 0.34 * t)[..., None]
+    rgb[r > 0.86] = iris * 0.26
+    hole = {"slit": np.abs(x) < 0.27 * np.sqrt(np.clip(1 - (y / 0.92) ** 2, 0, 1)), "bar": (np.abs(y) < 0.27) & (np.abs(x) < 0.5), "round": r < 0.5}[pupil]
+    rgb[hole] = (12, 9, 10)
+    shine = np.hypot(x - 0.36, y + 0.42) < 0.24
+    rgb[shine] = (255, 252, 240)
+    rgb[np.hypot(x + 0.4, y - 0.46) < 0.13] = np.clip(iris * 1.5 + 40, 0, 255)
+    # The corners are round, and a hunter's upper lid falls towards the snout.
+    over = -0.8 + (0.42 * (x + 1) / 2 if pupil == "slit" else 0.1 * np.abs(x))
+    shut = (y < over) | (y > 0.98 - 0.25 * x ** 2) | (np.abs(x) > 0.96) | (r > 1.18)
+    rgb[~shut & (y < over + 0.3) & ~shine] *= 0.6
+    rgb[shut] = lid
+    return rgb, glows & ~shut & ~hole
+
+
 def build(name):
-    return mouth(name, SPECIES[name][0]())
+    return lids(name, mouth(name, SPECIES[name][0]()))
 
 
 def value_noise(seed, p):
@@ -998,7 +1063,7 @@ def scales(seed, p):
     return second - near, tone
 
 
-def shade(sp, kind, face, pos, t, gx, gy, w, h, seed):
+def shade(sp, kind, face, pos, t, gx, gy, w, h, seed, name=None):
     """Colour, alpha and glow for one face. pos: bind-space points, t: 0 at the back, 1 at the belly, gx/gy: texel in the face."""
     _, back, side, belly, mark, accent, (pattern, scale, limit) = sp
     c = lambda v: np.broadcast_to(np.array(v, float), pos.shape).copy()
@@ -1121,15 +1186,15 @@ def shade(sp, kind, face, pos, t, gx, gy, w, h, seed):
         rim = (gx == 0) | (gx == w - 1) | (gy == 0)
         rgb[rim] = rgb[rim] * 0.5 + np.array((228, 244, 252)) * 0.5
     elif kind == "eye":
-        pupil = np.abs(gx - (w - 1) / 2) < 0.9
-        rgb = c((236, 176, 52))
-        rgb[(gy == 0)] = np.array(back) * 0.6
-        rgb[pupil & (gy > 0)] = (16, 12, 10)
-        rgb[(gy == 1) & (gx == 1)] = (255, 246, 214)
-        if pattern in ("cracks", "lights"):
-            glow[~pupil & (gy > 0)] = 255
+        rgb, lit = eye(name, face, gx, gy, w, h, back, pattern in ("cracks", "lights"))
+        glow[lit] = 255
         if pattern == "lights":
             glow_rgb[:] = (120, 240, 230)
+    elif kind in ("lid", "brow"):
+        # Wrinkled skin, darkest close to the eye.
+        rgb = c(np.array(back, float) * (0.6 if kind == "lid" else 0.8) + np.array(side, float) * (0.12 if kind == "lid" else 0.16)) * (0.84 + 0.3 * grain)[..., None]
+        if kind == "brow" and h > 1:
+            rgb[gy == h - 1] *= 0.6
     elif kind in ("bone", "horn", "claw", "beak", "dome"):
         base = {"bone": (206, 194, 168), "horn": (190, 170, 130), "claw": (52, 44, 38), "beak": (204, 160, 96), "dome": (190, 158, 118)}[kind]
         rgb = c(base) * (0.78 + 0.3 * n + 0.08 * (grain - 0.5))[..., None]
@@ -1325,7 +1390,7 @@ SIZES = {"Cryolophosaurus": 2.1, "Tyrannosaur": 3.0, "Baryonyx": 2.5, "Dilophosa
          "Kentrosaurus": 1.8, "Iguanodon": 2.4, "Mammoth": 3.0, "Plesiosaur": 2.6, "Brachiosaurus": 4.6, "Diplodocus": 4.2, "Archelon": 3.4}
 # Skeletons that can be dug up and put together.
 BONES = ("Tyrannosaur", "Triceratops", "Stegosaurus", "Brachiosaurus", "Ankylosaurus", "Dakotaraptor", "Pteranodon", "Mammoth", "Plesiosaur", "Mosasaur")
-SOFT = ("quill", "moss", "sprout", "fringe", "tuft", "membrane", "mouth", "palate", "throat", "tongue", "crest", "accent", "cap", "stem", "nail", "trunk", "dome", "petal", "vine")
+SOFT = ("quill", "moss", "sprout", "fringe", "tuft", "membrane", "mouth", "palate", "throat", "tongue", "crest", "accent", "cap", "stem", "nail", "trunk", "dome", "petal", "vine", "lid", "brow")
 
 
 def skeleton(name, parts):
@@ -1354,7 +1419,7 @@ def skeleton(name, parts):
         elif base in ("head", "jaw"):
             for b in bs:
                 if b["k"] == "eye":
-                    bones.append(dict(b, k="dark"))
+                    bones.append({**{q: v for q, v in b.items() if q != "tex"}, "k": "dark"})
                 elif b["k"] not in soft and b["k"] != "dark":
                     (x, y, z), (w, h, d) = b["p"], b["s"]
                     f = 0.84 if b["k"] in ("skin", "coat") else 1
@@ -1538,9 +1603,14 @@ def file_name(name):
 INSIDE = ("mouth", "palate", "throat", "tongue", "pegs", "lowpegs", "fang")
 
 
+def sheet_size(b):
+    """How much of the sheet a box takes; more than its size where it is drawn finer."""
+    return b.get("tex", b["s"])
+
+
 def layout(name, boxes):
     """Packs the boxes into the smallest sheet: texture offsets, width, height."""
-    foot = lambda b: (math.ceil(2 * (b["s"][0] + b["s"][2])), math.ceil(b["s"][1] + b["s"][2]))
+    foot = lambda b: (math.ceil(2 * (sheet_size(b)[0] + sheet_size(b)[2])), math.ceil(sheet_size(b)[1] + sheet_size(b)[2]))
     order = sorted(boxes, key=lambda e: (-foot(e[2])[1], -foot(e[2])[0]))
     for width, height in ((128, 128), (256, 128), (256, 256), (512, 256), (512, 512), (1024, 512)):
         offs, x, y, shelf = {}, 0, 0, 0
@@ -1572,7 +1642,7 @@ def write(name, sp, parts=None, java=None):
         seed = sum(ord(ch) * 7 ** i for i, ch in enumerate(name)) % 100000
         for pname, i, b in boxes:
             u, v = offs[pname, i]
-            (w, h, d), p = b["s"], np.array(b["p"]) + origin[pname]
+            (w, h, d), p = sheet_size(b), np.array(b["p"]) + origin[pname]
             lo, hi = b["r"][0] + origin[pname][1], b["r"][1] + origin[pname][1]
             for face, fx, fy, fw, fh in (("top", u + d, v, w, d), ("bottom", u + d + w, v, w, d), ("right", u, v + d, d, h),
                                          ("front", u + d, v + d, w, h), ("left", u + d + w, v + d, d, h), ("back", u + 2 * d + w, v + d, w, h)):
@@ -1585,7 +1655,7 @@ def write(name, sp, parts=None, java=None):
                 pos = {"top": (a, z0, d - e), "bottom": (a, z0 + h, d - e), "right": (z0, e, d - a), "front": (a, e, z0), "left": (z0 + w, e, a), "back": (w - a, e, z0 + d)}[face]
                 pos = np.stack(pos, -1) + p
                 t = np.clip((pos[..., 1] - lo) / max(0.5, hi - lo), 0, 1)
-                rgb, alpha, glow, grgb = shade(sp, b["k"], "back" if face == "bottom" and b.get("limb") else face, pos, t, gx, gy, nx, ny, seed)
+                rgb, alpha, glow, grgb = shade(sp, b["k"], "back" if face == "bottom" and b.get("limb") else face, pos, t, gx, gy, nx, ny, seed, name)
                 if "taper" in b:
                     # The trailing edge of a wing is cut out of the sheet as a smooth curve.
                     (c0, c1), deep = b["taper"]
@@ -1612,7 +1682,7 @@ def write(name, sp, parts=None, java=None):
         for pname, i, b in boxes:
             if b["k"] == "eye":
                 u, v = offs[pname, i]
-                (w, h, d) = b["s"]
+                (w, h, d) = sheet_size(b)
                 y0, y1, x0, x1 = (int(round(q * RES)) for q in (v, v + h + d, u, u + 2 * (w + d)))
                 bright = px[y0:y1, x0:x1, :3].sum(-1) > 260
                 shine[y0:y1, x0:x1][bright] = (214, 255, 150, 255)
@@ -1625,9 +1695,15 @@ def write(name, sp, parts=None, java=None):
     name = java or name
 
     f = lambda q: f"{round(float(q), 3)}F"
+    def cube(b):
+        if "tex" not in b:
+            return ", ".join(f(q) for q in (*b["p"], *b["s"]))
+        # Laid out larger than it is and drawn in to its size, so that it has more texels.
+        grow = [(q - r) / 2 for q, r in zip(b["s"], b["tex"])]
+        return ", ".join(f(q) for q in (*(p + g for p, g in zip(b["p"], grow)), *b["tex"]))+ f", new CubeDeformation({', '.join(f(g) for g in grow)})"
     methods, calls = [], []
     def method(pname, parent, pivot, rot, bs, chosen):
-        cubes = "".join(f"\n\t\t\t.texOffs({offs[pname, i][0]}, {offs[pname, i][1]}).addBox({', '.join(f(q) for q in (*b['p'], *b['s']))})" for i, b in enumerate(bs) if (b["k"] in INSIDE) == chosen)
+        cubes = "".join(f"\n\t\t\t.texOffs({offs[pname, i][0]}, {offs[pname, i][1]}).addBox({cube(b)})" for i, b in enumerate(bs) if (b["k"] in INSIDE) == chosen)
         own = pname + "_mouth" if chosen else pname
         calls.append(f"\t\tPartDefinition {own} = {own}({parent or 'root'});")
         methods.append(f"\tprivate static PartDefinition {own}(PartDefinition parent) {{\n\t\treturn parent.addOrReplaceChild(\"{own}\", CubeListBuilder.create(){cubes},\n"
@@ -1644,6 +1720,7 @@ def write(name, sp, parts=None, java=None):
         out.write(f"""package com.lostworld.client.model;
 
 import net.minecraft.client.model.geom.PartPose;
+import net.minecraft.client.model.geom.builders.CubeDeformation;
 import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
