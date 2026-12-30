@@ -37,7 +37,7 @@ import net.minecraft.world.phys.Vec3;
 
 /** Shots and plays for the tier below, tame beasts and the museum. */
 final class Depths {
-	static final Set<String> PLAYS = Set.of("eraice", "eracoal", "eraroad", "eramouth", "erabeasts", "eraclimb", "eramap", "pets", "saddle", "trap", "museum", "glide", "storm", "dive", "mosa", "harker", "sets", "sleepers", "boat", "gear", "whirl", "coats", "homestead", "ring", "migration", "station", "cable", "craft", "camps", "yards", "heads", "chart", "spill", "riddlea", "riddleb", "seams", "temple", "rimecrest", "thaw", "polar", "eruption", "ash_winter", "collapse", "flood", "night", "hunger");
+	static final Set<String> PLAYS = Set.of("skytour", "skyspring", "skyrace", "skybeasts", "skyboss", "nethost", "eraice", "eracoal", "eraroad", "eramouth", "erabeasts", "eraclimb", "eramap", "pets", "saddle", "trap", "museum", "glide", "storm", "dive", "mosa", "harker", "sets", "sleepers", "boat", "gear", "whirl", "coats", "homestead", "ring", "migration", "station", "cable", "craft", "camps", "yards", "heads", "chart", "spill", "riddlea", "riddleb", "seams", "temple", "rimecrest", "thaw", "polar", "eruption", "ash_winter", "collapse", "flood", "night", "hunger");
 	private static volatile Dinosaur actor;
 	private static Vec3 middle;
 	private static int found;
@@ -417,6 +417,10 @@ final class Depths {
 		middle = new Vec3(f[0], f[1], f[2]);
 		level.getEntitiesOfClass(Dinosaur.class, new AABB(middle, middle).inflate(40)).forEach(net.minecraft.world.entity.Entity::discard);
 		player.getInventory().clearContent();
+		if (Heights.PLAYS.contains(scene)) {
+			Heights.set(level, player, cavern, scene, middle);
+			return;
+		}
 		if (Ages.PLAYS.contains(scene)) {
 			Ages.set(level, player, cavern, scene, middle);
 			return;
@@ -541,6 +545,7 @@ final class Depths {
 			case "pets", "sleepers", "museum", "sets" -> still(client, server, scene, name, t);
 			case "migration", "eruption", "ash_winter", "collapse", "flood", "night", "hunger" -> Living.tick(client, server, scene, name, t);
 			case "station", "cable", "craft", "camps", "yards", "heads", "chart", "spill", "riddlea", "riddleb", "seams" -> Camping.tick(client, server, scene, name, t);
+			case "skytour", "skyspring", "skyrace", "skybeasts", "skyboss", "nethost" -> Heights.tick(client, server, scene, name, t);
 			case "eraice", "eracoal", "eraroad", "eramouth", "erabeasts", "eraclimb", "eramap" -> Ages.tick(client, server, scene, name, t);
 			case "temple", "rimecrest", "thaw", "polar" -> Frost.tick(client, server, scene, name, t);
 			case "coats", "homestead", "ring" -> Legacy.tick(client, server, scene, name, t);

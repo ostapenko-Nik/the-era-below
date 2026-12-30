@@ -66,7 +66,7 @@ public class ShotBot implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
 		try {
-			for (String line : Files.readAllLines(Path.of("shots.txt"))) {
+			for (String line : Boolean.getBoolean("shots.guest") ? List.<String>of() : Files.readAllLines(Path.of("shots.txt"))) {
 				if (!line.isBlank() && !line.startsWith("#")) {
 					shots.add(line.trim().split("\\s+"));
 				}
@@ -85,6 +85,10 @@ public class ShotBot implements ClientModInitializer {
 		}
 		if (client.mouseHandler.isMouseGrabbed()) {
 			client.mouseHandler.releaseMouse();
+		}
+		if (Boolean.getBoolean("shots.guest")) {
+			Heights.visit(client);
+			return;
 		}
 		if (client.level == null) {
 			if (client.screen != asked && client.screen != null) {

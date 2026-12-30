@@ -10,9 +10,8 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
-/** A named beast with a health bar for everyone within {@link #BAR_RANGE} blocks. Below half health it is {@link #enraged()}. */
+/** A named beast with a health bar for everyone within {@link #barRange} blocks. Below half health it is {@link #enraged()}. */
 public abstract class Boss extends Dinosaur {
-	private static final double BAR_RANGE = 50;
 	private final ServerBossEvent bar;
 	private Vec3 home;
 	protected int pause = 60;
@@ -49,7 +48,7 @@ public abstract class Boss extends Dinosaur {
 		bar.setProgress(getHealth() / getMaxHealth());
 		if (tickCount % 5 == 0) {
 			for (ServerPlayer player : ((ServerLevel) level()).players()) {
-				if (player.distanceToSqr(this) < BAR_RANGE * BAR_RANGE) {
+				if (player.distanceToSqr(this) < barRange() * barRange()) {
 					bar.addPlayer(player);
 				} else {
 					bar.removePlayer(player);
@@ -73,6 +72,10 @@ public abstract class Boss extends Dinosaur {
 				pause = 10;
 			}
 		}
+	}
+
+	protected double barRange() {
+		return 50;
 	}
 
 	/** How far from its home it may go; targets a little further out are ignored. */

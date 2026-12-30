@@ -446,6 +446,7 @@ public class LostWorld implements ModInitializer {
 		Glacier.register();
 		Expedition.register();
 		Eras.register();
+		Sky.register();
 		com.lostworld.world.Season.RULE = net.fabricmc.fabric.api.gamerule.v1.GameRuleRegistry.register("eraBelowEvents", net.minecraft.world.level.GameRules.Category.UPDATES, net.fabricmc.fabric.api.gamerule.v1.GameRuleFactory.createBooleanRule(true));
 		PayloadTypeRegistry.playS2C().register(com.lostworld.world.SeasonNote.TYPE, com.lostworld.world.SeasonNote.CODEC);
 		settle(BRACHIOSAURUS, stats(180, 12, 0.19, 1, 24), new Traits(SoundEvents.CAMEL_AMBIENT, SoundEvents.CAMEL_HURT, SoundEvents.CAMEL_DEATH, 0.42F, Action.STOMP, Action.TAIL, 1, 0));
@@ -507,6 +508,8 @@ public class LostWorld implements ModInitializer {
 				Expedition.ITEMS.forEach(output::accept);
 				Eras.BLOCKS.forEach(output::accept);
 				Eras.ITEMS.forEach(output::accept);
+				Sky.BLOCKS.forEach(output::accept);
+				Sky.ITEMS.forEach(output::accept);
 				for (Item item : ITEMS) {
 					output.accept(item);
 				}

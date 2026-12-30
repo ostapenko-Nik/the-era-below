@@ -91,24 +91,24 @@ public class CavernMapItem extends MapItem {
 		}
 	}
 
-	/** Maps that were drawn before the sea or the tunnels were known learn of the ways to them. */
+	/** Maps that were drawn before the sea, the tunnels or the islands were known learn of them. */
 	protected void refresh(ServerLevel server, ItemStack stack) {
 		MapDecorations marks = stack.getOrDefault(DataComponents.MAP_DECORATIONS, MapDecorations.EMPTY);
 		CustomData centre = stack.get(DataComponents.CUSTOM_DATA);
-		if (server.dimension() != Level.OVERWORLD || centre == null || marks.decorations().isEmpty() || centre.contains("Tunnel")
+		if (server.dimension() != Level.OVERWORLD || centre == null || marks.decorations().isEmpty() || centre.contains("Sky")
 			|| !(server.getChunkSource().getGenerator().getBiomeSource() instanceof CavernHost host) || host.lostworld$getLocator() == null) {
 			return;
 		}
 		CompoundTag tag = centre.copyTag();
 		Cavern cavern = host.lostworld$getLocator().closest(tag.getInt("CentreX"), tag.getInt("CentreZ"));
-		for (Landmark landmark : new Landmark[] {Landmark.SINKHOLE, Landmark.TUNNEL}) {
+		for (Landmark landmark : new Landmark[] {Landmark.SINKHOLE, Landmark.TUNNEL, Landmark.STORM_NEST, Landmark.SKY_BELL}) {
 			Point point = marks.decorations().containsKey(landmark.id) ? null : landmark.in(cavern);
 			if (point != null) {
 				marks = marks.withDecoration(landmark.id, new MapDecorations.Entry(landmark.icon, point.x(), point.z(), 180));
 			}
 		}
 		stack.set(DataComponents.MAP_DECORATIONS, marks);
-		tag.putBoolean("Tunnel", true);
+		tag.putBoolean("Sky", true);
 		stack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
 	}
 

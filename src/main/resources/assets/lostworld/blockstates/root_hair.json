@@ -1,0 +1,12 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "lostworld:block/root_hair_0"
+      },
+      {
+        "model": "lostworld:block/root_hair_1"
+      }
+    ]
+  }
+}

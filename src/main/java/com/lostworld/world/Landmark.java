@@ -10,7 +10,7 @@ import net.minecraft.world.level.saveddata.maps.MapDecorationType;
 
 /** Places worth a journey: shown on the map of the lost world and known to the locate command. */
 public enum Landmark {
-	ENTRANCE, LAKES, SINKHOLE, LEANING_STONES, NEST, LAVA_LAKE, ARENA, CHASM, BONE_MAZE, ROOTMAW, SHIP, STATION, SHRINE, TUNNEL;
+	ENTRANCE, LAKES, SINKHOLE, LEANING_STONES, NEST, LAVA_LAKE, ARENA, CHASM, BONE_MAZE, ROOTMAW, SHIP, STATION, SHRINE, TUNNEL, STORM_NEST, SKY_BELL;
 
 	public final String id = name().toLowerCase(java.util.Locale.ROOT);
 	public final Holder<MapDecorationType> icon = Registry.registerForHolder(BuiltInRegistries.MAP_DECORATION_TYPE, LostWorld.id(id),
@@ -32,6 +32,8 @@ public enum Landmark {
 			case SHIP -> site(cavern, Cavern.SiteKind.SHIP);
 			case STATION -> site(cavern, Cavern.SiteKind.STATION);
 			case SHRINE -> site(cavern, Cavern.SiteKind.SHRINE);
+			case STORM_NEST -> SkyShape.point(SkyShape.of(cavern).first(SkyShape.Kind.CROWN));
+			case SKY_BELL -> SkyShape.point(SkyShape.of(cavern).first(SkyShape.Kind.BELL));
 			case TUNNEL -> {
 				EraGate.Mouth mouth = EraGate.of(cavern);
 				yield mouth == null ? null : new Point(mouth.x(), mouth.z());

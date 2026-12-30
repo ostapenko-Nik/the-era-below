@@ -7,7 +7,6 @@ import com.lostworld.entity.Archaeopteryx;
 import com.lostworld.entity.Boss;
 import com.lostworld.entity.Dinosaur;
 import com.lostworld.entity.Dinosaur.Action;
-import com.lostworld.entity.Pteranodon;
 
 import net.minecraft.client.model.HierarchicalModel;
 import net.minecraft.client.model.geom.ModelPart;
@@ -191,7 +190,7 @@ public class DinoModel<T extends Dinosaur> extends HierarchicalModel<T> {
 		float yaw = Mth.clamp(headYaw, -70, 70) * Mth.DEG_TO_RAD;
 		float pitch = Mth.clamp(headPitch, -40, 40) * Mth.DEG_TO_RAD;
 		speed = Math.min(1, speed);
-		boolean rime = !(entity instanceof com.lostworld.entity.Rimecrest keeper) || keeper.armored();
+		boolean rime = entity instanceof com.lostworld.entity.Rimecrest keeper ? keeper.armored() : !(entity instanceof com.lostworld.entity.Stormcrest lord) || lord.charged();
 		for (ModelPart part : ice) {
 			part.visible = rime;
 		}
@@ -219,7 +218,7 @@ public class DinoModel<T extends Dinosaur> extends HierarchicalModel<T> {
 		}
 		if (wings.length > 0) {
 			fly(entity, age - entity.tickCount, headPitch, walk, speed, phase);
-			if (entity.action() != Action.NONE && entity.onGround()) {
+			if (entity.action() != Action.NONE && (entity.onGround() || entity.action() == Action.BITE)) {
 				move(entity.action(), age - entity.actionStart, phase);
 			}
 			return;
@@ -717,14 +716,15 @@ public class DinoModel<T extends Dinosaur> extends HierarchicalModel<T> {
 
 	/** Wing beats travel from shoulder to tip; the timing, the effort and the lean are eased on the entity. */
 	private void fly(T entity, float partial, float headPitch, float walk, float speed, float phase) {
-		if (!(entity instanceof Pteranodon flyer)) {
+		if (!(entity instanceof com.lostworld.entity.Winged winged)) {
 			return;
 		}
+		com.lostworld.entity.Wings flyer = winged.wings();
 		float effort = Mth.lerp(partial, flyer.effortBefore, flyer.effort);
 		float beat = Mth.lerp(partial, flyer.beatBefore, flyer.beat);
 		float bank = Mth.lerp(partial, flyer.bankBefore, flyer.bank);
 		float perch = Mth.lerp(partial, flyer.perchBefore, flyer.perch);
-		boolean ridden = flyer.isVehicle();
+		boolean ridden = entity.isVehicle();
 		float dive = Mth.clamp((headPitch - 12) / 30, 0, 1) * (1 - perch);
 		if (ridden) {
 			bank *= 0.45F;
@@ -750,7 +750,7 @@ public class DinoModel<T extends Dinosaur> extends HierarchicalModel<T> {
 			wing[1].zScale = 1 - 0.5F * folded;
 		}
 		// A rider sits still, so the body under them does too.
-		body.y -= Mth.sin(beat - 0.5F) * effort * (ridden ? 0.3F : 2.2F) * (1 - perch) + 3.4F * perch;
+		body.y -= Mth.sin(beat - 0.5F) * effort * (ridden ? 0.3F : 2.2F) * (1 - perch) + winged.rise() * perch;
 		body.zRot += bank;
 		body.xRot += headPitch * Mth.DEG_TO_RAD * 0.85F - (ridden ? 0 : 0.3F) * perch;
 		if (ridden) {

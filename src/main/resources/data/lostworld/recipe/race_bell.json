@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "RRR",
+    "GMG",
+    " G "
+  ],
+  "key": {
+    "R": {
+      "item": "lostworld:vault_root"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "M": {
+      "item": "minecraft:phantom_membrane"
+    }
+  },
+  "result": {
+    "id": "lostworld:race_bell",
+    "count": 1
+  }
+}

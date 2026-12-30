@@ -541,6 +541,79 @@ def pteranodon():
     return parts
 
 
+def sails(parts, root, spans, chords, bones, claw=2.4, rake=-0.3):
+    """Both wings: three bones each with skin behind them, and three free fingers at the wrist."""
+    for s, m in (("r", -1), ("l", 1)):
+        parent, pivot = "body", (m * root[0], root[1], root[2])
+        for i, (span, bone) in enumerate(zip(spans, bones)):
+            chord = (chords[i], chords[i + 1])
+            x, deep = (0 if m > 0 else -span), max(chord)
+            skin = dict(p=(x, -0.25, 0.6), s=(half(span), 0.5, half(deep)), k="membrane", r=(-1, 1), taper=(chord if m > 0 else chord[::-1], deep))
+            boxes = [box(x, -bone / 2 - 0.2, -bone / 2, span + (0.4 if m > 0 else 0), bone, bone, "skin"), skin]
+            if i == 1:
+                boxes += [mid(m * (span - 1.6 + q * 0.7), 0, -claw - 0.6, 0.5, 0.6, claw, "claw") for q in range(3)]
+            parts.append((f"wing_{s}{i + 1}", parent, pivot, (0, m * (0.12, 0, rake)[i], 0), boxes))
+            parent, pivot = f"wing_{s}{i + 1}", (m * span, 0, 0)
+
+
+def shanks(parts, x, y, z, a, b, g):
+    for s, m in (("r", -1), ("l", 1)):
+        parts.append((f"leg_{s}1", "body", (m * x, y, z), (1.25, 0, 0), loft([(0, 0, g * 1.6, g * 1.8), (a, 0, g, g)], 2, "y", "skin", False)))
+        parts.append((f"leg_{s}2", f"leg_{s}1", (0, a, 0), (0.2, 0, 0), loft([(0, 0, g, g), (b, 0, g, g)], 2.5, "y", "foot", False) + [mid(0, b + 0.4, -g * 2, g * 1.6, 0.8, g * 2.6, "claw")]))
+
+
+def quetzalcoatlus():
+    """Built like a giraffe that learned to fly: a neck as long as the body and legs together, a spear for a beak."""
+    body = [mid(0, 0, -7, 6.6, 6.6, 8), mid(0, 0.4, 1, 5.4, 5.6, 7), mid(0, 0.8, 8, 3.4, 3.4, 3)]
+    parts = [("body", None, (0, 16, 0), (0, 0, 0), body)]
+    parts += chain("neck", "body", (0, -1, -6), [1.12, 0.02, -0.14], [11, 11, 10], [(5, 5.4), (4, 4.4), (3.6, 4), (3.4, 3.8)], "y")
+    head = [mid(0, -1.2, -5, 4, 4.6, 7), mid(0, -1, -12, 3, 3.2, 7.4, "beak"), mid(0, -0.5, -20, 2.2, 2.2, 8.4, "beak"), mid(0, 0, -28, 1.2, 1.3, 8.4, "beak")] + eyes(2, -2.6, -3)
+    parts.append(("head", "neck3", (0, -10, 0), (-1.0, 0, 0), head))
+    parts.append(("jaw", "head", (0, 1, -1), (0.05, 0, 0), [mid(0, 0.3, -11, 2.6, 1.5, 11, "beak"), mid(0, 0.1, -27, 1.3, 1, 16.4, "beak")]))
+    parts.append(("crest1", "head", (0, -3.2, -7), (0.2, 0, 0), [mid(0, -1.6, 0, 1, 4.4, 8, "crest"), mid(0, -4, 2.4, 0.6, 1.6, 5, "crest")]))
+    sails(parts, (3, -1.8, -4), (19, 19, 21), (15, 12, 9, 0.5), (2.4, 1.8, 1.2))
+    shanks(parts, 1.7, 1, 8, 10, 9, 1.2)
+    return parts
+
+
+def dimorphodon():
+    """Half of it is head: a deep, narrow beak like a puffin's with teeth in it. A long stiff tail with a vane at its end."""
+    body = [mid(0, 0, -4.6, 5, 5, 5), mid(0, 0.3, 0.4, 4, 4, 5)]
+    parts = [("body", None, (0, 16, 0), (0, 0, 0), body)]
+    parts += chain("neck", "body", (0, -0.8, -4), [0.95], [3.4], [(4, 4.2), (3.4, 3.6)], "y")
+    head = [mid(0, -1.6, -4, 3.6, 4.6, 5), mid(0, -1.6, -8.4, 3, 4.4, 4.6, "beak"), mid(0, -0.9, -11.6, 2, 2.8, 3.4, "beak")] + eyes(1.8, -2.4, -2.6)
+    parts.append(("head", "neck1", (0, -3.2, 0), (-0.9, 0, 0), head))
+    parts.append(("jaw", "head", (0, 0.8, -0.6), (0.06, 0, 0), [mid(0, 0.5, -7, 2.6, 1.6, 7, "beak"), mid(0, 0.4, -11, 1.6, 1.2, 4.2, "beak")]))
+    parts.append(("crest1", "head", (0, -3.8, -7.6), (0, 0, 0), [mid(0, -0.4, 0, 0.8, 1.4, 5, "crest")]))
+    parent, pivot = "body", (0, 0, 5)
+    for i, g in enumerate((1.4, 1, 0.8)):
+        parts.append((f"tail{i + 1}", parent, pivot, (0.04, 0, 0), [mid(0, 0, 0, g, g, 6.4)] + ([mid(0, 0, 3.6, 0.5, 3.4, 3.6, "crest")] if i == 2 else [])))
+        parent, pivot = f"tail{i + 1}", (0, 0, 6)
+    sails(parts, (2.2, -1.6, -3), (9, 9, 11), (9.4, 7.4, 5.4, 0.4), (1.4, 1.1, 0.8), 1.8)
+    shanks(parts, 1.3, 1, 4.6, 3.7, 3.4, 0.9)
+    return parts
+
+
+def stormcrest():
+    """Lord of the air: a crest like a torn sail that gathers lightning, spines down the neck, tatters on the wings."""
+    body = [mid(0, 0, -6.6, 8, 7.4, 8), mid(0, 0.3, 1, 6.2, 6, 7), mid(0, 0.6, 7.6, 3.6, 3.4, 3.4)] + [mid(0, -4.4 + 0.2 * i, -5 + i * 3.4, 1, 3 - 0.4 * i, 2, "bone") for i in range(4)]
+    parts = [("body", None, (0, 16, 0), (0, 0, 0), body)]
+    spine = {i: [mid(0, -2 - 3.4 * i % 4, 1.8, 0.9, 2, 2.6, "bone")] for i in range(3)}
+    parts += chain("neck", "body", (0, -1, -5.6), [1.15, -0.05, -0.1], [5, 5, 4.6], [(6, 6.4), (5, 5.2), (4.4, 4.6), (4, 4.2)], "y", extra=spine)
+    head = [mid(0, -1.4, -5, 4.8, 5.4, 7.4), mid(0, -1.2, -11.4, 3.4, 4, 7, "beak"), mid(0, -0.6, -18, 2.2, 2.6, 7, "beak"), mid(0, 0.2, -23.6, 1, 1.4, 6, "beak")] + eyes(2.4, -2.8, -3) + pair(1.6, -4.4, -3.4, 1.2, 1.4, 4, "bone")
+    parts.append(("head", "neck3", (0, -4.6, 0), (-1.0, 0, 0), head))
+    parts.append(("jaw", "head", (0, 1.2, -1), (0.06, 0, 0), [mid(0, 0.4, -10, 3, 1.8, 10.4, "beak"), mid(0, 0.2, -21, 1.5, 1.2, 11.4, "beak")]))
+    parts.append(("crest1", "head", (0, -2.4, -9), (0.24, 0, 0), [mid(0, -2.4, 0, 1.2, 6, 9, "crest"), mid(0, -6, 3, 0.8, 3, 6, "crest")]))
+    parts.append(("crest2", "crest1", (0, -2.6, 8.4), (0.22, 0, 0), [mid(0, -1.6, 0, 1, 7, 8, "crest"), mid(0, -5.8, 2.6, 0.6, 3, 5, "crest")]))
+    parts.append(("crest3", "crest2", (0, -2, 7.6), (0.12, 0, 0), [mid(0, -0.6, 0, 0.7, 4.6, 7, "crest"), mid(0, 0, 6.4, 0.5, 2, 4.6, "crest")]))
+    # What shows when the crest is full of lightning.
+    parts.append(("rime_head", "head", (0, -2.4, -9), (0.24, 0, 0), [mid(x, -2.6 - 1.6 * (i % 2), 0.6 + i * 2.1, 0.5, 6 + 2 * (i % 2), 0.7, "spark") for i in range(9) for x in (-0.75, 0.75)]
+                  + [mid(x, -1 - 4.4 * q, 0.6, 0.5, 0.7, 18 - 4 * q, "spark") for q in range(2) for x in (-0.75, 0.75)]))
+    sails(parts, (3.4, -1.8, -4), (13, 13, 18), (16, 13, 10, 0.4), (2.4, 1.9, 1.3), 3)
+    shanks(parts, 1.8, 1, 7, 6, 5, 1.3)
+    return parts
+
+
 def ashfang():
     """Original boss: heavy shouldered, bone plates over the back, ember cracks, a tail that splits in two."""
     torso = [(-21, -8, 13, 15), (-13, -7, 19, 22), (-4, -5, 17, 21), (5, -5, 14, 17), (13, -6, 10, 12)]
@@ -840,38 +913,74 @@ def furry(parts, *bare):
     return parts
 
 
-def feline(torso, legs, front, girth, tail, tailsize, neck, extra, sabres=0.0, ruff=0.0):
-    """A cat: deep chest, short face, round ears, soft paws."""
-    head = [mid(0, -3, -5.6, 7.4, 6.6, 7.6), mid(0, -5.8, -4.6, 5.4, 1.6, 5.6), mid(0, -1.6, -9.4, 4.8, 3.8, 4.6), mid(0, -3.6, -8.4, 3.2, 1.4, 3.4), mid(0, -3, -9.9, 2, 1.2, 0.8, "dark")]
-    head += pair(2.4, -2.4, -9.2, 0.9, 2.6, 3.2) + pair(2.2, -8.2, -1.6, 2.4, 2.6, 1) + pair(2.7, -7.4, -1.9, 1.4, 1.6, 0.5, "dark") + eyes(3.4, -4.6, -5.2)
+def cat_leg(name, x, hip, z, lengths, rots, g, thick, deep):
+    """A cat's leg: a broad flat shoulder or haunch that narrows quickly, a slim shank, a round paw with toes."""
+    a, b, c = lengths
+    r1, r2, r3 = rots
+    # One shade runs down the whole leg, from the colour of the flank to that of the paw.
+    top, end = -a * 0.8, a + b + c + 5
+    u, v, w = (top, end), (top - a, end - a), (top - a - b, end - a - b)
+    upper = [mid(0, a * 0.2, -deep * 0.5, thick, a * 0.95, deep, "coat", u), mid(0, a * 0.72, -deep * 0.36, thick * 0.86, a * 0.66, deep * 0.72, "coat", u)]
+    shank = [mid(0, b * 0.24, -g * 0.56, g * 0.88, b * 0.62, g * 1.16, "coat", v), mid(0, b * 0.72, -g * 0.46, g * 0.76, b * 0.66, g * 0.92, "coat", v)]
+    paw = [mid(0, 0.9, -g * 0.95, g * 1.16, 2, g * 1.7, "coat", (-14, 6)), mid(0, 1.1, -g * 1.18, g * 0.96, 1.6, g * 0.5, "paw")]
+    return [(f"{name}1", None, (x, hip, z), (r1, 0, 0), upper), (f"{name}2", f"{name}1", (0, a, 0), (r2, 0, 0), shank),
+            (f"{name}3", f"{name}2", (0, b, 0), (r3, 0, 0), [mid(0, c * 0.4, -g * 0.36, g * 0.6, c + 1.2, g * 0.74, "coat", w)]),
+            (f"{name}4", f"{name}3", (0, c, 0), (-(r1 + r2 + r3), 0, 0), paw)]
+
+
+def feline(torso, fore, hind, stance, neck, tail, tailsize, tailrot, size, sabres=0.0, ruff=False):
+    """A cat: deep chest, tucked belly, short face with a broad muzzle, round ears, soft paws.
+    fore, hind: (lengths, shank girth, width of the upper leg, its depth); size scales the head."""
+    q = lambda *v: tuple(round(i * size, 2) for i in v)
+    skull = [mid(*q(0, -2.8, -4.8, 6.6, 5.6, 6.2)), mid(*q(0, -5.4, -3.8, 4.8, 1.2, 4.6)), mid(*q(0, -1.5, -8, 3, 3, 3.6)), mid(*q(0, -3.2, -7.2, 2.4, 1.2, 3))]
+    skull += pair(*q(0.2, -1.6, -8.4, 1.9, 2.2, 2.6), "pad") + [mid(*q(0, -2.4, -8.7, 1.6, 1, 0.8), "nose")]
+    skull += pair(*q(2.5, -2, -5.2, 1.1, 3, 3.2))
+    skull += pair(*q(1.7, -7, -1.2, 2, 2.2, 1)) + pair(*q(2.1, -6.5, -1.5, 1.2, 1.4, 0.5), "ear")
+    skull += eyes(3.3 * size, -4 * size, -4.7 * size, 1.5)
     if sabres:
-        head += pair(1.2, 0, -8.7, 1, sabres * 0.6, 1.5, "ivory") + pair(1.3, sabres * 0.55, -8.3, 0.8, sabres * 0.42, 1, "ivory")
-    head += extra
-    jaw = [mid(0, 1.2, -8.2, 3.6 if not sabres else 2.2, 1.8, 8.4), mid(0, 1.6, -3, 5, 2.4, 4)]
+        skull += pair(*q(1, 0, -7.9, 0.9), sabres * 0.6, 1.4 * size, "ivory") + pair(*q(1.1), sabres * 0.55, -7.6 * size, 0.6, sabres * 0.42, 1, "ivory")
+    jaw = [mid(*q(0, 1, -7.2, 1.6 if sabres else 2.8, 1.3, 7)), mid(*q(0, 1.2, -2.8, 4.2, 1.8, 3.4))]
     if ruff:
-        head += pair(3.3, -5.4, -1.4, 1, 8, 3.4, "fringe")
-    parts = quadruped(torso, legs, girth, (torso[0][2] * 0.36, torso[-1][2] * 0.38), (torso[0][0] + 4, torso[-1][0] - 3), neck[0], neck[1], neck[2], tail, tailsize, (head, jaw, (0, 0.2, 0)),
-                      toes=4, front=front, claw=0.7, tailrot=[-0.7] + [0.16] * (len(tail) - 1))
+        skull += pair(*q(3, -4.4, -1, 0.9, 6.4, 2.6), "fringe")
+    front_rot, back_rot = (0.18, -0.28, 0.12), (-0.42, 0.86, -0.46)
+    hip, shoulder = 24 - 1.9 - sum(l * math.cos(r) for l, r in zip(hind[0], (back_rot[0], back_rot[0] + back_rot[1], sum(back_rot)))), 24 - 1.9 - sum(l * math.cos(r) for l, r in zip(fore[0], (front_rot[0], front_rot[0] + front_rot[1], sum(front_rot))))
+    # The body hangs from the shoulder blades, so its joint sits at the height of the hips.
+    back = [(z, c, w, h) for z, c, w, h in torso]
+    body = []
+    for (z0, c0, w0, h0), (z1, _, _, _) in zip(back, back[1:]):
+        body.append(mid(0, c0, z0, w0, h0, z1 - z0 + 0.6, "coat", (c0 - h0 / 2, c0 + h0 / 2)))
+    parts = [("body", None, (0, hip, 0), (0, 0, 0), body)]
+    f, e = back[0], back[-1]
+    lengths, rots, sizes = neck
+    parts += chain("neck", "body", (0, f[1] - f[3] * 0.2, f[0] + 2.4), rots, lengths, sizes, "y", "coat")
+    parts.append(("head", f"neck{len(lengths)}", (0, -lengths[-1] + 0.8, 0), (-sum(rots), 0, 0), skull))
+    parts.append(("jaw", "head", (0, 0.2 * size, 0), (0.06, 0, 0), jaw))
+    parts += chain("tail", "body", (0, e[1] - e[3] * 0.3, e[0] - 0.4), tailrot, tail, tailsize, "z", "coat")
+    for s, m in (("r", -1), ("l", 1)):
+        parts += cat_leg(f"leg_f{s}", m * stance[0], shoulder, stance[2], fore[0], front_rot, *fore[1:])
+        parts += cat_leg(f"leg_b{s}", m * stance[1], hip, stance[3], hind[0], back_rot, *hind[1:])
     if ruff:
         for name, _, _, _, boxes in parts:
             if name == "neck1":
-                boxes.append(mid(0, -1, -neck[2][0][1] * 0.5 - 0.9, neck[2][0][0] * 0.9, 7, 1, "fringe"))
+                boxes.append(mid(0, -0.6, -sizes[0][1] * 0.5 - 0.7, sizes[0][0] * 0.8, 6, 0.9, "fringe"))
     return furry(parts)
 
 
 def smilodon():
-    """Sabre-toothed cat: a bear's shoulders, low hips, a stub of a tail and two blades of teeth."""
-    torso = [(-13, -2.5, 10, 13), (-7, -1.5, 12, 15), (1, -1, 10.5, 12.5), (9, -0.5, 9, 11)]
-    return feline(torso, (8.5, 7.5, 3.6), (9, 8.2, 3.4), 6.4, [5, 4], [(3.4, 3.6), (2.6, 2.8), (2, 2)], ([5, 4.5], [1.3, -0.1], [(8.5, 9.5), (7.4, 8), (6.6, 7)]), [], sabres=8.5)
+    """Sabre-toothed cat: a bear's shoulders and neck, a back that slopes to low hips, a stub of a tail and two blades of teeth."""
+    torso = [(-12, -4.1, 8.4, 9.6), (-7.4, -3.7, 9.6, 11), (-0.6, -2.6, 8.4, 9), (5.4, -1.7, 7.6, 8), (10.4, -1.2, 5.6, 5.6)]
+    return feline(torso, ((7.6, 6.2, 2.6), 3.7, 4.4, 7), ((6.2, 6.6, 3.4), 3.1, 4, 7), (3.6, 2.9, -7.6, 7.2), ([4, 3.6], [1.12, -0.06], [(7.2, 8), (6.4, 7), (5.6, 6)]),
+                  [3.4, 3], [(2.4, 2.6), (2, 2), (1.5, 1.5)], [-0.75, 0.2], 1.06, sabres=6.6)
 
 
 def cavelion():
-    """Larger than any lion of today, long in the leg, with a short ruff and a tufted tail."""
-    torso = [(-13, -2, 9, 12), (-6, -1.4, 11, 13.5), (3, -1, 9.6, 12), (12, -1.4, 8.6, 11)]
-    parts = feline(torso, (9.5, 9, 4.2), (9.2, 9, 4), 5.8, [8, 8, 8], [(3, 3.2), (2.2, 2.4), (1.6, 1.8), (1.4, 1.4)], ([5.5, 5], [1.22, -0.1], [(8, 9.5), (7, 7.8), (6.2, 6.6)]), [], ruff=1)
+    """Larger than any lion of today: long back, long legs, a light ruff and a tail that ends in a tuft."""
+    torso = [(-13.4, -3.6, 7, 9), (-8.6, -3.1, 8.2, 10.4), (-0.6, -2.7, 7.4, 8.8), (6.6, -2.4, 6.8, 7.8), (12.4, -2, 5.2, 5.6)]
+    parts = feline(torso, ((8.2, 7.6, 2.8), 2.9, 3.6, 6.4), ((7.6, 7.8, 4.2), 2.6, 3.5, 6.8), (3, 2.6, -9, 9.2), ([4.4, 4], [1.0, 0], [(6, 7.2), (5.2, 6), (4.6, 5.2)]),
+                   [6.4, 6.4, 6], [(2, 2.2), (1.6, 1.7), (1.3, 1.3), (1.1, 1.1)], [-0.95, 0.22, 0.4], 1, ruff=True)
     for name, _, _, _, boxes in parts:
         if name == "tail3":
-            boxes.append(mid(0, 0, 6.6, 3, 3, 4.6, "coat"))
+            boxes.append(mid(0, 0, 4.6, 2.2, 2.2, 3.8, "tip"))
     return parts
 
 
@@ -1013,12 +1122,15 @@ SPECIES = {
     "Ammonite": (ammonite, (150, 84, 48), (196, 142, 92), (236, 214, 176), (110, 54, 34), (208, 110, 74), ("stripes", 0.9, 0.5)),
     "Trilobite": (trilobite, (52, 44, 40), (104, 86, 70), (184, 164, 132), (34, 28, 28), (150, 96, 54), ("bands", 0.9, 0.5)),
     "Harker": (harker, (112, 104, 110), (166, 154, 154), (214, 200, 190), (84, 72, 84), (172, 104, 112), ("spots", 0.5, 0.62)),
-    "Smilodon": (smilodon, (122, 78, 44), (172, 124, 76), (224, 200, 158), (70, 42, 26), (96, 60, 36), ("rosettes", 0.42, 0.6)),
-    "CaveLion": (cavelion, (150, 128, 96), (188, 166, 130), (232, 220, 194), (112, 92, 68), (120, 92, 60), ("plain", 0.4, 0.6)),
+    "Smilodon": (smilodon, (158, 98, 50), (204, 144, 82), (244, 224, 186), (64, 38, 26), (150, 82, 40), ("rosettes", 0.42, 0.6)),
+    "CaveLion": (cavelion, (150, 112, 68), (200, 162, 108), (238, 220, 186), (92, 60, 38), (120, 92, 60), ("plain", 0.4, 0.6)),
     "WoollyRhino": (woollyrhino, (126, 84, 50), (96, 60, 36), (62, 40, 28), (48, 30, 22), (110, 74, 46), ("plain", 0.5, 0.6)),
     "GiantSloth": (giantsloth, (142, 116, 78), (116, 90, 58), (84, 64, 44), (58, 44, 32), (130, 104, 70), ("plain", 0.5, 0.6)),
     "Meganeura": (meganeura, (30, 74, 66), (44, 110, 92), (120, 160, 110), (18, 36, 36), (222, 150, 44), ("bands", 0.9, 0.5)),
     "Arthropleura": (arthropleura, (56, 34, 26), (112, 62, 38), (190, 140, 90), (34, 22, 20), (226, 138, 48), ("bands", 0.9, 0.5)),
+    "Quetzalcoatlus": (quetzalcoatlus, (150, 136, 112), (202, 190, 164), (238, 230, 210), (108, 74, 54), (174, 74, 42), ("bands", 0.34, 0.45)),
+    "Dimorphodon": (dimorphodon, (44, 50, 42), (82, 92, 70), (206, 198, 160), (28, 32, 30), (226, 146, 40), ("stripes", 0.7, 0.5)),
+    "Stormcrest": (stormcrest, (30, 30, 50), (62, 62, 92), (150, 150, 172), (18, 18, 32), (74, 92, 168), ("lights", 0.34, 0.6)),
     "Rootmaw": (rootmaw, (52, 66, 36), (82, 104, 48), (130, 140, 72), (40, 48, 30), (120, 52, 92), ("stripes", 0.5, 0.5)),
 }
 
@@ -1026,7 +1138,7 @@ SPECIES = {
 # What each animal has in its mouth besides a palate, a tongue and a throat.
 # pegs: blunt teeth of plant eaters, (first, last) as shares of the jaw from its tip; fangs: (pairs, length) of single long teeth.
 MOUTHS = {
-    "Smilodon": dict(fangs=(3, 1)), "CaveLion": dict(fangs=(4, 1.7)), "WoollyRhino": dict(pegs=(0.3, 0.85)), "GiantSloth": dict(pegs=(0.35, 0.85)),
+    "Dimorphodon": dict(fangs=(3, 1)), "Smilodon": dict(fangs=(3, 1)), "CaveLion": dict(fangs=(4, 1.7)), "WoollyRhino": dict(pegs=(0.3, 0.85)), "GiantSloth": dict(pegs=(0.35, 0.85)),
     "Cryolophosaurus": dict(fangs=(3, 1.7)), "Rimecrest": dict(fangs=(4, 2.6)),
     "Tyrannosaur": dict(fangs=(5, 2.8)), "Baryonyx": dict(fangs=(4, 1.8)), "Ashfang": dict(fangs=(5, 3.4)), "Mosasaur": dict(fangs=(6, 2.6)), "MossMatriarch": dict(fangs=(3, 2.6)),
     "Dilophosaurus": dict(fangs=(3, 1.6)), "Dakotaraptor": dict(fangs=(3, 1.4)), "Harker": dict(fangs=(4, 2.4)), "Plesiosaur": dict(fangs=(3, 1.2)),
@@ -1118,7 +1230,7 @@ def mouth(name, parts):
 
 # Colour of the iris and shape of the pupil: hunters look through a slit, plant eaters through a lying bar, the rest through a round one.
 IRIS = {
-    "Smilodon": ((236, 184, 60), "slit"), "CaveLion": ((226, 170, 58), "round"), "WoollyRhino": ((96, 60, 34), "round"), "GiantSloth": ((112, 76, 40), "round"), "Arthropleura": ((40, 30, 30), "round"),
+    "Quetzalcoatlus": ((236, 176, 52), "round"), "Dimorphodon": ((240, 120, 40), "round"), "Stormcrest": ((150, 236, 255), "slit"), "Smilodon": ((236, 184, 60), "slit"), "CaveLion": ((226, 170, 58), "round"), "WoollyRhino": ((96, 60, 34), "round"), "GiantSloth": ((112, 76, 40), "round"), "Arthropleura": ((40, 30, 30), "round"),
     "Tyrannosaur": ((232, 146, 30), "slit"), "Baryonyx": ((196, 200, 60), "slit"), "Dilophosaurus": ((240, 196, 50), "slit"), "Guanlong": ((226, 92, 36), "slit"), "Dakotaraptor": ((244, 206, 60), "slit"),
     "Troodon": ((128, 214, 96), "slit"), "Ashfang": ((255, 120, 24), "slit"), "Cryolophosaurus": ((120, 196, 226), "slit"), "Rimecrest": ((140, 236, 255), "slit"), "MossMatriarch": ((186, 212, 62), "slit"),
     "Mosasaur": ((120, 240, 220), "slit"), "Harker": ((236, 226, 214), "slit"), "Rootmaw": ((226, 90, 160), "slit"), "Dunkleosteus": ((212, 200, 150), "round"), "Pteranodon": ((230, 120, 40), "round"),
@@ -1284,10 +1396,11 @@ def shade(sp, kind, face, pos, t, gx, gy, w, h, seed, name=None):
         across = pos[..., 2] if face in ("left", "right") else pos[..., 0]
         down = -pos[..., 2] if face in ("top", "bottom") else pos[..., 1]
         wind = 1.3 * (value_noise(seed + 20, pos * np.array([0.12, 0.2, 0.12])) - 0.5) * 2
-        lane = (across + wind) / 1.6
+        cat = name in ("Smilodon", "CaveLion")
+        lane = (across + wind) / (1.1 if cat else 1.6)
         col = np.floor(lane).astype(int)
         jitter = ((col * 7919 + 104729) % 97) / 97
-        length = 4.2 if kind == "coat" else 5.5
+        length = 3 if cat else 5.2 if kind == "coat" else 6
         run = down / length + jitter
         point = np.abs(lane - col - 0.5) * 2
         fall = (run + 0.32 * point) % 1
@@ -1298,17 +1411,32 @@ def shade(sp, kind, face, pos, t, gx, gy, w, h, seed, name=None):
             k = k * 0 + 0.1
         b, m, d = np.array(back, float), np.array(side, float), np.array(belly, float)
         rgb = np.where(k < 0.5, b + (m - b) * k * 2, m + (d - m) * (k - 0.5) * 2)
-        rgb = rgb * (1.17 - 0.36 * fall + 0.15 * (lock - 0.5) + 0.26 * (hair - 0.5))[..., None]
-        rgb[fall > 0.9] *= 0.84
-        # Sun-bleached ends here and there.
-        rgb[(lock > 0.85) & (fall < 0.55)] *= (1.16, 1.12, 1.02)
+        if cat:
+            # Short and sleek: the light runs over the muscles, single hairs hardly show.
+            muscle = value_noise(seed + 26, pos * 0.2)
+            rgb = rgb * (0.98 + 0.26 * (muscle - 0.5) + 0.05 * (0.5 - fall) + 0.07 * (hair - 0.5))[..., None]
+            if face not in ("top", "bottom") and h > 5:
+                rgb *= (1.08 - 0.22 * (gy / (h - 1)) ** 2)[..., None]
+        else:
+            # Long hair in waves, warmer where the sun gets at it.
+            wave = value_noise(seed + 26, pos * np.array([0.14, 0.09, 0.14]))
+            rgb = rgb * (1.1 - 0.22 * fall + 0.1 * (lock - 0.5) + 0.14 * (hair - 0.5) + 0.34 * (wave - 0.5))[..., None]
+            rgb = rgb * (1 + np.clip(wave - 0.55, 0, 1)[..., None] * np.array([0.5, 0.26, 0.02]))
+            rgb[fall > 0.93] *= 0.9
         if face == "bottom":
             rgb *= 0.72
-        if pattern == "rosettes" and kind == "coat":
-            # Broken rings on the back and the flanks, bars on the legs.
-            seam, _ = scales(seed + 40, pos * np.array([0.26, 0.26, 0.2]))
-            ring = (seam > 0.1) & (seam < 0.34) & (n > 0.36) & (t < 0.7)
-            rgb[ring] = rgb[ring] * 0.42 + np.array(mark) * 0.5
+        if cat and kind == "coat":
+            if name == "Smilodon":
+                # Broken rings with a warm middle on the flanks, dwindling to spots below and on the legs.
+                seam, _ = scales(seed + 40, pos * np.array([0.42, 0.42, 0.34]))
+                size_ = np.clip(1.1 - t * 0.9, 0.15, 1)
+                ring = (seam > 0.5 - 0.2 * size_) & (seam < 0.5 + 0.2 * size_) & (n > 0.26) & (t < 0.86)
+                core = (seam >= 0.5 + 0.2 * size_) & (t < 0.6)
+                rgb[core] = rgb[core] * 0.8 + np.array(accent, float) * 0.2
+                rgb[ring] = rgb[ring] * 0.3 + np.array(mark, float) * 0.7
+            # A darker line along the spine.
+            spine = (np.abs(pos[..., 0]) < 1.1) & (face == "top")
+            rgb[spine] = rgb[spine] * 0.72 + np.array(mark, float) * 0.2
         if kind in ("fringe", "tuft") and face not in ("top", "bottom"):
             f = (gy + 1) / h
             up = f if kind == "fringe" else 1 - f
@@ -1317,6 +1445,15 @@ def shade(sp, kind, face, pos, t, gx, gy, w, h, seed, name=None):
             rgb *= (0.86 + 0.24 * f)[..., None]
         elif kind in ("fringe", "tuft"):
             alpha[:] = 0
+    elif kind in ("pad", "paw", "nose", "ear", "tip"):
+        # The small parts of a cat: whisker pads, toes, nose, the inside of the ears, the tuft of the tail.
+        base = {"pad": np.array(belly, float) * 0.86 + np.array(side, float) * 0.12, "paw": np.array(belly, float) * 0.94, "nose": np.array((92, 54, 50)), "ear": np.array((150, 104, 88)), "tip": np.array(mark, float) * 0.7}[kind]
+        rgb = c(base) * (0.95 + 0.12 * (n - 0.5) + 0.05 * (grain - 0.5))[..., None]
+        if kind == "pad" and face in ("left", "right", "front"):
+            rgb[(gy % 2 == 1) & (gx % 3 == 1) & (gy < h - 1)] *= 0.8
+        if kind == "paw" and face == "front":
+            rgb[(gx % max(2, w // 4) == 0) & (gx > 0) & (gy > 0)] *= 0.55
+            rgb[(gx % max(2, w // 4) == 1) & (gy == h - 1)] = (46, 38, 34)
     elif kind == "trunk":
         # Bare wrinkled skin with sparse hair.
         rings = value_noise(seed + 22, pos * np.array([0.25, 1.5, 0.25]))
@@ -1349,6 +1486,9 @@ def shade(sp, kind, face, pos, t, gx, gy, w, h, seed, name=None):
         glow_rgb[:] = (70, 130, 170)
         rim = (gx == 0) | (gx == w - 1) | (gy == 0)
         rgb[rim] = rgb[rim] * 0.5 + np.array((228, 244, 252)) * 0.5
+    elif kind == "spark":
+        rgb = c((196, 240, 255)) * (0.8 + 0.3 * fine)[..., None]
+        glow[:], glow_rgb[:] = 255, (150, 226, 255)
     elif kind == "eye":
         rgb, lit = eye(name, face, gx, gy, w, h, back, pattern in ("cracks", "lights"))
         glow[lit] = 255

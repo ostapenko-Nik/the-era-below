@@ -39,6 +39,8 @@
     "lostworld:frost_rune",
     "lostworld:coal_rune",
     "lostworld:amber_block",
-    "lostworld:amber_lamp"
+    "lostworld:amber_lamp",
+    "lostworld:wind_vent",
+    "lostworld:race_bell"
   ]
 }

@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "lostworld:block/vault_root"
+    },
+    "axis=x": {
+      "model": "lostworld:block/vault_root",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z": {
+      "model": "lostworld:block/vault_root",
+      "x": 90
+    }
+  }
+}

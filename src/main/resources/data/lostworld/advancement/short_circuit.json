@@ -1,0 +1,20 @@
+{
+  "parent": "lostworld:sky_isle",
+  "display": {
+    "icon": {
+      "id": "lostworld:wind_vent"
+    },
+    "title": {
+      "translate": "advancement.lostworld.short_circuit"
+    },
+    "description": {
+      "translate": "advancement.lostworld.short_circuit.text"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

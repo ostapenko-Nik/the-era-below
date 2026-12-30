@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "id": "lostworld_trial",
+  "version": "1",
+  "environment": "*",
+  "entrypoints": { "fabric-gametest": ["com.lostworld.trial.ServerTrial"] }
+}

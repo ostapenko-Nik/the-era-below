@@ -408,6 +408,38 @@
             "lostworld:amber_lamp,lostworld:amber_block"
           ]
         ]
+      },
+      {
+        "id": "sky",
+        "icon": "lostworld:vault_root",
+        "pages": [
+          [
+            "text",
+            "sky.1"
+          ],
+          [
+            "text",
+            "sky.2"
+          ]
+        ]
+      },
+      {
+        "id": "race",
+        "icon": "lostworld:race_bell",
+        "pages": [
+          [
+            "text",
+            "race.1"
+          ],
+          [
+            "text",
+            "race.2"
+          ],
+          [
+            "recipe",
+            "lostworld:race_bell,lostworld:wind_vent"
+          ]
+        ]
       }
     ]
   },
@@ -1036,6 +1068,34 @@
             "lostworld:arthropleura"
           ]
         ]
+      },
+      {
+        "id": "quetzalcoatlus",
+        "icon": "lostworld:quetzalcoatlus_spawn_egg",
+        "pages": [
+          [
+            "text",
+            "quetzalcoatlus.1"
+          ],
+          [
+            "entity",
+            "lostworld:quetzalcoatlus"
+          ]
+        ]
+      },
+      {
+        "id": "dimorphodon",
+        "icon": "lostworld:dimorphodon_spawn_egg",
+        "pages": [
+          [
+            "text",
+            "dimorphodon.1"
+          ],
+          [
+            "entity",
+            "lostworld:dimorphodon"
+          ]
+        ]
       }
     ]
   },
@@ -1268,6 +1328,28 @@
           [
             "text",
             "rimecrest.3"
+          ]
+        ]
+      },
+      {
+        "id": "stormcrest",
+        "icon": "lostworld:storm_crest",
+        "pages": [
+          [
+            "text",
+            "stormcrest.1"
+          ],
+          [
+            "entity",
+            "lostworld:stormcrest"
+          ],
+          [
+            "text",
+            "stormcrest.2"
+          ],
+          [
+            "text",
+            "stormcrest.3"
           ]
         ]
       }
@@ -1588,6 +1670,20 @@
           [
             "recipe",
             "lostworld:chitin_leggings,lostworld:chitin_boots"
+          ]
+        ]
+      },
+      {
+        "id": "storm_lance",
+        "icon": "lostworld:storm_lance",
+        "pages": [
+          [
+            "text",
+            "storm_lance.1"
+          ],
+          [
+            "recipe",
+            "lostworld:storm_lance"
           ]
         ]
       }

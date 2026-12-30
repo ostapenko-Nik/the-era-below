@@ -136,6 +136,40 @@ public final class CavernBuilder {
 		gateCamps();
 		animals();
 		glacier.herds();
+		// Comes last, so that everything below is laid out as it always was.
+		SkyBuilder.paint(new Tier(), SkyShape.of(cavern), chunk.getPos());
+	}
+
+	/** This chunk, for the islands under the dome. */
+	private final class Tier implements SkyBuilder.Canvas {
+		@Override
+		public boolean inside(int x, int z) {
+			return CavernBuilder.this.inside(x, z);
+		}
+
+		@Override
+		public BlockState get(BlockPos at) {
+			return chunk.getBlockState(at);
+		}
+
+		@Override
+		public void set(BlockPos at, BlockState state) {
+			chunk.setBlockState(at, state, false);
+		}
+
+		@Override
+		public void chest(BlockPos at, String table) {
+			CavernBuilder.this.chest(at.getX(), at.getY(), at.getZ(), table);
+		}
+
+		@Override
+		public void add(EntityType<? extends Mob> type, net.minecraft.world.phys.Vec3 at, float yaw) {
+			if (inside((int) Math.floor(at.x), (int) Math.floor(at.z))) {
+				Mob mob = create(type);
+				mob.moveTo(at.x, at.y, at.z, yaw, 0);
+				CavernBuilder.this.add(mob);
+			}
+		}
 	}
 
 	// ---- block access ------------------------------------------------------------------------------------------

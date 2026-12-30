@@ -1,0 +1,20 @@
+{
+  "parent": "lostworld:sky_isle",
+  "display": {
+    "icon": {
+      "id": "lostworld:race_bell"
+    },
+    "title": {
+      "translate": "advancement.lostworld.ring_race"
+    },
+    "description": {
+      "translate": "advancement.lostworld.ring_race.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

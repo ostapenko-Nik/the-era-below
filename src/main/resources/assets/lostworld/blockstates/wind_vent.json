@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "lostworld:block/wind_vent"
+      },
+      {
+        "model": "lostworld:block/wind_vent",
+        "y": 90
+      },
+      {
+        "model": "lostworld:block/wind_vent",
+        "y": 180
+      },
+      {
+        "model": "lostworld:block/wind_vent",
+        "y": 270
+      }
+    ]
+  }
+}

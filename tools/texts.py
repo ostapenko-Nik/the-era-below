@@ -162,4 +162,6 @@ def add():
     import expedition
     expedition.add()
     import eras
+    import sky
     eras.add()
+    sky.add()

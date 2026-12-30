@@ -27,6 +27,15 @@ The full tour is in the [description](docs/DESCRIPTION_EN.md).
 2. Put [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api) and the mod into the `mods` folder. Get the mod from [CurseForge](https://www.curseforge.com/minecraft/mc-mods/the-era-below) or from [Releases](../../releases).
 3. In multiplayer, install it on the server and on every client.
 
+### On a server
+
+1. Set up a Fabric server for Minecraft 1.21.1 and start it once.
+2. Put the jar of this mod and Fabric API into its `mods` folder. The mod needs nothing else and has no settings to fill in.
+3. Give it at least 4 GB of memory (`-Xmx4G`): the cavern is large, and players spread out.
+4. Everybody who joins needs the same version of the mod and Fabric API.
+
+Tame beasts, race records, errands and riddles are kept for each player; the polar station, the fate of the glacier and the bosses belong to everybody. `/the_era_below` and `/locate biome` for the sea need operator rights.
+
 You start with a Field Journal that explains the rest. To find the nearest cavern, craft a map from an empty map and a bone, or use `/locate biome lost_world`.
 
 In an existing world the cavern only appears in chunks that have not been generated yet.

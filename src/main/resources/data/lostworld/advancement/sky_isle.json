@@ -1,0 +1,20 @@
+{
+  "parent": "lostworld:root",
+  "display": {
+    "icon": {
+      "id": "lostworld:vault_root"
+    },
+    "title": {
+      "translate": "advancement.lostworld.sky_isle"
+    },
+    "description": {
+      "translate": "advancement.lostworld.sky_isle.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

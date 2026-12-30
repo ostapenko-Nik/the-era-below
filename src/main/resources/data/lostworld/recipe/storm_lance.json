@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "  C",
+    " R ",
+    "A  "
+  ],
+  "key": {
+    "C": {
+      "item": "lostworld:storm_crest"
+    },
+    "R": {
+      "item": "lostworld:vault_root"
+    },
+    "A": {
+      "item": "lostworld:amberite_ingot"
+    }
+  },
+  "result": {
+    "id": "lostworld:storm_lance",
+    "count": 1
+  }
+}

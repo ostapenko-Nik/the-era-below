@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "lostworld:block/vault_root",
+    "side": "lostworld:block/vault_root"
+  }
+}

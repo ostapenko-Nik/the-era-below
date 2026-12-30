@@ -1,0 +1,20 @@
+{
+  "parent": "lostworld:stormcrest",
+  "display": {
+    "icon": {
+      "id": "lostworld:storm_lance"
+    },
+    "title": {
+      "translate": "advancement.lostworld.joust"
+    },
+    "description": {
+      "translate": "advancement.lostworld.joust.text"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

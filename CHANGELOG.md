@@ -1,5 +1,24 @@
 # Changelog
 
+## 2.3.0 - 2026-12-31
+
+### Added: The Sky under the Vault
+- **Hanging islands.** Thirteen islands of ice and rock hang under the dome of every cavern, held by roots as thick as trees. Gardens, nests, chests, and roots as walkways between those that lie close together. They grow in caverns you explored long ago as well.
+- **Three ways up.** Climb the hair on a root that reaches the ground, fly in the saddle, or open a glider over a wind spring: the current holds you and lifts you all the way.
+- **Quetzalcoatlus.** As tall as a giraffe and strong enough for two riders: a friend takes the seat behind you. **Dimorphodons** hunt in flocks between the islands and leave those on the ground alone; feed one and it is yours.
+- **Stormcrest, lord of the air.** Nests on the largest island. It dives, blows you off the edge and calls down lightning. Hit it while its crest glows, and its own lightning strikes it down.
+- **Ring races.** Ring the bell on its island and fly through eleven rings of wind on a glider or a beast. Best times are kept, and bronze, silver and gold each pay a prize once.
+- **Gear:** the storm lance, which hits harder the faster your mount flies, and the wind horn, which throws you into the air. Wind springs and race bells can be crafted.
+- Five journal entries, seven advancements, two new marks on the cavern map.
+
+### Servers
+- Tried where no client code exists, as on a dedicated server: every class, creature, block and item of the mod. Also played by two people over a network: joining, flying together, racing, visiting the sea and the land of the eras. No errors were left. The readme says how to set up a server.
+
+### Changed
+- **Smilodon and cave lion** have new bodies: high shoulders and low hips for one, long legs and a long back for the other, proper paws, muzzles and ears. Short sleek fur instead of a shaggy coat, with rosettes on the Smilodon.
+- **Mammoth, woolly rhinoceros and giant sloth** have calmer fur that shines warm where the light falls.
+- On the back of a flyer the left button now makes your beast strike, harder at speed.
+
 ## 2.2.0 - 2026-12-30
 
 ### Added: The Second Era

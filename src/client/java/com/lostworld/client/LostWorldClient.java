@@ -138,6 +138,11 @@ public class LostWorldClient implements ClientModInitializer {
 		animal(com.lostworld.Eras.GIANT_SLOTH, "giant_sloth", com.lostworld.client.model.GiantSlothLayer::create, 2.9F, 0.5F, false);
 		animal(com.lostworld.Eras.MEGANEURA, "meganeura", com.lostworld.client.model.MeganeuraLayer::create, 1.2F, 1F, false);
 		animal(com.lostworld.Eras.ARTHROPLEURA, "arthropleura", com.lostworld.client.model.ArthropleuraLayer::create, 2.2F, 1F, false);
+		animal(com.lostworld.Sky.QUETZALCOATLUS, "quetzalcoatlus", com.lostworld.client.model.QuetzalcoatlusLayer::create, 3.4F, 0.7F, false);
+		animal(com.lostworld.Sky.DIMORPHODON, "dimorphodon", com.lostworld.client.model.DimorphodonLayer::create, 1.1F, 1F, false);
+		animal(com.lostworld.Sky.STORMCREST, "stormcrest", com.lostworld.client.model.StormcrestLayer::create, 5.6F, 0.6F, true);
+		EntityRendererRegistry.register(com.lostworld.Sky.WIND_RING, WindRingRenderer::new);
+		BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(), com.lostworld.Sky.ROOT_HAIR, com.lostworld.Sky.RACE_BELL);
 		animal(LostWorld.RIMECREST, "rimecrest", RimecrestLayer::create, 4F, 0.44F, true);
 		animal(LostWorld.ASHFANG, "ashfang", AshfangLayer::create, 3.4F, 0.45F, true);
 		animal(LostWorld.MOSS_MATRIARCH, "moss_matriarch", MossMatriarchLayer::create, 3.2F, 0.48F, true);
@@ -241,7 +246,7 @@ public class LostWorldClient implements ClientModInitializer {
 		};
 		// From the saddle the left button belongs to the beast.
 		ClientPreAttackCallback.EVENT.register((client, player, clicks) -> {
-			if (!(player.getVehicle() instanceof Dinosaur mount) || mount.getControllingPassenger() != player || mount instanceof Pteranodon) {
+			if (!(player.getVehicle() instanceof Dinosaur mount) || mount.getControllingPassenger() != player || player.getMainHandItem().is(com.lostworld.Sky.STORM_LANCE)) {
 				return false;
 			}
 			if (clicks > 0) {

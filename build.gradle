@@ -10,6 +10,8 @@ base { archivesName = 'the-era-below' }
 sourceSets {
     // Development-only robot that opens a world and takes the screenshots in docs/. Never packed into the jar.
     shots
+    // Runs the mod where no class of the client exists, as on a dedicated server: gradlew runTrial. Never packed into the jar.
+    trial
 }
 
 loom {
@@ -22,8 +24,19 @@ loom {
         shots {
             sourceSet sourceSets.shots
         }
+        trial {
+            sourceSet sourceSets.trial
+        }
     }
     runs {
+        trial {
+            server()
+            name 'Server trial'
+            source sourceSets.trial
+            runDir 'run-trial'
+            vmArg '-Xmx4G'
+            vmArg '-Dfabric-api.gametest'
+        }
         shaders {
             client()
             name 'Shaders'
@@ -39,6 +52,11 @@ loom {
             vmArg "-Dshots.seed=${findProperty('shotsSeed') ?: 20090701}"
             vmArg "-Dshots.x=${findProperty('shotsX') ?: 0}"
             vmArg "-Dshots.z=${findProperty('shotsZ') ?: 0}"
+            // -Pjoin=host:port sends a second player over the net into the world of the first.
+            if (findProperty('join')) {
+                vmArg '-Dshots.guest=true'
+                programArgs '--quickPlayMultiplayer', findProperty('join'), '--username', 'Guest'
+            }
             // -Pjfr=file.jfr records a profile of the whole run.
             if (findProperty('jfr')) {
                 vmArg "-XX:StartFlightRecording=filename=${findProperty('jfr')},settings=profile,dumponexit=true"
@@ -50,6 +68,7 @@ loom {
 
 configurations {
     shotsImplementation.extendsFrom clientImplementation, implementation
+    trialImplementation.extendsFrom implementation
 }
 
 repositories {
@@ -57,6 +76,7 @@ repositories {
 }
 
 dependencies {
+    trialImplementation sourceSets.main.output
     shotsImplementation sourceSets.main.output
     shotsImplementation sourceSets.client.output
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
@@ -75,6 +95,8 @@ processResources {
 }
 
 afterEvaluate {
+    sourceSets.trial.compileClasspath += sourceSets.main.compileClasspath
+    sourceSets.trial.runtimeClasspath += sourceSets.main.runtimeClasspath
     sourceSets.shots.compileClasspath += sourceSets.client.compileClasspath
     sourceSets.shots.runtimeClasspath += sourceSets.client.runtimeClasspath
 }

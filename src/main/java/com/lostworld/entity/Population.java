@@ -88,14 +88,14 @@ public final class Population {
 		int hunters = 0;
 		int mammoths = 0;
 		// Flyers cover ground quickly: count them as far as chunks are loaded, or new ones would keep coming.
-		List<Pteranodon> sky = level.getEntitiesOfClass(Pteranodon.class, player.getBoundingBox().inflate(RANGE * 3, 300, RANGE * 3), one -> one.isAlive() && one.ownerId() == null);
+		List<Pteranodon> sky = level.getEntitiesOfClass(Pteranodon.class, player.getBoundingBox().inflate(RANGE * 3, 300, RANGE * 3), one -> one.isAlive() && one.ownerId() == null && one.getType() == LostWorld.PTERANODON);
 		int flyers = sky.size();
 		// They turn back to where the players are, so on a long walk a flock would gather overhead.
 		if (flyers > FLYERS + 1) {
 			sky.stream().filter(one -> !one.hooked() && one.distanceToSqr(player) > 50 * 50 && !seen(level, player, one.getBoundingBox())).findFirst().ifPresent(Dinosaur::discard);
 		}
 		for (Dinosaur one : level.getEntitiesOfClass(Dinosaur.class, player.getBoundingBox().inflate(RANGE, 200, RANGE), one -> one.isAlive() && !one.frozen() && one.ownerId() == null && !(one instanceof Boss))) {
-			if (one instanceof Pteranodon) {
+			if (one instanceof Winged) {
 				continue;
 			}
 			if (one.getType() == LostWorld.MAMMOTH) {
@@ -137,6 +137,9 @@ public final class Population {
 		if (flyers < FLYERS) {
 			arrive(level, player, cavern, new Herd(LostWorld.PTERANODON, 1, 1, 1), false);
 		}
+		if (random.nextInt(3) == 0) {
+			tier(level, player, cavern);
+		}
 		Cavern.Zone zone = cavern.column(player.getBlockX(), player.getBlockZ()).zone;
 		boolean scorched = zone == Cavern.Zone.ASH || zone == Cavern.Zone.LAVA;
 		if (scorched || zone == Cavern.Zone.CHASM) {
@@ -147,6 +150,19 @@ public final class Population {
 			arrive(level, player, cavern, pick(night > 0 && random.nextInt(3) > 0 ? NIGHT : PREDATORS, random), false);
 		} else if (ground - hunters < most - teeth) {
 			arrive(level, player, cavern, pick(GRAZERS, random), false);
+		}
+	}
+
+	/** The air between the islands: one great flyer in sight, and a flock where somebody has come up. */
+	private static void tier(ServerLevel level, ServerPlayer player, Cavern cavern) {
+		AABB air = player.getBoundingBox().inflate(RANGE * 1.4, 300, RANGE * 1.4);
+		if (level.getEntitiesOfClass(Quetzalcoatlus.class, air, one -> one.isAlive() && one.ownerId() == null).isEmpty()) {
+			arrive(level, player, cavern, new Herd(com.lostworld.Sky.QUETZALCOATLUS, 1, 1, 1), false);
+		}
+		boolean high = player.getVehicle() instanceof Winged || player.getY() > cavern.column(player.getBlockX(), player.getBlockZ()).floor + 26;
+		int flock = level.getEntitiesOfClass(Dimorphodon.class, air, one -> one.isAlive() && one.ownerId() == null).size();
+		if (flock == 0 || high && flock < 5) {
+			arrive(level, player, cavern, new Herd(com.lostworld.Sky.DIMORPHODON, 1, high ? 4 : 3, high ? 6 : 4), false);
 		}
 	}
 
@@ -423,7 +439,7 @@ public final class Population {
 			return false;
 		}
 		Column c = cavern.column(x, z);
-		boolean flies = type == LostWorld.PTERANODON;
+		boolean flies = type == LostWorld.PTERANODON || type == com.lostworld.Sky.QUETZALCOATLUS || type == com.lostworld.Sky.DIMORPHODON;
 		int y;
 		if (glacier) {
 			if (c.d > 0.85 || cavern.peak(x, z) > 1) {

@@ -48,12 +48,11 @@ import net.minecraft.world.phys.Vec3;
  * down to open ground, walks about on folded wings, looks for food and leaps into the air again. The grappling hook hauls it down,
  * three meals make it tame, and from then on its owner can fly it.
  */
-public class Pteranodon extends Dinosaur {
+public class Pteranodon extends Dinosaur implements Winged {
 	/** Blocks per tick. Its wings span some 17 blocks, so anything slower looks as if it hung in the air. */
 	private static final double CRUISE = 1.05;
 	private static final double SLOWEST = 0.75;
 	private static final double FASTEST = 1.9;
-	private static final int MEALS = 3;
 	private static final int PATIENCE = 700;
 	private static final EntityDataAccessor<Integer> HOOKER = SynchedEntityData.defineId(Pteranodon.class, EntityDataSerializers.INT);
 	/** Whether the player at this machine holds the jump key; set by the client. */
@@ -67,16 +66,7 @@ public class Pteranodon extends Dinosaur {
 	private boolean startled;
 	private float turning;
 
-	/** Client side: eased values for the model, now and one tick ago. */
-	public float bank;
-	public float bankBefore;
-	public float effort = 0.5F;
-	public float effortBefore = 0.5F;
-	public float beat;
-	public float beatBefore;
-	/** 1 when it sits on the ground with folded wings. */
-	public float perch;
-	public float perchBefore;
+	private final Wings wings = new Wings();
 
 	public Pteranodon(EntityType<? extends Pteranodon> type, Level level) {
 		super(type, level);
@@ -100,7 +90,7 @@ public class Pteranodon extends Dinosaur {
 	}
 
 	public static AttributeSupplier.Builder attributes() {
-		return Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 30).add(Attributes.MOVEMENT_SPEED, 0.3).add(Attributes.STEP_HEIGHT, 1.1);
+		return Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 30).add(Attributes.MOVEMENT_SPEED, 0.3).add(Attributes.STEP_HEIGHT, 1.1).add(Attributes.ATTACK_DAMAGE, 7);
 	}
 
 	@Override
@@ -112,6 +102,11 @@ public class Pteranodon extends Dinosaur {
 	protected void defineSynchedData(SynchedEntityData.Builder builder) {
 		super.defineSynchedData(builder);
 		builder.define(HOOKER, -1);
+	}
+
+	/** Meals until it is tame. */
+	protected int mealsNeeded() {
+		return 3;
 	}
 
 	// ---- on the hook -------------------------------------------------------------------------------------------
@@ -214,14 +209,14 @@ public class Pteranodon extends Dinosaur {
 				hookTicks = PATIENCE;
 				meals++;
 				playSound(SoundEvents.GENERIC_EAT, 1.2F, 0.7F);
-				server.sendParticles(meals >= MEALS ? ParticleTypes.HEART : ParticleTypes.HAPPY_VILLAGER, getX(), getY() + 2.6, getZ(), 10, 0.8, 0.5, 0.8, 0);
-				if (meals >= MEALS) {
+				server.sendParticles(meals >= mealsNeeded() ? ParticleTypes.HEART : ParticleTypes.HAPPY_VILLAGER, getX(), getY() + 2.6, getZ(), 10, 0.8, 0.5, 0.8, 0);
+				if (meals >= mealsNeeded()) {
 					bond().adopt(player, 30);
 					setPersistenceRequired();
 					letGo();
 					player.displayClientMessage(Component.translatable("entity.lostworld.pteranodon.tame"), true);
 				} else {
-					player.displayClientMessage(Component.translatable("entity.lostworld.pteranodon.meals", meals, MEALS), true);
+					player.displayClientMessage(Component.translatable("entity.lostworld.pteranodon.meals", meals, mealsNeeded()), true);
 				}
 			}
 			return InteractionResult.sidedSuccess(level().isClientSide);
@@ -295,7 +290,7 @@ public class Pteranodon extends Dinosaur {
 		// Height becomes speed and speed becomes height, as with the wild ones.
 		glide = Mth.clamp(glide + (wanted - glide) * 0.045 + Math.sin(Math.toRadians(getXRot())) * 0.028, 0.08, 2.1);
 		Vec3 course = heading(getYRot(), getXRot()).scale(glide);
-		double lift = (up ? 0.34 : 0) - 0.13 * Math.max(0, 1 - glide / 0.6);
+		double lift = (com.lostworld.item.GliderItem.spring(level(), position()) ? 0.38 : 0) + (up ? 0.34 : 0) - 0.13 * Math.max(0, 1 - glide / 0.6);
 		setDeltaMovement(getDeltaMovement().lerp(course.add(0, lift, 0), 0.3));
 		if (horizontalCollision) {
 			glide *= 0.8;
@@ -306,7 +301,7 @@ public class Pteranodon extends Dinosaur {
 	@Override
 	protected void customServerAiStep() {
 		super.customServerAiStep();
-		if (isVehicle() || frozen()) {
+		if (getControllingPassenger() != null || frozen()) {
 			return;
 		}
 		if (hooked()) {
@@ -331,25 +326,38 @@ public class Pteranodon extends Dinosaur {
 	public void tick() {
 		super.tick();
 		if (level().isClientSide) {
-			bankBefore = bank;
-			effortBefore = effort;
-			beatBefore = beat;
-			perchBefore = perch;
-			perch += ((onGround() ? 1 : 0) - perch) * 0.16F;
-			float turn = Mth.wrapDegrees(getYRot() - yRotO);
-			bank += (Mth.clamp(turn * 0.2F, -1.05F, 1.05F) - bank) * 0.14F;
-			// Hard work on the way up, still wings on the way down, a few lazy beats in level flight.
-			float climb = -getXRot() / 25F;
-			float lazy = Mth.sin((tickCount + getId() * 37) * 0.035F) > 0.35F ? 0.55F : 0.06F;
-			float want = onGround() ? 0 : climb > 0.25F ? 1F : climb < -0.3F ? 0F : lazy;
-			if (hooked() || isVehicle() && climbing.getAsBoolean() && getControllingPassenger() != null && isControlledByLocalInstance()) {
-				want = 1;
-			}
-			effort += (want - effort) * 0.09F;
-			// Short, hurried beats while it takes off or settles down.
-			boolean slow = !onGround() && position().subtract(xo, yo, zo).horizontalDistanceSqr() < 0.36;
-			beat += 0.2F + (slow ? 0.36F : 0.22F) * effort;
+			wings.tick(this, hooked() || isVehicle() && climbing.getAsBoolean() && getControllingPassenger() != null && isControlledByLocalInstance());
 		}
+	}
+
+	@Override
+	public Wings wings() {
+		return wings;
+	}
+
+	/** A shove from a ring of wind or from below. */
+	public void gust(double push) {
+		glide = Math.min(2.4, glide + push);
+	}
+
+	/** Ridden, it strikes at whatever is in front of its beak, and the harder the faster it flies. */
+	@Override
+	protected void land(Action action) {
+		if (action != Action.BITE || getControllingPassenger() == null) {
+			super.land(action);
+			return;
+		}
+		Vec3 ahead = heading(getYRot(), getXRot());
+		double pace = position().subtract(xOld, yOld, zOld).length();
+		float damage = (float) (getAttributeValue(Attributes.ATTACK_DAMAGE) * bond().rider() * (0.8 + 0.6 * Math.min(1.8, pace)));
+		boolean any = false;
+		for (LivingEntity victim : level().getEntitiesOfClass(LivingEntity.class, getBoundingBox().move(ahead.scale(getBbWidth() * 0.7 + 1)).inflate(1.6), this::isPrey)) {
+			if (!hasPassenger(victim) && victim.hurt(damageSources().mobAttack(this), damage)) {
+				victim.knockback(1, -ahead.x, -ahead.z);
+				any = true;
+			}
+		}
+		playSound(any ? SoundEvents.PLAYER_ATTACK_STRONG : SoundEvents.PHANTOM_BITE, 1.2F, 0.7F);
 	}
 
 	@Override
@@ -425,7 +433,7 @@ public class Pteranodon extends Dinosaur {
 
 		@Override
 		public boolean canUse() {
-			return !hooked() && !isVehicle() && !frozen();
+			return !hooked() && getControllingPassenger() == null && !frozen();
 		}
 
 		@Override
@@ -870,7 +878,7 @@ public class Pteranodon extends Dinosaur {
 		}
 	}
 
-	private static Vec3 heading(double yaw, double pitch) {
+	static Vec3 heading(double yaw, double pitch) {
 		double a = Math.toRadians(yaw);
 		double b = Math.toRadians(pitch);
 		return new Vec3(-Math.sin(a) * Math.cos(b), -Math.sin(b), Math.cos(a) * Math.cos(b));
