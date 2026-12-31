@@ -48,6 +48,7 @@ import com.lostworld.client.model.TrilobiteLayer;
 import com.lostworld.client.model.IchthyosaurLayer;
 import com.lostworld.client.model.MosasaurLayer;
 import com.lostworld.client.model.HarkerLayer;
+import com.lostworld.client.platform.ClientPlatform;
 import com.lostworld.entity.Dinosaur;
 import com.lostworld.entity.PetOrder;
 import com.lostworld.entity.Pteranodon;
@@ -55,19 +56,6 @@ import com.lostworld.item.ArmorSets;
 import com.lostworld.item.CavernMapItem;
 import com.lostworld.item.GuideBookItem;
 
-import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.rendering.v1.ArmorRenderer;
-import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
-import net.fabricmc.fabric.api.client.rendering.v1.DimensionRenderingRegistry;
-import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;
-import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRendererRegistrationCallback;
-import net.fabricmc.fabric.api.event.client.player.ClientPreAttackCallback;
-import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
-import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
-import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
-import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
@@ -81,7 +69,7 @@ import net.minecraft.client.renderer.entity.NoopRenderer;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.world.entity.EntityType;
 
-public class LostWorldClient implements ClientModInitializer {
+public final class LostWorldClient {
 	/** How each animal is drawn, for whatever else shows one. */
 	record Look(ModelLayerLocation layer, ResourceLocation texture, float size, float pace, boolean glows) {
 	}
@@ -91,7 +79,7 @@ public class LostWorldClient implements ClientModInitializer {
 
 	private static void bones(EntityType<?> type, String name, Supplier<LayerDefinition> layer) {
 		ModelLayerLocation location = new ModelLayerLocation(LostWorld.id(name + "_bones"), "main");
-		EntityModelLayerRegistry.registerModelLayer(location, layer::get);
+		ClientPlatform.layer(location, layer);
 		Look alive = LOOKS.get(LostWorld.id(name));
 		BONES.put(LostWorld.id(name), new Look(location, LostWorld.id("textures/entity/" + name + "_bones.png"), alive.size(), alive.pace(), false));
 	}
@@ -99,18 +87,20 @@ public class LostWorldClient implements ClientModInitializer {
 	/** Size is blocks per 16 model pixels; pace slows the legs of big animals down. */
 	private static <T extends Dinosaur> void animal(EntityType<T> type, String name, Supplier<LayerDefinition> layer, float size, float pace, boolean glows) {
 		ModelLayerLocation location = new ModelLayerLocation(LostWorld.id(name), "main");
-		EntityModelLayerRegistry.registerModelLayer(location, layer::get);
+		ClientPlatform.layer(location, layer);
 		LOOKS.put(LostWorld.id(name), new Look(location, LostWorld.id("textures/entity/" + name + ".png"), size, pace, glows));
-		EntityRendererRegistry.register(type, context -> new DinosaurRenderer<>(context, new DinoModel<>(context.bakeLayer(location), pace), name, size, type.getWidth() * 0.6F, glows));
+		ClientPlatform.renderer(type, context -> new DinosaurRenderer<>(context, new DinoModel<>(context.bakeLayer(location), pace), name, size, type.getWidth() * 0.6F, glows));
 	}
 
-	@Override
-	public void onInitializeClient() {
+	private LostWorldClient() {
+	}
+
+	public static void register() {
 		Coats.register();
-		BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(), com.lostworld.Homestead.NEST, com.lostworld.Homestead.TROUGH, com.lostworld.Homestead.GONG);
-		BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(),
+		ClientPlatform.blocks(RenderType.cutout(), com.lostworld.Homestead.NEST, com.lostworld.Homestead.TROUGH, com.lostworld.Homestead.GONG);
+		ClientPlatform.blocks(RenderType.cutout(),
 			LostWorld.GIANT_FERN, LostWorld.HORSETAIL, LostWorld.DAWN_BLOOM, LostWorld.SNAPPER_PLANT);
-		BlockRenderLayerMap.INSTANCE.putBlock(LostWorld.CLEAR_ICE, RenderType.translucent());
+		ClientPlatform.blocks(RenderType.translucent(), LostWorld.CLEAR_ICE);
 		BlockEntityRenderers.register(LostWorld.SUNBEAM_ICE_ENTITY, context -> new SunbeamRenderer());
 
 		animal(LostWorld.BRACHIOSAURUS, "brachiosaurus", BrachiosaurusLayer::create, 4.6F, 0.36F, false);
@@ -141,11 +131,11 @@ public class LostWorldClient implements ClientModInitializer {
 		animal(com.lostworld.Sky.QUETZALCOATLUS, "quetzalcoatlus", com.lostworld.client.model.QuetzalcoatlusLayer::create, 3.4F, 0.7F, false);
 		animal(com.lostworld.Sky.DIMORPHODON, "dimorphodon", com.lostworld.client.model.DimorphodonLayer::create, 1.1F, 1F, false);
 		animal(com.lostworld.Sky.STORMCREST, "stormcrest", com.lostworld.client.model.StormcrestLayer::create, 5.6F, 0.6F, true);
-		EntityRendererRegistry.register(com.lostworld.Sky.WIND_RING, WindRingRenderer::new);
+		ClientPlatform.renderer(com.lostworld.Sky.WIND_RING, WindRingRenderer::new);
 		animal(com.lostworld.Deep.HELICOPRION, "helicoprion", com.lostworld.client.model.HelicoprionLayer::create, 2.4F, 1F, false);
 		animal(com.lostworld.Deep.BASILOSAURUS, "basilosaurus", com.lostworld.client.model.BasilosaurusLayer::create, 3F, 1F, false);
 		animal(com.lostworld.Deep.ANOMALOCARIS, "anomalocaris", com.lostworld.client.model.AnomalocarisLayer::create, 1.1F, 1F, false);
-		BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(), com.lostworld.Sky.ROOT_HAIR, com.lostworld.Sky.RACE_BELL);
+		ClientPlatform.blocks(RenderType.cutout(), com.lostworld.Sky.ROOT_HAIR, com.lostworld.Sky.RACE_BELL);
 		animal(LostWorld.RIMECREST, "rimecrest", RimecrestLayer::create, 4F, 0.44F, true);
 		animal(LostWorld.ASHFANG, "ashfang", AshfangLayer::create, 3.4F, 0.45F, true);
 		animal(LostWorld.MOSS_MATRIARCH, "moss_matriarch", MossMatriarchLayer::create, 3.2F, 0.48F, true);
@@ -169,65 +159,31 @@ public class LostWorldClient implements ClientModInitializer {
 		bones(LostWorld.MAMMOTH, "mammoth", MammothBonesLayer::create);
 		bones(LostWorld.PLESIOSAUR, "plesiosaur", PlesiosaurBonesLayer::create);
 		bones(LostWorld.MOSASAUR, "mosasaur", MosasaurBonesLayer::create);
-		BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(), LostWorld.SPORE_TUFT, LostWorld.BEAST_TRAP, LostWorld.DISPLAY_CASE, LostWorld.PEARL_CLAM, LostWorld.BRONZE_MIRROR);
+		ClientPlatform.blocks(RenderType.cutout(), LostWorld.SPORE_TUFT, LostWorld.BEAST_TRAP, LostWorld.DISPLAY_CASE, LostWorld.PEARL_CLAM, LostWorld.BRONZE_MIRROR);
 		BlockEntityRenderers.register(LostWorld.BEAM_LENS_ENTITY, context -> new BeamRenderer());
-		net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.registerGlobalReceiver(com.lostworld.item.PageNote.TYPE, (note, context) -> PageScreen.open(note.page(), note.way()));
-		BlockRenderLayerMap.INSTANCE.putBlock(LostWorld.UNDERTOW, RenderType.translucent());
+		ClientPlatform.hear(com.lostworld.item.PageNote.TYPE, note -> PageScreen.open(note.page(), note.way()));
+		ClientPlatform.blocks(RenderType.translucent(), LostWorld.UNDERTOW);
 		BlockEntityRenderers.register(LostWorld.MAELSTROM_ENTITY, context -> new MaelstromRenderer());
 		Trophies.register();
 		BlockEntityRenderers.register(LostWorld.TROPHY_ENTITY, ExhibitRenderer::new);
 		BlockEntityRenderers.register(LostWorld.SKELETON_STAND_ENTITY, ExhibitRenderer::new);
 		BlockEntityRenderers.register(LostWorld.DISPLAY_CASE_ENTITY, ExhibitRenderer::new);
-		EntityRendererRegistry.register(LostWorld.SMOKE_BOMB_ENTITY, ThrownItemRenderer::new);
-		EntityRendererRegistry.register(LostWorld.SMOKE_CLOUD, NoopRenderer::new);
-		EntityRendererRegistry.register(LostWorld.BONE_BOAT_ENTITY, BoneBoatRenderer::new);
+		ClientPlatform.renderer(LostWorld.SMOKE_BOMB_ENTITY, ThrownItemRenderer::new);
+		ClientPlatform.renderer(LostWorld.SMOKE_CLOUD, NoopRenderer::new);
+		ClientPlatform.renderer(LostWorld.BONE_BOAT_ENTITY, BoneBoatRenderer::new);
 		for (ArmorSets set : ArmorSets.values()) {
-			ArmorRenderer.register(new PathfinderRenderer(set.id), set.items);
+			ClientPlatform.armour(new PathfinderRenderer(set.id), set.items);
 		}
-		LivingEntityFeatureRendererRegistrationCallback.EVENT.register((type, renderer, helper, context) -> {
-			if (renderer instanceof PlayerRenderer player) {
-				helper.register(new GliderLayer(player));
-			}
-		});
-		DimensionRenderingRegistry.registerDimensionEffects(LostWorld.id("hushed_sea"), new DimensionSpecialEffects(Float.NaN, true, DimensionSpecialEffects.SkyType.NONE, false, false) {
-			@Override
-			public Vec3 getBrightnessDependentFogColor(Vec3 color, float brightness) {
-				return color;
-			}
-
-			@Override
-			public boolean isFoggyAt(int x, int z) {
-				return false;
-			}
-		});
-		DimensionRenderingRegistry.registerDimensionEffects(LostWorld.id("heart"), new DimensionSpecialEffects(Float.NaN, true, DimensionSpecialEffects.SkyType.NONE, false, false) {
-			@Override
-			public Vec3 getBrightnessDependentFogColor(Vec3 color, float brightness) {
-				return color;
-			}
-
-			@Override
-			public boolean isFoggyAt(int x, int z) {
-				return false;
-			}
-		});
-		DimensionRenderingRegistry.registerDimensionEffects(LostWorld.id("below_abyss"), new DimensionSpecialEffects(Float.NaN, true, DimensionSpecialEffects.SkyType.NONE, false, false) {
-			@Override
-			public Vec3 getBrightnessDependentFogColor(Vec3 color, float brightness) {
-				return color;
-			}
-
-			@Override
-			public boolean isFoggyAt(int x, int z) {
-				return false;
-			}
-		});
-		BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(), com.lostworld.Deep.TUBE_WORMS, com.lostworld.Deep.GLOW_POLYP);
-		BlockRenderLayerMap.INSTANCE.putBlock(com.lostworld.Deep.RIFT_GATE, RenderType.translucent());
-		EntityRendererRegistry.register(com.lostworld.Deep.LEVIATHAN, LeviathanRenderer::new);
-		EntityRendererRegistry.register(com.lostworld.Deep.LEECH, LeechRenderer::new);
-		EntityRendererRegistry.register(com.lostworld.Deep.CHARIOT, TideChariotRenderer::new);
-		ClientTickEvents.END_WORLD_TICK.register(world -> {
+		ClientPlatform.onPlayers(GliderLayer::new);
+		ClientPlatform.effects(LostWorld.id("hushed_sea"), new Vault());
+		ClientPlatform.effects(LostWorld.id("heart"), new Vault());
+		ClientPlatform.effects(LostWorld.id("below_abyss"), new Vault());
+		ClientPlatform.blocks(RenderType.cutout(), com.lostworld.Deep.TUBE_WORMS, com.lostworld.Deep.GLOW_POLYP);
+		ClientPlatform.blocks(RenderType.translucent(), com.lostworld.Deep.RIFT_GATE);
+		ClientPlatform.renderer(com.lostworld.Deep.LEVIATHAN, LeviathanRenderer::new);
+		ClientPlatform.renderer(com.lostworld.Deep.LEECH, LeechRenderer::new);
+		ClientPlatform.renderer(com.lostworld.Deep.CHARIOT, TideChariotRenderer::new);
+		ClientPlatform.eachWorldTick(world -> {
 			// Everything has moved: whoever stands on a Leviathan goes along with it.
 			var player = Minecraft.getInstance().player;
 			com.lostworld.entity.Leviathan.SEEN.removeIf(beast -> beast.isRemoved() || beast.level() != world);
@@ -237,29 +193,19 @@ public class LostWorldClient implements ClientModInitializer {
 				}
 			}
 		});
-		DimensionRenderingRegistry.registerDimensionEffects(LostWorld.id("eras"), new DimensionSpecialEffects(Float.NaN, true, DimensionSpecialEffects.SkyType.NONE, false, false) {
-			@Override
-			public Vec3 getBrightnessDependentFogColor(Vec3 color, float brightness) {
-				return color;
-			}
-
-			@Override
-			public boolean isFoggyAt(int x, int z) {
-				return false;
-			}
-		});
-		BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(), com.lostworld.Eras.CALAMITE);
-		BlockRenderLayerMap.INSTANCE.putBlock(com.lostworld.Eras.GATE, RenderType.translucent());
-		BlockRenderLayerMap.INSTANCE.putBlock(com.lostworld.Glacier.GATE, RenderType.translucent());
-		BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(), com.lostworld.Glacier.BRAZIER, com.lostworld.Glacier.HEART_BLOCK);
-		ClientPlayNetworking.registerGlobalReceiver(com.lostworld.world.FateNote.TYPE, (note, context) -> Minecraft.getInstance().setScreen(new FateScreen(note.heart())));
+		ClientPlatform.effects(LostWorld.id("eras"), new Vault());
+		ClientPlatform.blocks(RenderType.cutout(), com.lostworld.Eras.CALAMITE);
+		ClientPlatform.blocks(RenderType.translucent(), com.lostworld.Eras.GATE);
+		ClientPlatform.blocks(RenderType.translucent(), com.lostworld.Glacier.GATE);
+		ClientPlatform.blocks(RenderType.cutout(), com.lostworld.Glacier.BRAZIER, com.lostworld.Glacier.HEART_BLOCK);
+		ClientPlatform.hear(com.lostworld.world.FateNote.TYPE, note -> Minecraft.getInstance().setScreen(new FateScreen(note.heart())));
 		SolidModels.register();
-		BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(), com.lostworld.Expedition.BOARD, com.lostworld.Expedition.PYLON);
+		ClientPlatform.blocks(RenderType.cutout(), com.lostworld.Expedition.BOARD, com.lostworld.Expedition.PYLON);
 		BlockEntityRenderers.register(com.lostworld.Expedition.PYLON_ENTITY, context -> new CableRenderer());
-		EntityRendererRegistry.register(com.lostworld.Expedition.SETTLER, SettlerRenderer::new);
-		EntityRendererRegistry.register(com.lostworld.Expedition.CABIN, CableCabinRenderer::new);
-		EntityRendererRegistry.register(com.lostworld.Expedition.BATHYSCAPHE, BathyscapheRenderer::new);
-		ClientPlayNetworking.registerGlobalReceiver(com.lostworld.world.StationNote.TYPE, (note, context) -> StationScreen.show(note.data()));
+		ClientPlatform.renderer(com.lostworld.Expedition.SETTLER, SettlerRenderer::new);
+		ClientPlatform.renderer(com.lostworld.Expedition.CABIN, CableCabinRenderer::new);
+		ClientPlatform.renderer(com.lostworld.Expedition.BATHYSCAPHE, BathyscapheRenderer::new);
+		ClientPlatform.hear(com.lostworld.world.StationNote.TYPE, note -> StationScreen.show(note.data()));
 		com.lostworld.entity.Bathyscaphe.helm = () -> {
 			var player = Minecraft.getInstance().player;
 			if (player == null) {
@@ -273,32 +219,39 @@ public class LostWorldClient implements ClientModInitializer {
 				Quake.footfall(dino.distanceTo(Minecraft.getInstance().player), weight);
 			}
 		};
-		// From the saddle the left button belongs to the beast.
-		ClientPreAttackCallback.EVENT.register((client, player, clicks) -> {
-			if (!(player.getVehicle() instanceof Dinosaur mount) || mount.getControllingPassenger() != player || player.getMainHandItem().is(com.lostworld.Sky.STORM_LANCE)) {
-				return false;
-			}
-			if (clicks > 0) {
-				ClientPlayNetworking.send(new PetOrder(mount.getId(), PetOrder.STRIKE));
-			}
-			return true;
-		});
-		ArmorRenderer.register(new PathfinderRenderer("pathfinder"), LostWorld.PATHFINDER_HELMET, LostWorld.PATHFINDER_CHESTPLATE, LostWorld.PATHFINDER_LEGGINGS, LostWorld.PATHFINDER_BOOTS);
-		EntityRendererRegistry.register(LostWorld.ROPE_ANCHOR, NoopRenderer::new);
-		EntityRendererRegistry.register(LostWorld.RISING_CHEST, RisingChestRenderer::new);
-		WorldRenderEvents.AFTER_ENTITIES.register(RopeRenderer::render);
-		ClientTickEvents.END_CLIENT_TICK.register(Quake::tick);
+		ClientPlatform.armour(new PathfinderRenderer("pathfinder"), LostWorld.PATHFINDER_HELMET, LostWorld.PATHFINDER_CHESTPLATE, LostWorld.PATHFINDER_LEGGINGS, LostWorld.PATHFINDER_BOOTS);
+		ClientPlatform.renderer(LostWorld.ROPE_ANCHOR, NoopRenderer::new);
+		ClientPlatform.renderer(LostWorld.RISING_CHEST, RisingChestRenderer::new);
+		ClientPlatform.afterEntities(RopeRenderer::render);
+		ClientPlatform.eachTick(Quake::tick);
 		Pteranodon.climbing = () -> Minecraft.getInstance().player != null && Minecraft.getInstance().player.input.jumping;
-		EntityRendererRegistry.register(LostWorld.SPORE_BOMB_ENTITY, ThrownItemRenderer::new);
+		ClientPlatform.renderer(LostWorld.SPORE_BOMB_ENTITY, ThrownItemRenderer::new);
 		GuideBookItem.opener = GuideScreen::open;
 		CavernMapItem.opener = MapScreen::open;
-		HudRenderCallback.EVENT.register(Tracker::render);
-		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> Tracker.clear());
-		ClientTickEvents.END_CLIENT_TICK.register(Tracker::tick);
+		ClientPlatform.hud(Tracker::render);
+		ClientPlatform.left(Tracker::clear);
+		ClientPlatform.eachTick(Tracker::tick);
 
-		ClientTickEvents.END_CLIENT_TICK.register(Weather::tick);
-		ClientTickEvents.END_CLIENT_TICK.register(Atmosphere::tick);
-		ClientPlayNetworking.registerGlobalReceiver(com.lostworld.world.SeasonNote.TYPE, (note, context) -> Weather.hear(note));
-		ClientTickEvents.END_CLIENT_TICK.register(client -> DistantLand.tick());
+		ClientPlatform.eachTick(Weather::tick);
+		ClientPlatform.eachTick(Atmosphere::tick);
+		ClientPlatform.hear(com.lostworld.world.SeasonNote.TYPE, note -> Weather.hear(note));
+		ClientPlatform.eachTick(client -> DistantLand.tick());
+	}
+
+	/** No sun, no clouds, and the fog keeps the colour it is given. */
+	private static final class Vault extends DimensionSpecialEffects {
+		Vault() {
+			super(Float.NaN, true, SkyType.NONE, false, false);
+		}
+
+		@Override
+		public Vec3 getBrightnessDependentFogColor(Vec3 color, float brightness) {
+			return color;
+		}
+
+		@Override
+		public boolean isFoggyAt(int x, int z) {
+			return false;
+		}
 	}
 }

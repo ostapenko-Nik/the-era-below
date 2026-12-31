@@ -1,14 +1,15 @@
 package com.lostworld.client;
 
+import com.lostworld.client.platform.ClientPlatform;
 import com.lostworld.LostWorld;
 import com.lostworld.client.model.PathfinderModel;
 import com.mojang.blaze3d.vertex.PoseStack;
 
-import net.fabricmc.fabric.api.client.rendering.v1.ArmorRenderer;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -16,7 +17,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 
 /** Draws the Pathfinder set, or one cut to the same pattern, on whoever wears it, then its crystals once more at full brightness. */
-public class PathfinderRenderer implements ArmorRenderer {
+public class PathfinderRenderer implements ClientPlatform.Armour {
 	private final ResourceLocation[] skin;
 	private final ResourceLocation[] glow;
 	private HumanoidModel<LivingEntity> outer;
@@ -59,7 +60,7 @@ public class PathfinderRenderer implements ArmorRenderer {
 		model.body.visible = slot == EquipmentSlot.CHEST || slot == EquipmentSlot.LEGS;
 		model.rightArm.visible = model.leftArm.visible = slot == EquipmentSlot.CHEST;
 		model.rightLeg.visible = model.leftLeg.visible = slot == EquipmentSlot.LEGS || slot == EquipmentSlot.FEET;
-		ArmorRenderer.renderPart(pose, buffers, light, stack, model, skin[layer]);
+		model.renderToBuffer(pose, ItemRenderer.getArmorFoilBuffer(buffers, RenderType.armorCutoutNoCull(skin[layer]), stack.hasFoil()), light, OverlayTexture.NO_OVERLAY);
 		model.renderToBuffer(pose, buffers.getBuffer(RenderType.armorCutoutNoCull(glow[layer])), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
 	}
 }

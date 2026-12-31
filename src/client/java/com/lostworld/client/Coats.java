@@ -5,12 +5,11 @@ import java.io.InputStream;
 import java.util.HashMap;
 import java.util.Map;
 
+import com.lostworld.client.platform.ClientPlatform;
 import com.lostworld.LostWorld;
 import com.lostworld.entity.Genes;
 import com.mojang.blaze3d.platform.NativeImage;
 
-import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
-import net.fabricmc.fabric.api.resource.SimpleSynchronousResourceReloadListener;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.resources.ResourceLocation;
@@ -31,17 +30,9 @@ final class Coats {
 	}
 
 	static void register() {
-		ResourceManagerHelper.get(PackType.CLIENT_RESOURCES).registerReloadListener(new SimpleSynchronousResourceReloadListener() {
-			@Override
-			public ResourceLocation getFabricId() {
-				return LostWorld.id("coats");
-			}
-
-			@Override
-			public void onResourceManagerReload(ResourceManager manager) {
-				MADE.values().forEach(Minecraft.getInstance().getTextureManager()::release);
-				MADE.clear();
-			}
+		ClientPlatform.afterReload("coats", () -> {
+			MADE.values().forEach(Minecraft.getInstance().getTextureManager()::release);
+			MADE.clear();
 		});
 	}
 

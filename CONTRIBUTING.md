@@ -11,8 +11,9 @@ Open an [issue](../../issues/new/choose) with the mod version, the list of other
 You need JDK 21.
 
 ```
-./gradlew build          # the jar appears in build/libs
-./gradlew runClient      # starts the game with the mod
+./gradlew build              # the jar for Fabric appears in build/libs
+./gradlew -p neoforge build  # the one for NeoForge in neoforge/build/libs
+./gradlew runClient          # starts the game with the mod
 ```
 
 ## Generated files

@@ -10,8 +10,6 @@ import com.lostworld.LostWorld;
 import com.lostworld.world.Cavern;
 import com.lostworld.world.CavernHost;
 
-import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.screens.TitleScreen;
@@ -41,7 +39,7 @@ import net.minecraft.world.level.levelgen.presets.WorldPresets;
  * {@code name  play rope|ride|boss|egg} a scripted scene with real input
  * {@code name  run command}              runs a command and logs its output
  */
-public class ShotBot implements ClientModInitializer {
+public class ShotBot {
 	private int waited;
 	private boolean hidden;
 	private net.minecraft.client.gui.screens.Screen asked;
@@ -63,8 +61,7 @@ public class ShotBot implements ClientModInitializer {
 	private volatile boolean placed;
 	private volatile boolean skip;
 
-	@Override
-	public void onInitializeClient() {
+	public void begin() {
 		try {
 			for (String line : Boolean.getBoolean("shots.guest") ? List.<String>of() : Files.readAllLines(Path.of("shots.txt"))) {
 				if (!line.isBlank() && !line.startsWith("#")) {
@@ -74,7 +71,7 @@ public class ShotBot implements ClientModInitializer {
 		} catch (IOException e) {
 			throw new IllegalStateException(e);
 		}
-		ClientTickEvents.END_CLIENT_TICK.register(this::tick);
+		com.lostworld.client.platform.ClientPlatform.eachTick(this::tick);
 	}
 
 	private void tick(Minecraft client) {

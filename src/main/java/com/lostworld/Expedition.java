@@ -10,16 +10,11 @@ import com.lostworld.entity.CableCabin;
 import com.lostworld.entity.Settler;
 import com.lostworld.item.BathyscapheItem;
 import com.lostworld.item.CableSpoolItem;
+import com.lostworld.platform.Platform;
 import com.lostworld.world.Station;
 import com.lostworld.world.StationNote;
 import com.lostworld.world.StationOrder;
 
-import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
-import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
-import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
-import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.tags.DamageTypeTags;
@@ -57,25 +52,24 @@ public final class Expedition {
 	}
 
 	private static <T extends net.minecraft.world.entity.Entity> EntityType<T> entity(String name, EntityType.Builder<T> builder) {
-		return Registry.register(BuiltInRegistries.ENTITY_TYPE, LostWorld.id(name), builder.build());
+		return Registry.register(BuiltInRegistries.ENTITY_TYPE, LostWorld.id(name), Platform.build(builder, LostWorld.id(name)));
 	}
 
 	static void register() {
-		FabricDefaultAttributeRegistry.register(SETTLER, Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 20).add(Attributes.MOVEMENT_SPEED, 0.3).add(Attributes.STEP_HEIGHT, 1.1));
-		PayloadTypeRegistry.playS2C().register(StationNote.TYPE, StationNote.CODEC);
-		PayloadTypeRegistry.playC2S().register(StationOrder.TYPE, StationOrder.CODEC);
-		ServerPlayNetworking.registerGlobalReceiver(StationOrder.TYPE, (order, context) -> Station.order(context.player(), order));
-		ServerTickEvents.END_SERVER_TICK.register(server -> Station.tick(server.overworld()));
-		ServerLifecycleEvents.SERVER_STOPPED.register(server -> Station.forget());
+		Platform.attributes(SETTLER, Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 20).add(Attributes.MOVEMENT_SPEED, 0.3).add(Attributes.STEP_HEIGHT, 1.1));
+		Platform.toClient(StationNote.TYPE, StationNote.CODEC);
+		Platform.toServer(StationOrder.TYPE, StationOrder.CODEC, (order, player) -> Station.order(player, order));
+		Platform.eachTick(server -> Station.tick(server.overworld()));
+		Platform.stopped(server -> Station.forget());
 		// Inside the bathyscaphe it is the hull that suffers.
-		ServerLivingEntityEvents.ALLOW_DAMAGE.register((entity, source, amount) -> {
+		Platform.shield((entity, source, amount) -> {
 			if (entity.getVehicle() instanceof Bathyscaphe craft && !source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
 				craft.struck(amount);
 				return false;
 			}
 			return true;
 		});
-		ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
+		Platform.afterDeath((entity, source) -> {
 			if (source.getEntity() instanceof net.minecraft.server.level.ServerPlayer player) {
 				Station.hunted(player, entity);
 			}

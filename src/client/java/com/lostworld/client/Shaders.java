@@ -3,8 +3,8 @@ package com.lostworld.client;
 import java.lang.reflect.Method;
 
 import com.lostworld.LostWorld;
+import com.lostworld.platform.Platform;
 
-import net.fabricmc.loader.api.FabricLoader;
 
 /** Asks Iris, if it is there, what it is drawing. Goes through reflection, so the mod neither needs nor ships it. */
 final class Shaders {
@@ -12,7 +12,7 @@ final class Shaders {
 	private static Method shadows;
 
 	static {
-		if (FabricLoader.getInstance().isModLoaded("iris")) {
+		if (Platform.loaded("iris")) {
 			try {
 				Class<?> api = Class.forName("net.irisshaders.iris.api.v0.IrisApi");
 				iris = api.getMethod("getInstance").invoke(null);

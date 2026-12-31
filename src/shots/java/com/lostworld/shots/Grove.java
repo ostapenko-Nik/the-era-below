@@ -9,7 +9,6 @@ import com.lostworld.LostWorld;
 import com.lostworld.entity.Dinosaur;
 import com.lostworld.world.Cavern;
 
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -120,8 +119,8 @@ final class Grove {
 		if (!listening) {
 			listening = true;
 			long[] begun = new long[1];
-			ServerTickEvents.START_SERVER_TICK.register(server -> begun[0] = System.nanoTime());
-			ServerTickEvents.END_SERVER_TICK.register(server -> {
+			com.lostworld.shots.platform.Stage.beforeServerTick(server -> begun[0] = System.nanoTime());
+			com.lostworld.platform.Platform.eachTick(server -> {
 				if (busy) {
 					// The first seconds belong to chunks that still arrive.
 					spent += left < total - 300 ? System.nanoTime() - begun[0] : 0;

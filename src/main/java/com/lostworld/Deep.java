@@ -17,12 +17,12 @@ import com.lostworld.item.EchoSounderItem;
 import com.lostworld.item.SongShellItem;
 import com.lostworld.item.TideChariotItem;
 import com.lostworld.item.CurrentSpearItem;
+import com.lostworld.platform.Platform;
 import com.lostworld.world.DeepGate;
 import com.lostworld.world.DeepGenerator;
 import com.lostworld.world.DeepShape;
 import com.lostworld.world.SeaShape.Place;
 
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -101,7 +101,7 @@ public final class Deep {
 	}
 
 	private static <T extends Entity> EntityType<T> entity(String name, EntityType.Builder<T> builder) {
-		return Registry.register(BuiltInRegistries.ENTITY_TYPE, LostWorld.id(name), builder.build());
+		return Registry.register(BuiltInRegistries.ENTITY_TYPE, LostWorld.id(name), Platform.build(builder, LostWorld.id(name)));
 	}
 
 	private static BlockBehaviour.Properties rock(float hard) {
@@ -118,7 +118,7 @@ public final class Deep {
 		LostWorld.settle(ANOMALOCARIS, LostWorld.stats(12, 3, 0.55, 0.1, 16), new Traits(SoundEvents.SQUID_AMBIENT, SoundEvents.SQUID_HURT, SoundEvents.SQUID_DEATH, 1.3F, Action.BITE, Action.BITE, 0.4, 0));
 		Registry.register(BuiltInRegistries.CHUNK_GENERATOR, LostWorld.id("below_abyss"), DeepGenerator.CODEC);
 		Registry.register(BuiltInRegistries.BIOME_SOURCE, LostWorld.id("below_abyss"), DeepGenerator.Biomes.CODEC);
-		ServerTickEvents.END_SERVER_TICK.register(Deep::tick);
+		Platform.eachTick(Deep::tick);
 	}
 
 	private static void tick(MinecraftServer server) {

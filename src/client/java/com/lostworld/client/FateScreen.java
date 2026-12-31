@@ -1,9 +1,9 @@
 package com.lostworld.client;
 
 import com.lostworld.Glacier;
+import com.lostworld.client.platform.ClientPlatform;
 import com.lostworld.world.FateNote;
 
-import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
@@ -53,7 +53,7 @@ public class FateScreen extends Screen {
 
 	private void press(int i) {
 		if (sure == i) {
-			ClientPlayNetworking.send(new FateNote(heart, i == 1));
+			ClientPlatform.send(new FateNote(heart, i == 1));
 			onClose();
 			return;
 		}

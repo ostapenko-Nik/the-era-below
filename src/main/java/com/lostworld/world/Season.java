@@ -12,8 +12,8 @@ import com.lostworld.Homestead;
 import com.lostworld.LostWorld;
 import com.lostworld.entity.Dinosaur;
 import com.lostworld.entity.Hunter;
+import com.lostworld.platform.Platform;
 
-import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -188,7 +188,7 @@ public final class Season extends SavedData {
 				}
 			}
 			if (level.getGameTime() % 40 == 0) {
-				players.forEach(player -> ServerPlayNetworking.send(player, new SeasonNote(state.event.ordinal(), Math.round(state.prey), Math.round(state.hunters))));
+				players.forEach(player -> Platform.send(player, new SeasonNote(state.event.ordinal(), Math.round(state.prey), Math.round(state.hunters))));
 			}
 		});
 	}

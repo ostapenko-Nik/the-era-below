@@ -54,19 +54,12 @@ import com.lostworld.item.GliderItem;
 import com.lostworld.item.LureItem;
 import com.lostworld.item.SmokeBombItem;
 import com.lostworld.item.SpeciesItem;
+import com.lostworld.platform.Platform;
 import com.lostworld.world.Landmark;
 import com.lostworld.world.SeaGate;
 import com.lostworld.world.SeaGenerator;
 import com.mojang.serialization.Codec;
 
-import net.fabricmc.api.ModInitializer;
-import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
-import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
-import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
-import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
-import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentType;
@@ -116,7 +109,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 
-public class LostWorld implements ModInitializer {
+public class LostWorld {
 	public static final org.slf4j.Logger LOGGER = org.slf4j.LoggerFactory.getLogger("The Era Below");
 	public static final String ID = "lostworld";
 	public static final ResourceKey<Biome> BIOME = ResourceKey.create(Registries.BIOME, id("lost_world"));
@@ -145,6 +138,8 @@ public class LostWorld implements ModInitializer {
 	/** Ground that eruptions and floods may change. */
 	public static final TagKey<Block> WILD_GROUND = TagKey.create(Registries.BLOCK, id("wild_ground"));
 	public static final TagKey<Block> FOLIAGE = TagKey.create(Registries.BLOCK, id("foliage"));
+	/** Ores of every mod, as all loaders call them. */
+	public static final TagKey<Block> ORES = TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("c", "ores"));
 
 	/** Set while a server is running; world generation needs the registry entries before any chunk exists. */
 	public static volatile Map<ResourceKey<Biome>, Holder<Biome>> biomeHolders;
@@ -431,15 +426,15 @@ public class LostWorld implements ModInitializer {
 	}
 
 	static <T extends net.minecraft.world.entity.Entity> EntityType<T> entity(String name, EntityType.Builder<T> builder) {
-		return Registry.register(BuiltInRegistries.ENTITY_TYPE, id(name), builder.build());
+		return Registry.register(BuiltInRegistries.ENTITY_TYPE, id(name), Platform.build(builder, id(name)));
 	}
 
 	static Item egg(String name, EntityType<? extends Mob> type, int back, int spots) {
 		return Registry.register(BuiltInRegistries.ITEM, id(name + "_spawn_egg"), new SpawnEggItem(type, back, spots, new Item.Properties()));
 	}
 
-	@Override
-	public void onInitialize() {
+	/** Everything of the mod that is there without a world. The loader calls this once, while the game still accepts new entries. */
+	public static void register() {
 		// Registers the sets while the game still accepts new entries.
 		com.lostworld.item.ArmorSets.values();
 		Homestead.register();
@@ -448,8 +443,8 @@ public class LostWorld implements ModInitializer {
 		Eras.register();
 		Deep.register();
 		Sky.register();
-		com.lostworld.world.Season.RULE = net.fabricmc.fabric.api.gamerule.v1.GameRuleRegistry.register("eraBelowEvents", net.minecraft.world.level.GameRules.Category.UPDATES, net.fabricmc.fabric.api.gamerule.v1.GameRuleFactory.createBooleanRule(true));
-		PayloadTypeRegistry.playS2C().register(com.lostworld.world.SeasonNote.TYPE, com.lostworld.world.SeasonNote.CODEC);
+		com.lostworld.world.Season.RULE = Platform.rule("eraBelowEvents", net.minecraft.world.level.GameRules.Category.UPDATES, true);
+		Platform.toClient(com.lostworld.world.SeasonNote.TYPE, com.lostworld.world.SeasonNote.CODEC);
 		settle(BRACHIOSAURUS, stats(180, 12, 0.19, 1, 24), new Traits(SoundEvents.CAMEL_AMBIENT, SoundEvents.CAMEL_HURT, SoundEvents.CAMEL_DEATH, 0.42F, Action.STOMP, Action.TAIL, 1, 0));
 		settle(TRICERATOPS, stats(90, 10, 0.26, 0.9, 24), new Traits(SoundEvents.SNIFFER_IDLE, SoundEvents.SNIFFER_HURT, SoundEvents.SNIFFER_DEATH, 0.6F, Action.BUTT, Action.STOMP, 0.9, 0));
 		settle(ANKYLOSAURUS, stats(110, 11, 0.21, 1, 20), new Traits(SoundEvents.SNIFFER_SEARCHING, SoundEvents.SNIFFER_HURT, SoundEvents.SNIFFER_DEATH, 0.5F, Action.TAIL, Action.BUTT, 1.2, 0));
@@ -481,18 +476,17 @@ public class LostWorld implements ModInitializer {
 		settle(GIANT_SQUID, stats(220, 12, 0.6, 1, 64), new Traits(Sounds.SQUID_CALL, SoundEvents.SQUID_HURT, SoundEvents.SQUID_DEATH, 0.5F, Action.GRAB, Action.GRAB, 3, 30));
 		settle(AMMONITE, stats(8, 1, 0.22, 0, 12), new Traits(SoundEvents.TURTLE_SHAMBLE_BABY, SoundEvents.SQUID_HURT, SoundEvents.TURTLE_EGG_BREAK, 1.4F, Action.BITE, Action.BITE, 0.2, 0));
 		settle(TRILOBITE, stats(10, 1, 0.2, 0, 12).add(Attributes.ARMOR, 6), new Traits(SoundEvents.SILVERFISH_STEP, SoundEvents.SILVERFISH_HURT, SoundEvents.TURTLE_EGG_BREAK, 0.7F, Action.BITE, Action.BITE, 0.2, 0));
-		PayloadTypeRegistry.playS2C().register(com.lostworld.item.PageNote.TYPE, com.lostworld.item.PageNote.CODEC);
+		Platform.toClient(com.lostworld.item.PageNote.TYPE, com.lostworld.item.PageNote.CODEC);
 		Registry.register(BuiltInRegistries.CHUNK_GENERATOR, id("hushed_sea"), SeaGenerator.CODEC);
 		Registry.register(BuiltInRegistries.BIOME_SOURCE, id("hushed_sea"), SeaGenerator.Biomes.CODEC);
-		PayloadTypeRegistry.playC2S().register(PetOrder.TYPE, PetOrder.CODEC);
-		ServerPlayNetworking.registerGlobalReceiver(PetOrder.TYPE, (order, context) -> order.carryOut(context.player()));
+		Platform.toServer(PetOrder.TYPE, PetOrder.CODEC, (order, player) -> order.carryOut(player));
 		Traits.put(PTERANODON, new Traits(SoundEvents.PHANTOM_AMBIENT, SoundEvents.PHANTOM_HURT, SoundEvents.PHANTOM_DEATH, 0.8F, Action.BITE, Action.BITE, 0, 0));
-		FabricDefaultAttributeRegistry.register(PTERANODON, Pteranodon.attributes());
+		Platform.attributes(PTERANODON, Pteranodon.attributes());
 		Landmark.register();
 		com.lostworld.world.SeaMark.register();
-		CommandRegistrationCallback.EVENT.register((dispatcher, registries, environment) -> LocateCommand.register(dispatcher));
+		Platform.commands(LocateCommand::register);
 
-		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, id("lost_world"), FabricItemGroup.builder()
+		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, id("lost_world"), Platform.tab()
 			.title(Component.translatable("itemGroup.lostworld"))
 			.icon(() -> new ItemStack(DINO_EGG))
 			.displayItems((parameters, output) -> {
@@ -533,7 +527,7 @@ public class LostWorld implements ModInitializer {
 			})
 			.build());
 
-		ServerLifecycleEvents.SERVER_STARTING.register(server -> {
+		Platform.starting(server -> {
 			Registry<Biome> registry = server.registryAccess().registryOrThrow(Registries.BIOME);
 			Map<ResourceKey<Biome>, Holder<Biome>> holders = new HashMap<>();
 			for (ResourceKey<Biome> key : List.of(BIOME, MISTY_LAKES, LEANING_STONES, BONE_CHASM, SCORCHED_LANDS, ANCIENT_GLACIER)) {
@@ -541,7 +535,7 @@ public class LostWorld implements ModInitializer {
 			}
 			biomeHolders = Map.copyOf(holders);
 		});
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Platform.eachTick(server -> {
 			com.lostworld.world.Season.tick(server.overworld());
 			if (server.getTickCount() % 40 == 0) {
 				server.getPlayerList().getPlayers().forEach(LostWorld::pathfinderBonus);
@@ -566,7 +560,7 @@ public class LostWorld implements ModInitializer {
 				}
 			}
 		});
-		ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
+		Platform.stopped(server -> {
 			biomeHolders = null;
 			SeaGate.forget();
 			com.lostworld.world.Season.forget();
@@ -581,7 +575,7 @@ public class LostWorld implements ModInitializer {
 	}
 
 	static void settle(EntityType<? extends Mob> type, AttributeSupplier.Builder stats, Traits traits) {
-		FabricDefaultAttributeRegistry.register(type, stats);
+		Platform.attributes(type, stats);
 		Traits.put(type, traits);
 	}
 

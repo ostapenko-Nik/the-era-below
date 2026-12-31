@@ -15,14 +15,12 @@ import com.lostworld.entity.WindRing;
 import com.lostworld.item.AmberiteTier;
 import com.lostworld.item.StormLanceItem;
 import com.lostworld.item.WindHornItem;
+import com.lostworld.platform.Platform;
 import com.lostworld.world.Cavern;
 import com.lostworld.world.Season;
 import com.lostworld.world.SkyBuilder;
 import com.lostworld.world.SkyShape;
 
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
-import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -66,12 +64,12 @@ public final class Sky {
 	}
 
 	static void register() {
-		FabricDefaultAttributeRegistry.register(QUETZALCOATLUS, Quetzalcoatlus.attributes());
+		Platform.attributes(QUETZALCOATLUS, Quetzalcoatlus.attributes());
 		Traits.put(QUETZALCOATLUS, new Traits(SoundEvents.PHANTOM_AMBIENT, SoundEvents.PHANTOM_HURT, SoundEvents.PHANTOM_DEATH, 0.45F, Action.BITE, Action.BITE, 0, 0));
 		LostWorld.settle(DIMORPHODON, LostWorld.stats(14, 3, 0.4, 0, 40), new Traits(SoundEvents.PHANTOM_AMBIENT, SoundEvents.PHANTOM_HURT, SoundEvents.PHANTOM_DEATH, 1.7F, Action.BITE, Action.BITE, 0.5, 0));
 		LostWorld.settle(STORMCREST, LostWorld.stats(420, 15, 0.3, 1, 90).add(Attributes.ARMOR, 6), new Traits(SoundEvents.PHANTOM_AMBIENT, SoundEvents.ENDER_DRAGON_HURT, SoundEvents.ENDER_DRAGON_GROWL, 0.8F, Action.BITE, Action.BITE, 1, 0));
-		ServerTickEvents.END_SERVER_TICK.register(Sky::tick);
-		ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
+		Platform.eachTick(Sky::tick);
+		Platform.stopped(server -> {
 			SkyShape.forget();
 			SkyBuilder.forget();
 			RingRace.forget();

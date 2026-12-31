@@ -3,6 +3,6 @@
   "id": "lostworld_shots",
   "version": "1",
   "environment": "client",
-  "entrypoints": { "client": ["com.lostworld.shots.ShotBot"] },
+  "entrypoints": { "client": ["com.lostworld.shots.platform.Stage"] },
   "mixins": ["lostworld_shots.mixins.json"]
 }

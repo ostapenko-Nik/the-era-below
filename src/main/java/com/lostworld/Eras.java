@@ -17,6 +17,7 @@ import com.lostworld.entity.Traits;
 import com.lostworld.item.AmberiteTier;
 import com.lostworld.item.EraMapItem;
 import com.lostworld.item.SabreItem;
+import com.lostworld.platform.Platform;
 import com.lostworld.world.CavernHost;
 import com.lostworld.world.CavernLocator;
 import com.lostworld.world.EraGate;
@@ -24,9 +25,6 @@ import com.lostworld.world.EraGenerator;
 import com.lostworld.world.EraMark;
 import com.lostworld.world.EraShape;
 
-import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
@@ -115,12 +113,12 @@ public final class Eras {
 		Registry.register(BuiltInRegistries.CHUNK_GENERATOR, LostWorld.id("eras"), EraGenerator.CODEC);
 		Registry.register(BuiltInRegistries.BIOME_SOURCE, LostWorld.id("eras"), EraGenerator.Biomes.CODEC);
 		EraMark.register();
-		ServerTickEvents.END_SERVER_TICK.register(Eras::tick);
-		ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
+		Platform.eachTick(Eras::tick);
+		Platform.stopped(server -> {
 			EraGate.forget();
 			VISITS.clear();
 		});
-		ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
+		Platform.afterDeath((entity, source) -> {
 			if (source.getEntity() instanceof ServerPlayer player && entity instanceof com.lostworld.entity.Dinosaur beast && beast.alpha() && (beast.getType() == CAVE_LION || beast.getType() == ARTHROPLEURA)) {
 				Homestead.award(player, "era_lords", beast.getType() == CAVE_LION ? "lion" : "millipede");
 			}

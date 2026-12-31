@@ -700,7 +700,12 @@ final class Depths {
 
 	private static boolean glide(Minecraft client, String name, int t) {
 		client.player.getInventory().selected = 0;
-		if (t == 3) {
+		if (t == 1) {
+			// While the first chunks came the player has fallen to the ground.
+			var server = client.getSingleplayerServer();
+			server.execute(() -> look(server.getPlayerList().getPlayers().getFirst(), server.overworld(), middle.add(0, 24, -10), middle.add(0, 20, 20)));
+		}
+		if (t == 6) {
 			client.options.keyUse.setDown(true);
 			client.options.setCameraType(CameraType.THIRD_PERSON_BACK);
 		}

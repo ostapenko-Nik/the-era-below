@@ -1,9 +1,9 @@
 package com.lostworld.block;
 
+import com.lostworld.platform.Platform;
 import com.lostworld.world.Fate;
 import com.lostworld.world.FateNote;
 
-import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -52,7 +52,7 @@ public class GlacierHeartBlock extends Block {
 			} else if (!Fate.known(one, pos)) {
 				one.displayClientMessage(Component.translatable("gui.lostworld.fate.lost"), true);
 			} else {
-				ServerPlayNetworking.send(one, new FateNote(pos, false));
+				Platform.send(one, new FateNote(pos, false));
 			}
 		}
 		return InteractionResult.SUCCESS;

@@ -2,8 +2,8 @@ package com.lostworld.block;
 
 import com.lostworld.Glacier;
 import com.lostworld.item.PageNote;
+import com.lostworld.platform.Platform;
 
-import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -39,7 +39,7 @@ public class TabletBlock extends Block {
 	protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
 		if (player instanceof ServerPlayer reader) {
 			int text = state.getValue(TEXT);
-			ServerPlayNetworking.send(reader, new PageNote(FIRST_PAGE + text, text == FIRES ? order(level, pos) : Component.empty()));
+			Platform.send(reader, new PageNote(FIRST_PAGE + text, text == FIRES ? order(level, pos) : Component.empty()));
 			reader.playNotifySound(SoundEvents.BOOK_PAGE_TURN, reader.getSoundSource(), 1, 0.7F);
 		}
 		return InteractionResult.SUCCESS;

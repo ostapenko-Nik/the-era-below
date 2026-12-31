@@ -8,7 +8,6 @@ import com.lostworld.Eras;
 import com.lostworld.LostWorld;
 import com.lostworld.entity.Dinosaur.Action;
 
-import net.fabricmc.fabric.api.tag.convention.v2.ConventionalBlockTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
@@ -224,7 +223,7 @@ public enum Skill {
 		}
 		int reach = 5;
 		int left = (int) (18 * power);
-		List<BlockPos> ores = BlockPos.betweenClosedStream(self.getBoundingBox().inflate(reach)).map(BlockPos::immutable).filter(pos -> level.getBlockState(pos).is(ConventionalBlockTags.ORES))
+		List<BlockPos> ores = BlockPos.betweenClosedStream(self.getBoundingBox().inflate(reach)).map(BlockPos::immutable).filter(pos -> level.getBlockState(pos).is(LostWorld.ORES))
 			.sorted(Comparator.comparingDouble(pos -> pos.distToCenterSqr(self.position()))).limit(left).toList();
 		ItemStack tool = new ItemStack(Items.NETHERITE_PICKAXE);
 		for (BlockPos pos : ores) {
@@ -259,7 +258,7 @@ public enum Skill {
 					BlockPos pos = BlockPos.containing(self.getX() + ahead.x * d - ahead.z * w, self.getY() + 0.1 + h, self.getZ() + ahead.z * d + ahead.x * w);
 					BlockState state = level.getBlockState(pos);
 					float hard = state.getDestroySpeed(level, pos);
-					if (!state.isAir() && hard >= 0 && hard <= 4 && state.is(BlockTags.MINEABLE_WITH_PICKAXE) && !state.hasBlockEntity() && !state.is(ConventionalBlockTags.ORES) && level.mayInteract(rider, pos)) {
+					if (!state.isAir() && hard >= 0 && hard <= 4 && state.is(BlockTags.MINEABLE_WITH_PICKAXE) && !state.hasBlockEntity() && !state.is(LostWorld.ORES) && level.mayInteract(rider, pos)) {
 						level.destroyBlock(pos, true, rider);
 					}
 				}

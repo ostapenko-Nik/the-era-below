@@ -1,4 +1,4 @@
-# A tag such as v1.4.0 builds the mod, publishes it as a GitHub release and uploads the same file to CurseForge.
+# A tag such as v1.4.0 builds the mod, publishes it as a GitHub release and uploads the same files to CurseForge, one for each loader.
 # CurseForge needs a repository secret called CURSEFORGE_TOKEN. Without it only the GitHub release is made.
 name: release
 
@@ -27,6 +27,7 @@ jobs:
           test "v$version" = "$GITHUB_REF_NAME"
           echo "VERSION=$version" >> "$GITHUB_ENV"
       - run: ./gradlew build --console=plain
+      - run: ./gradlew -p neoforge build --console=plain
       - name: Take the notes of this version from the changelog
         run: awk -v v="## $VERSION" 'index($0, v) == 1 {on = 1; next} /^## /{on = 0} on' CHANGELOG.md > notes.md
       - name: GitHub release
@@ -34,9 +35,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1 ||
-            gh release create "$GITHUB_REF_NAME" "build/libs/the-era-below-$VERSION.jar" --title "The Era Below $VERSION" --notes-file notes.md
+            gh release create "$GITHUB_REF_NAME" "build/libs/the-era-below-$VERSION.jar" "neoforge/build/libs/the-era-below-neoforge-$VERSION.jar" --title "The Era Below $VERSION" --notes-file notes.md
       - name: CurseForge
         if: env.HAS_TOKEN == 'true'
         env:
           CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
-        run: python3 tools/curseforge.py "build/libs/the-era-below-$VERSION.jar" "$VERSION" notes.md
+        run: |
+          python3 tools/curseforge.py "build/libs/the-era-below-$VERSION.jar" "$VERSION" notes.md Fabric
+          python3 tools/curseforge.py "neoforge/build/libs/the-era-below-neoforge-$VERSION.jar" "$VERSION" notes.md NeoForge

@@ -14,12 +14,13 @@
   "license": "MIT",
   "environment": "*",
   "entrypoints": {
-    "main": ["com.lostworld.LostWorld"],
-    "client": ["com.lostworld.client.LostWorldClient"]
+    "main": ["com.lostworld.platform.FabricEntry"],
+    "client": ["com.lostworld.client.platform.FabricClientEntry"]
   },
   "mixins": [
     "lostworld.mixins.json",
-    { "config": "lostworld.client.mixins.json", "environment": "client" }
+    { "config": "lostworld.client.mixins.json", "environment": "client" },
+    { "config": "lostworld.fabric.mixins.json", "environment": "client" }
   ],
   "depends": {
     "fabricloader": ">=0.16.0",

@@ -4,6 +4,7 @@ import java.util.List;
 
 import com.lostworld.LostWorld;
 import com.lostworld.Naturalist;
+import com.lostworld.platform.Platform;
 import com.lostworld.world.SeaGenerator;
 import com.lostworld.world.SeaShape;
 
@@ -61,7 +62,7 @@ public class TornPageItem extends Item {
 
 	private static void show(ServerPlayer reader, int page) {
 		reader.level().playSound(null, reader.blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 1, 1);
-		net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(reader, new PageNote(page, way(reader)));
+		Platform.send(reader, new PageNote(page, way(reader)));
 	}
 
 	/** The first page this player has not read, a random one once all are, or 0 if asked right after the last. */

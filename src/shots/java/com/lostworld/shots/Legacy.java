@@ -122,7 +122,7 @@ final class Legacy {
 				met = true;
 				// Two owners at one gong: the second is played by a stand-in.
 				server.execute(() -> {
-					ServerPlayer guest = net.fabricmc.fabric.api.entity.FakePlayer.get(level);
+					ServerPlayer guest = com.lostworld.shots.platform.Stage.standIn(level);
 					guest.setPos(nest.getX(), nest.getY(), nest.getZ());
 					Dinosaur other = Depths.tame(level, guest, "ankylosaurus", nest.getCenter().add(-5, 0, 3), 0, 0, false, false);
 					mother.setHealth(mother.getMaxHealth());

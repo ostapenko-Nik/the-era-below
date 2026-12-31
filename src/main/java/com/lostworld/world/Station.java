@@ -10,10 +10,10 @@ import com.lostworld.Homestead;
 import com.lostworld.LostWorld;
 import com.lostworld.block.ExpeditionBoardBlock;
 import com.lostworld.entity.Settler;
+import com.lostworld.platform.Platform;
 import com.lostworld.world.Cavern.Point;
 import com.lostworld.world.Cavern.Site;
 
-import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.particles.BlockParticleOption;
@@ -218,7 +218,7 @@ public final class Station extends SavedData {
 			player.displayClientMessage(Component.translatable("gui.lostworld.station.far", entry.base.getX(), entry.base.getZ()), true);
 			return;
 		}
-		ServerPlayNetworking.send(player, new StationNote(board(entry, board)));
+		Platform.send(player, new StationNote(board(entry, board)));
 	}
 
 	private static CompoundTag board(Entry entry, BlockPos board) {
@@ -258,7 +258,7 @@ public final class Station extends SavedData {
 			Entry entry = entry(level, order.board().getX(), order.board().getZ());
 			if (entry != null && order.action() == StationOrder.GIVE && player.distanceToSqr(Vec3.atCenterOf(order.board())) < 100 && level.getBlockState(order.board()).is(Expedition.BOARD)) {
 				give(player, level, entry);
-				ServerPlayNetworking.send(player, new StationNote(board(entry, order.board())));
+				Platform.send(player, new StationNote(board(entry, order.board())));
 			}
 			return;
 		}
@@ -379,7 +379,7 @@ public final class Station extends SavedData {
 		tag.putBoolean("Ready", task.kind == BRING ? mine > 0 : task.have >= task.need);
 		int since = (int) (level.getGameTime() / 20) - entry.swapped[settler.role()];
 		tag.putBoolean("Swap", entry.swapped[settler.role()] == 0 || since > 300);
-		ServerPlayNetworking.send(player, new StationNote(tag));
+		Platform.send(player, new StationNote(tag));
 	}
 
 	private static void claim(ServerPlayer player, ServerLevel level, Entry entry, Settler settler) {

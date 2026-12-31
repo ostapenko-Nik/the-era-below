@@ -10,8 +10,8 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 import com.lostworld.LostWorld;
+import com.lostworld.platform.Platform;
 
-import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.QuartPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -39,7 +39,7 @@ public final class RareCaves {
 	static {
 		MethodHandle ask = null;
 		MethodHandle place = null;
-		boolean there = FabricLoader.getInstance().isModLoaded("alexscaves");
+		boolean there = Platform.loaded("alexscaves");
 		try {
 			ClassLoader loader = RareCaves.class.getClassLoader();
 			Class<?> info = Class.forName(INFO, false, loader);

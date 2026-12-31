@@ -3,8 +3,8 @@ package com.lostworld.client;
 import java.lang.reflect.Method;
 
 import com.lostworld.LostWorld;
+import com.lostworld.platform.Platform;
 
-import net.fabricmc.loader.api.FabricLoader;
 
 /**
  * Distant Horizons draws the land beyond the render distance and turns the haze of the game off for that. Inside of a cavern there is no such land,
@@ -12,7 +12,7 @@ import net.fabricmc.loader.api.FabricLoader;
  */
 final class DistantLand {
 	private static final String API = "com.seibel.distanthorizons.api.";
-	private static boolean present = FabricLoader.getInstance().isModLoaded("distanthorizons");
+	private static boolean present = Platform.loaded("distanthorizons");
 	private static boolean hidden;
 
 	private DistantLand() {

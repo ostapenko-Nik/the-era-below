@@ -19,7 +19,10 @@ jobs:
           java-version: 21
       - uses: gradle/actions/setup-gradle@v6
       - run: ./gradlew build --console=plain
+      - run: ./gradlew -p neoforge build --console=plain
       - uses: actions/upload-artifact@v7
         with:
           name: the-era-below
-          path: build/libs/*.jar
+          path: |
+            build/libs/*.jar
+            neoforge/build/libs/*.jar

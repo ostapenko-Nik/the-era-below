@@ -1,10 +1,10 @@
 package com.lostworld.client;
 
 import com.lostworld.Expedition;
+import com.lostworld.client.platform.ClientPlatform;
 import com.lostworld.entity.Settler;
 import com.lostworld.world.StationOrder;
 
-import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
@@ -58,7 +58,7 @@ class StationScreen extends Screen {
 	}
 
 	private void order(int action) {
-		ClientPlayNetworking.send(new StationOrder(talk() ? BlockPos.ZERO : BlockPos.of(data.getLong("Board")), talk() ? data.getInt("Settler") : -1, action));
+		ClientPlatform.send(new StationOrder(talk() ? BlockPos.ZERO : BlockPos.of(data.getLong("Board")), talk() ? data.getInt("Settler") : -1, action));
 	}
 
 	@Override

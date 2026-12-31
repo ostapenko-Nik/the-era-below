@@ -15,14 +15,11 @@ import com.lostworld.block.TabletBlock;
 import com.lostworld.item.GlacierKeyItem;
 import com.lostworld.item.LivingEmberItem;
 import com.lostworld.item.WinterHeartItem;
+import com.lostworld.platform.Platform;
 import com.lostworld.world.Fate;
 import com.lostworld.world.FateNote;
 import com.lostworld.world.HeartGenerator;
 
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
-import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
-import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -94,16 +91,15 @@ public final class Glacier {
 
 	static void register() {
 		Registry.register(BuiltInRegistries.CHUNK_GENERATOR, LostWorld.id("heart"), HeartGenerator.CODEC);
-		PayloadTypeRegistry.playS2C().register(FateNote.TYPE, FateNote.CODEC);
-		PayloadTypeRegistry.playC2S().register(FateNote.TYPE, FateNote.CODEC);
-		ServerPlayNetworking.registerGlobalReceiver(FateNote.TYPE, (note, context) -> Fate.choose(context.player(), note));
-		ServerTickEvents.END_SERVER_TICK.register(server -> {
+		Platform.toClient(FateNote.TYPE, FateNote.CODEC);
+		Platform.toServer(FateNote.TYPE, FateNote.CODEC, (note, player) -> Fate.choose(player, note));
+		Platform.eachTick(server -> {
 			Fate.tick(server.overworld());
 			if (server.getTickCount() % 40 == 13) {
 				server.getPlayerList().getPlayers().forEach(Glacier::parts);
 			}
 		});
-		ServerLifecycleEvents.SERVER_STOPPED.register(server -> Fate.forget());
+		Platform.stopped(server -> Fate.forget());
 	}
 
 	/** Whoever has beaten one of the four lords holds a part of the key, also for victories from before the temple was known. */

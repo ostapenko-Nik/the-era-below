@@ -10,9 +10,8 @@ import com.lostworld.block.TroughEntity;
 import com.lostworld.entity.Arena;
 import com.lostworld.item.BredEggItem;
 import com.lostworld.item.Clutch;
+import com.lostworld.platform.Platform;
 
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentType;
@@ -44,8 +43,8 @@ public final class Homestead {
 	}
 
 	static void register() {
-		ServerTickEvents.END_SERVER_TICK.register(server -> Arena.tick());
-		ServerLifecycleEvents.SERVER_STOPPED.register(server -> Arena.forget());
+		Platform.eachTick(server -> Arena.tick());
+		Platform.stopped(server -> Arena.forget());
 	}
 
 	/** Hands out an advancement that no trigger of the game describes. */

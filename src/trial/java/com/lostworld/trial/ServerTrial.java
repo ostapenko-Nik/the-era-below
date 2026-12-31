@@ -9,11 +9,8 @@ import java.util.stream.Stream;
 
 import com.lostworld.LostWorld;
 
-import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
-import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.resources.ResourceLocation;
@@ -32,17 +29,19 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.levelgen.Heightmap;
 
 /** Runs the mod where no class of the client exists, as on a dedicated server. Development only, never packed into the jar: gradlew runTrial. */
-public class ServerTrial implements FabricGameTest {
+public final class ServerTrial {
+	private ServerTrial() {
+	}
+
 	private static boolean ours(ResourceLocation id) {
 		return id.getNamespace().equals(LostWorld.ID);
 	}
 
 	/** Every class of the common half must load without the client. */
-	@GameTest(template = EMPTY_STRUCTURE)
-	public void classes(GameTestHelper helper) throws IOException {
+	public static void classes(GameTestHelper helper, List<Path> roots) throws IOException {
 		List<String> bad = new ArrayList<>();
 		int seen = 0;
-		for (Path root : FabricLoader.getInstance().getModContainer(LostWorld.ID).orElseThrow().getRootPaths()) {
+		for (Path root : roots) {
 			Path start = root.resolve("com/lostworld");
 			if (!Files.exists(start)) {
 				continue;
@@ -70,8 +69,7 @@ public class ServerTrial implements FabricGameTest {
 	}
 
 	/** Every creature lives for a while in every dimension of the mod, is saved, loaded, sent over the net, hurt and killed. */
-	@GameTest(template = EMPTY_STRUCTURE, timeoutTicks = 1200)
-	public void creatures(GameTestHelper helper) {
+	public static void creatures(GameTestHelper helper) {
 		List<String> bad = new ArrayList<>();
 		List<Entity> born = new ArrayList<>();
 		int kinds = 0;
@@ -137,8 +135,7 @@ public class ServerTrial implements FabricGameTest {
 	}
 
 	/** Every block is placed and used, every item is held, used and read. */
-	@GameTest(template = EMPTY_STRUCTURE, timeoutTicks = 400)
-	public void things(GameTestHelper helper) {
+	public static void things(GameTestHelper helper) {
 		List<String> bad = new ArrayList<>();
 		ServerLevel level = helper.getLevel();
 		Player player = helper.makeMockPlayer(GameType.SURVIVAL);

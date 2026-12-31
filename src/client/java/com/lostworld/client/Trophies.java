@@ -3,6 +3,7 @@ package com.lostworld.client;
 import java.util.HashMap;
 import java.util.Map;
 
+import com.lostworld.client.platform.ClientPlatform;
 import com.lostworld.LostWorld;
 import com.lostworld.client.LostWorldClient.Look;
 import com.lostworld.client.model.DinoModel;
@@ -10,7 +11,6 @@ import com.lostworld.entity.Dinosaur;
 import com.lostworld.item.SpeciesItem;
 import com.mojang.blaze3d.vertex.PoseStack;
 
-import net.fabricmc.fabric.api.client.rendering.v1.BuiltinItemRendererRegistry;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.LightTexture;
@@ -36,7 +36,7 @@ final class Trophies {
 	}
 
 	static void register() {
-		BuiltinItemRendererRegistry.INSTANCE.register(LostWorld.TROPHY, (stack, mode, pose, buffers, light, overlay) -> {
+		ClientPlatform.item(LostWorld.TROPHY, (stack, mode, pose, buffers, light, overlay) -> {
 			pose.pushPose();
 			pose.translate(0.5, 0.5, 0.5);
 			head(SpeciesItem.species(stack), 1, 1000, pose, buffers, light, overlay);

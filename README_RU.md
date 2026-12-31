@@ -6,7 +6,7 @@
 
 Там, где ледника быть не должно, стоит ледник. Под ним джунгли, и в этих джунглях живут динозавры.
 
-Мод для Fabric. Добавляет в обычный мир огромную каверну около 1300 блоков в поперечнике, освещённую сквозь ледяной свод, и тёмное море под ней. Там живут больше двадцати видов зверей и четыре босса.
+Мод для Fabric и NeoForge. Добавляет в обычный мир огромную каверну около 1300 блоков в поперечнике, освещённую сквозь ледяной свод, и тёмное море под ней. Там живут больше двадцати видов зверей и четыре босса.
 
 | | |
 | --- | --- |
@@ -16,9 +16,14 @@
 
 ## Установка
 
-1. Поставьте [Fabric Loader](https://fabricmc.net/use/) 0.16.0 или новее для Minecraft 1.21.1.
-2. Положите в папку `mods` [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api) и сам мод. Мод есть на [CurseForge](https://www.curseforge.com/minecraft/mc-mods/the-era-below) и в [Releases](../../releases).
-3. Для сетевой игры мод нужен и на сервере, и у каждого игрока.
+Мод сделан для Minecraft 1.21.1. Скачайте его с [CurseForge](https://www.curseforge.com/minecraft/mc-mods/the-era-below) или из [Releases](../../releases) и положите в папку `mods`. Для каждого загрузчика свой файл:
+
+| Загрузчик | Файл | Что ещё нужно |
+| --- | --- | --- |
+| [Fabric](https://fabricmc.net/use/) 0.16.0 или новее | `the-era-below-<версия>.jar` | [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api) |
+| [NeoForge](https://neoforged.net/) 21.1 | `the-era-below-neoforge-<версия>.jar` | ничего |
+
+Для сетевой игры мод нужен и на сервере, и у каждого игрока.
 
 В начале игры вы получите полевой дневник, он объясняет остальное. Ближайшую каверну покажет карта из пустой карты и кости или команда `/locate biome lost_world`.
 
@@ -30,9 +35,10 @@
 
 ```
 ./gradlew build
+./gradlew -p neoforge build
 ```
 
-Готовый файл появится в `build/libs`. В Windows можно запустить `START.bat`: он найдёт или скачает JDK и откроет игру с модом.
+Файл для Fabric появится в `build/libs`, для NeoForge в `neoforge/build/libs`. В Windows можно запустить `START.bat`: он найдёт или скачает JDK и откроет игру с модом.
 
 ## Лицензия
 

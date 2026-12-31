@@ -1,5 +1,6 @@
 package com.lostworld.client;
 
+import com.lostworld.client.platform.ClientPlatform;
 import com.lostworld.entity.Bond;
 import com.lostworld.entity.Dinosaur;
 import com.lostworld.entity.Genes;
@@ -8,7 +9,6 @@ import com.lostworld.entity.Pteranodon;
 import com.lostworld.entity.Seat;
 import com.lostworld.entity.Skill;
 
-import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
@@ -45,7 +45,7 @@ class PetScreen extends Screen {
 	}
 
 	private void order(int order) {
-		ClientPlayNetworking.send(new PetOrder(dino.getId(), order));
+		ClientPlatform.send(new PetOrder(dino.getId(), order));
 	}
 
 	@Override

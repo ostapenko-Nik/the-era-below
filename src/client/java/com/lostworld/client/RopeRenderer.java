@@ -7,7 +7,7 @@ import com.lostworld.entity.RopeAnchor;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
-import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderContext;
+import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -23,23 +23,22 @@ final class RopeRenderer {
 	private RopeRenderer() {
 	}
 
-	static void render(WorldRenderContext context) {
+	static void render(PoseStack pose, MultiBufferSource buffers, Camera camera, float partial) {
 		Minecraft client = Minecraft.getInstance();
-		if (client.level == null || context.consumers() == null || context.matrixStack() == null) {
+		if (client.level == null) {
 			return;
 		}
-		float partial = context.tickCounter().getGameTimeDeltaPartialTick(true);
 		for (Entity entity : client.level.entitiesForRendering()) {
 			if (entity instanceof RopeAnchor anchor && anchor.holder() != null) {
 				Vec3 end = anchor.position();
 				Vec3 from = hand(client, anchor.holder(), partial);
-				draw(client, context, from, end, 0, 0.035F, false);
+				draw(client, pose, buffers, camera.getPosition(), from, end, 0, 0.035F, false);
 				Vec3 back = from.subtract(end).normalize().scale(0.35);
-				draw(client, context, end.add(back), end, 0, 0.09F, true);
+				draw(client, pose, buffers, camera.getPosition(), end.add(back), end, 0, 0.09F, true);
 			} else if (entity instanceof Pteranodon flyer && flyer.hooker() != null) {
 				Vec3 end = flyer.getPosition(partial).add(0, 1.7, 0);
 				Vec3 from = hand(client, flyer.hooker(), partial);
-				draw(client, context, from, end, Math.min(1.2, from.distanceTo(end) * 0.03), 0.035F, false);
+				draw(client, pose, buffers, camera.getPosition(), from, end, Math.min(1.2, from.distanceTo(end) * 0.03), 0.035F, false);
 			}
 		}
 	}
@@ -54,10 +53,7 @@ final class RopeRenderer {
 		return player.getPosition(partial).add(right.scale(0.38)).add(-Math.sin(yaw) * 0.3, 1.15, Math.cos(yaw) * 0.3);
 	}
 
-	private static void draw(Minecraft client, WorldRenderContext context, Vec3 from, Vec3 to, double sag, float thick, boolean iron) {
-		Vec3 camera = context.camera().getPosition();
-		PoseStack pose = context.matrixStack();
-		MultiBufferSource buffers = context.consumers();
+	private static void draw(Minecraft client, PoseStack pose, MultiBufferSource buffers, Vec3 camera, Vec3 from, Vec3 to, double sag, float thick, boolean iron) {
 		Vec3 way = to.subtract(from);
 		Vec3 side = way.cross(new Vec3(0, 1, 0));
 		side = side.lengthSqr() < 1e-4 ? new Vec3(1, 0, 0) : side.normalize();

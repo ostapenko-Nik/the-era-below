@@ -5,13 +5,13 @@
 [![build](https://github.com/ostapenko-Nik/the-era-below/actions/workflows/build.yml/badge.svg)](https://github.com/ostapenko-Nik/the-era-below/actions/workflows/build.yml)
 [![licence: MIT](https://img.shields.io/badge/licence-MIT-green)](LICENSE)
 [![Minecraft 1.21.1](https://img.shields.io/badge/Minecraft-1.21.1-blue)](https://www.curseforge.com/minecraft/mc-mods/the-era-below)
-[![Fabric](https://img.shields.io/badge/loader-Fabric-dbd0b4)](https://fabricmc.net/)
+[![Fabric and NeoForge](https://img.shields.io/badge/loader-Fabric%20%7C%20NeoForge-dbd0b4)](#install)
 
 **English** | [Русский](README_RU.md)
 
 There is a glacier where there should not be one. Under it is a jungle, and the jungle is full of dinosaurs.
 
-A Fabric mod that adds one enormous cavern biome to the Overworld, about 1,300 blocks across and lit through a roof of ice, and a dark sea below it. Twenty-odd species live there, along with four bosses.
+A mod for Fabric and NeoForge that adds one enormous cavern biome to the Overworld, about 1,300 blocks across and lit through a roof of ice, and a dark sea below it. Twenty-odd species live there, along with four bosses.
 
 | | |
 | --- | --- |
@@ -23,16 +23,21 @@ The full tour is in the [description](docs/DESCRIPTION_EN.md).
 
 ## Install
 
-1. Install [Fabric Loader](https://fabricmc.net/use/) 0.16.0 or newer for Minecraft 1.21.1.
-2. Put [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api) and the mod into the `mods` folder. Get the mod from [CurseForge](https://www.curseforge.com/minecraft/mc-mods/the-era-below) or from [Releases](../../releases).
-3. In multiplayer, install it on the server and on every client.
+The mod is for Minecraft 1.21.1. Get it from [CurseForge](https://www.curseforge.com/minecraft/mc-mods/the-era-below) or from [Releases](../../releases) and put it into the `mods` folder. There is one file for each loader:
+
+| Loader | File | Also needed |
+| --- | --- | --- |
+| [Fabric](https://fabricmc.net/use/) 0.16.0 or newer | `the-era-below-<version>.jar` | [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api) |
+| [NeoForge](https://neoforged.net/) 21.1 | `the-era-below-neoforge-<version>.jar` | nothing |
+
+In multiplayer, install it on the server and on every client.
 
 ### On a server
 
-1. Set up a Fabric server for Minecraft 1.21.1 and start it once.
-2. Put the jar of this mod and Fabric API into its `mods` folder. The mod needs nothing else and has no settings to fill in.
+1. Set up a Fabric or NeoForge server for Minecraft 1.21.1 and start it once.
+2. Put the jar of this mod into its `mods` folder, on Fabric together with Fabric API. The mod has no settings to fill in.
 3. Give it at least 4 GB of memory (`-Xmx4G`): the cavern is large, and players spread out.
-4. Everybody who joins needs the same version of the mod and Fabric API.
+4. Everybody who joins needs the same loader and the same version of the mod.
 
 Tame beasts, race records, errands and riddles are kept for each player; the polar station, the fate of the glacier and the bosses belong to everybody. `/the_era_below` and `/locate biome` for the sea need operator rights.
 
@@ -46,9 +51,10 @@ You need JDK 21.
 
 ```
 ./gradlew build
+./gradlew -p neoforge build
 ```
 
-The jar appears in `build/libs`. On Windows, `START.bat` finds or downloads a JDK and starts the game with the mod.
+The first makes the jar for Fabric in `build/libs`, the second the one for NeoForge in `neoforge/build/libs`. On Windows, `START.bat` finds or downloads a JDK and starts the game with the mod.
 
 ## How it is made
 
@@ -56,6 +62,8 @@ The jar appears in `build/libs`. On Windows, `START.bat` finds or downloads a JD
 | --- | --- |
 | `src/main` | World generation, animals, items, server side |
 | `src/client` | Rendering, haze and light, screens |
+| `platform` packages | All that the mod asks of its loader. Nothing else in `src` knows about Fabric |
+| `neoforge` | The same two classes for NeoForge, and its build. The rest comes from `src` |
 | `src/shots` | A robot that plays through scenes, takes screenshots and measures things. Not part of the jar |
 | `tools` | Python scripts that compute every model, texture and sound |
 

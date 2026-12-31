@@ -1,9 +1,9 @@
 package com.lostworld.client;
 
+import com.lostworld.client.platform.ClientPlatform;
 import com.lostworld.LostWorld;
 import com.mojang.blaze3d.vertex.PoseStack;
 
-import net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
@@ -31,13 +31,13 @@ final class SolidModels {
 	}
 
 	static void register() {
-		ModelLoadingPlugin.register(context -> context.addModels(CABIN, CRAFT, GLASS, SCREW, INSIDE, NEEDLE, LEVER, CHARIOT, CHARIOT_GLASS));
+		ClientPlatform.models(CABIN, CRAFT, GLASS, SCREW, INSIDE, NEEDLE, LEVER, CHARIOT, CHARIOT_GLASS);
 	}
 
 	/** The middle of the model block stands at the origin. */
 	static void render(ResourceLocation model, PoseStack pose, MultiBufferSource buffers, boolean clear, int light) {
 		Minecraft client = Minecraft.getInstance();
-		var baked = client.getModelManager().getModel(model);
+		var baked = ClientPlatform.model(model);
 		if (baked == null) {
 			return;
 		}

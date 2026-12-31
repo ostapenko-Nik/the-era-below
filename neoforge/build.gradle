@@ -1,0 +1,118 @@
+// The Era Below for NeoForge. Everything but the two platform classes comes from the sources of the Fabric version next door:
+//   gradlew -p neoforge build
+plugins {
+    id 'java'
+    id 'net.neoforged.moddev' version '2.0.150'
+}
+
+def common = file('..')
+def shared = new Properties()
+file('../gradle.properties').withInputStream { shared.load(it) }
+
+version = shared.mod_version
+group = 'com.lostworld'
+base { archivesName = 'the-era-below-neoforge' }
+
+// What belongs to Fabric alone.
+def fabricOnly = { element ->
+    element.file.toPath().startsWith(file('../src').toPath()) && (element.path.contains('/platform/') || element.path.startsWith('fabric.mod.json') || element.path.startsWith('lostworld.fabric.mixins.json'))
+}
+
+sourceSets {
+    main {
+        java {
+            srcDirs = ['src/main/java', '../src/main/java', '../src/client/java']
+            exclude fabricOnly
+        }
+        resources {
+            srcDirs = ['src/main/resources', '../src/main/resources', '../src/client/resources']
+            exclude fabricOnly
+        }
+    }
+    // The robot that plays and takes pictures. Never packed into the jar.
+    shots {
+        java {
+            srcDirs = ['src/shots/java', '../src/shots/java']
+            exclude fabricOnly
+        }
+        resources {
+            srcDirs = ['../src/shots/resources']
+            exclude fabricOnly
+        }
+        compileClasspath += sourceSets.main.output
+        runtimeClasspath += sourceSets.main.output
+    }
+    // Runs the mod where no class of the client exists. Never packed into the jar either.
+    trial {
+        java {
+            srcDirs = ['src/trial/java', '../src/trial/java']
+            exclude fabricOnly
+        }
+        resources { srcDirs = ['src/trial/resources'] }
+        compileClasspath += sourceSets.main.output
+    }
+}
+
+neoForge {
+    version = project.neo_version
+    addModdingDependenciesTo(sourceSets.shots)
+    addModdingDependenciesTo(sourceSets.trial)
+    mods {
+        lostworld { sourceSet sourceSets.main }
+        // One mod with the robot in it: two could not share a package.
+        lostworld_trial { sourceSet sourceSets.trial }
+        played { sourceSet sourceSets.main; sourceSet sourceSets.shots }
+    }
+    runs {
+        client {
+            client()
+            loadedMods = [mods.lostworld]
+        }
+        server {
+            server()
+            gameDirectory = file('run-server')
+            programArgument '--nogui'
+            loadedMods = [mods.lostworld]
+        }
+        trial {
+            type = 'gameTestServer'
+            sourceSet = sourceSets.trial
+            loadedMods = [mods.lostworld_trial]
+            gameDirectory = file('../run-neo-trial')
+            jvmArgument '-Xmx4G'
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'lostworld'
+        }
+        shots {
+            client()
+            sourceSet = sourceSets.shots
+            loadedMods = [mods.played]
+            gameDirectory = file("../${findProperty('shotsDir') ?: 'run-neo'}")
+            jvmArguments.addAll('-Xmx5G', '-Dmixin.debug.countInjections=true', "-Dshots.seed=${findProperty('shotsSeed') ?: 77}")
+            programArguments.addAll('--width', '1280', '--height', '720', '--mixin.config', 'lostworld_shots.mixins.json')
+            // -Pjoin=host:port sends a second player over the net into the world of the first.
+            if (findProperty('join')) {
+                jvmArgument '-Dshots.guest=true'
+                programArguments.addAll('--quickPlayMultiplayer', findProperty('join'), '--username', 'Guest')
+            }
+        }
+    }
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('META-INF/neoforge.mods.toml') { expand 'version': project.version }
+}
+
+// The trial takes the finished jar, the very file that is published.
+tasks.register('trialMods', Sync) {
+    from tasks.named('jar')
+    into file('../run-neo-trial/mods')
+}
+tasks.matching { it.name == 'prepareTrialRun' }.configureEach { dependsOn 'trialMods' }
+
+jar {
+    from('../LICENSE') { rename { "${it}_the-era-below" } }
+}
+
+tasks.withType(JavaCompile).configureEach { it.options.release = 21; it.options.encoding = 'UTF-8' }
+java { toolchain.languageVersion = JavaLanguageVersion.of(21) }

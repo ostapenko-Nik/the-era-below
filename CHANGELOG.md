@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.5.0 - 2026-12-31
+
+### Added
+- **NeoForge.** The mod now comes in two files: one for Fabric and one for NeoForge 21.1 (Minecraft 1.21.1). Both hold the same caverns, seas, animals and gear. The NeoForge file needs no other mod.
+
+### Changed
+- Everything that depends on the loader now sits in one small layer. Nothing changes in the game on Fabric.
+
+### Known
+- Alex's Caves and shader packs have only been tried with the Fabric file.
+
 ## 2.4.0 - 2026-12-31
 
 ### Added: Below the Abyss
