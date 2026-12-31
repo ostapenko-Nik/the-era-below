@@ -32,13 +32,20 @@ jobs:
           echo "VERSION=$version" >> "$GITHUB_ENV"
       - run: ./gradlew build --console=plain
       - run: ./gradlew -p neoforge build --console=plain
+      - name: Keep the game that Forge has put together
+        uses: actions/cache@v6
+        with:
+          path: ~/.gradle/caches/minecraftforge
+          key: forge-${{ hashFiles('forge/gradle.properties', 'forge/build.gradle') }}
+          restore-keys: forge-
       - name: Build for Forge
         env:
           JDKS: org.gradle.java.installations.fromEnv=JAVA_HOME_8_X64,JAVA_HOME_21_X64,JAVA_HOME_25_X64
-        # It fetches the game piece by piece and gives up at the first that fails.
+        # It fetches the game piece by piece from slow servers and gives up at the first that keeps it waiting. What it has got stays.
         run: |
-          for try in 1 2 3; do
-            JAVA_TOOL_OPTIONS="-D$JDKS" forge/gradlew -p forge "-P$JDKS" build --console=plain && exit 0
+          for try in $(seq 40); do
+            JAVA_TOOL_OPTIONS="-D$JDKS -Djava.net.preferIPv4Stack=true" forge/gradlew -p forge "-P$JDKS" build --console=plain && exit 0
+            sleep 10
           done
           exit 1
       - name: Take the notes of this version from the changelog
