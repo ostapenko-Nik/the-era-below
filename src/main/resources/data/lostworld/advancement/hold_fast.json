@@ -1,0 +1,20 @@
+{
+  "parent": "lostworld:living_island",
+  "display": {
+    "icon": {
+      "id": "lostworld:ambergris"
+    },
+    "title": {
+      "translate": "advancement.lostworld.hold_fast"
+    },
+    "description": {
+      "translate": "advancement.lostworld.hold_fast.text"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

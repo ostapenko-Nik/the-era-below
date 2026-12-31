@@ -31,6 +31,13 @@ public final class Quake {
 				want = Math.max(want, chest.shake() * Mth.clamp(1.3F - chest.distanceTo(client.player) / 50, 0, 1));
 			}
 		}
+		if (client.level != null && client.player != null) {
+			for (var beast : com.lostworld.entity.Leviathan.SEEN) {
+				if (beast.mode() == com.lostworld.entity.Leviathan.Mode.SHAKE && beast.since > 6 && beast.distanceTo(client.player) < 60) {
+					want = Math.max(want, beast.since % 22 > 16 ? 1 : 0.35F);
+				}
+			}
+		}
 		now = Math.max(Mth.approach(now, want, 0.08F), step);
 		step = 0;
 	}

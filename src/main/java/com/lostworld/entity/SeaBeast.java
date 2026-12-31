@@ -33,13 +33,13 @@ public class SeaBeast extends Dinosaur {
 	public SeaBeast(EntityType<? extends SeaBeast> type, Level level) {
 		super(type, level);
 		setPathfindingMalus(PathType.WATER, 0);
-		moveControl = new SmoothSwimmingMoveControl(this, 80, type == LostWorld.ICHTHYOSAUR ? 14 : type == LostWorld.ARCHELON ? 3 : 6, 0.05F, 0.1F, true);
+		moveControl = new SmoothSwimmingMoveControl(this, 80, type == LostWorld.ICHTHYOSAUR ? 14 : type == LostWorld.ARCHELON || type == com.lostworld.Deep.BASILOSAURUS ? 3 : 6, 0.05F, 0.1F, true);
 		lookControl = new SmoothSwimmingLookControl(this, 12);
 		xpReward = 6;
 	}
 
 	private boolean shy() {
-		return getType() == LostWorld.ICHTHYOSAUR || getType() == LostWorld.AMMONITE;
+		return getType() == LostWorld.ICHTHYOSAUR || getType() == LostWorld.AMMONITE || getType() == com.lostworld.Deep.ANOMALOCARIS;
 	}
 
 	private boolean turtle() {
@@ -54,7 +54,7 @@ public class SeaBeast extends Dinosaur {
 			for (int i = 0; i < 24; i++) {
 				double a = random.nextDouble() * Math.PI * 2;
 				double r = 10 + random.nextDouble() * 14;
-				Vec3 at = new Vec3(to.x + Math.cos(a) * r, Math.min(to.y - 2, com.lostworld.world.SeaShape.LEVEL - 4), to.z + Math.sin(a) * r);
+				Vec3 at = new Vec3(to.x + Math.cos(a) * r, Math.min(to.y - 2, Swim.surface(level()) - 4), to.z + Math.sin(a) * r);
 				if (level().noCollision(this, getBoundingBox().move(at.subtract(position()))) && level().getFluidState(net.minecraft.core.BlockPos.containing(at)).is(FluidTags.WATER)) {
 					moveTo(at.x, at.y, at.z, getYRot(), 0);
 					return;
@@ -81,7 +81,7 @@ public class SeaBeast extends Dinosaur {
 			goalSelector.addGoal(1, new AvoidEntityGoal<>(this, Player.class, 9, 1.6, 2.2));
 			goalSelector.addGoal(1, new AvoidEntityGoal<>(this, Mosasaur.class, 24, 1.8, 2.4));
 			goalSelector.addGoal(1, new AvoidEntityGoal<>(this, Dunkleosteus.class, 14, 1.6, 2.2));
-		} else if (getType() == LostWorld.AMMONITE) {
+		} else if (shy()) {
 			goalSelector.addGoal(1, new AvoidEntityGoal<>(this, Player.class, 4, 1.2, 1.6));
 		} else {
 			goalSelector.addGoal(1, new StrikeGoal(this, 1.6));
@@ -150,7 +150,7 @@ public class SeaBeast extends Dinosaur {
 			return;
 		}
 		double dash = dash();
-		double speed = dash > 0 ? dash : player.zza > 0 ? (player.isSprinting() ? 0.62 : 0.42) * (turtle() ? 0.72 : 1) : player.zza < 0 ? -0.1 : 0;
+		double speed = dash > 0 ? dash : player.zza > 0 ? (player.isSprinting() ? 0.62 : 0.42) * (turtle() ? 0.72 : getType() == com.lostworld.Deep.BASILOSAURUS ? 1.25 : 1) : player.zza < 0 ? -0.1 : 0;
 		Vec3 course = Vec3.directionFromRotation(getXRot(), getYRot()).scale(speed * bond().rider());
 		Vec3 v = getDeltaMovement();
 		// The ninth part that water takes away is put back, so the wanted speed is reached.
@@ -194,5 +194,11 @@ public class SeaBeast extends Dinosaur {
 	@Override
 	public boolean checkSpawnObstruction(LevelReader level) {
 		return level.isUnobstructed(this);
+	}
+
+	/** In harness it goes where the shell goes, through narrow places as well. */
+	@Override
+	public boolean isInWall() {
+		return !(getVehicle() instanceof TideChariot) && super.isInWall();
 	}
 }

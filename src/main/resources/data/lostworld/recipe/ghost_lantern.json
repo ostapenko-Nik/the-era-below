@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "OPO",
+    "PPP",
+    "OPO"
+  ],
+  "key": {
+    "O": {
+      "item": "minecraft:gold_nugget"
+    },
+    "P": {
+      "item": "lostworld:glow_polyp"
+    }
+  },
+  "result": {
+    "id": "lostworld:ghost_lantern",
+    "count": 1
+  }
+}

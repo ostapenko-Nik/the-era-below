@@ -20,6 +20,19 @@ abstract class FogDistanceMixin {
 	@WrapMethod(method = "setupFog")
 	private static void lostworld$distance(Camera camera, FogRenderer.FogMode mode, float viewDistance, boolean thick, float partialTick, Operation<Void> original) {
 		original.call(camera, mode, viewDistance, thick, partialTick);
+		if (Atmosphere.deep(partialTick) > 0 && camera.getFluidInCamera() == FogType.WATER) {
+			float end = 66 - 6 * Atmosphere.vents(partialTick) + 10 * Atmosphere.wrecks(partialTick) + 52 * Atmosphere.vault(partialTick) + 22 * Atmosphere.dome(partialTick);
+			RenderSystem.setShaderFogStart(2F + 8F * Atmosphere.vault(partialTick));
+			RenderSystem.setShaderFogEnd(Math.min(viewDistance, end * Atmosphere.sight()));
+			RenderSystem.setShaderFogShape(FogShape.SPHERE);
+			return;
+		}
+		if (Atmosphere.deep(partialTick) > 0 && Atmosphere.clear(camera)) {
+			RenderSystem.setShaderFogStart(20F);
+			RenderSystem.setShaderFogEnd(Math.min(viewDistance, 130F + 90F * Atmosphere.vault(partialTick)));
+			RenderSystem.setShaderFogShape(FogShape.SPHERE);
+			return;
+		}
 		if (Atmosphere.sea(partialTick) > 0 && camera.getFluidInCamera() == FogType.WATER) {
 			float trench = Atmosphere.trench(partialTick);
 			RenderSystem.setShaderFogStart(Mth.lerp(Atmosphere.reef(partialTick), 0F, 8F));

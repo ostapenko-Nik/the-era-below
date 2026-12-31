@@ -59,6 +59,16 @@ public final class SeaShape {
 		this.seed = seed ^ 0x5EA5EA5EAL;
 	}
 
+	private DeepShape deep;
+
+	/** The waters below this sea. */
+	public synchronized DeepShape deep() {
+		if (deep == null) {
+			deep = new DeepShape(seed ^ 0x5EA5EA5EAL);
+		}
+		return deep;
+	}
+
 	private Place inCell(int cell, int cx, int cz, int salt, double spread) {
 		return new Place((int) Math.floor((cx + 0.5 + spread * (Noise.rand(seed, cx, salt, cz) - 0.5)) * cell), (int) Math.floor((cz + 0.5 + spread * (Noise.rand(seed, cx, salt + 1, cz) - 0.5)) * cell));
 	}
@@ -209,6 +219,12 @@ public final class SeaShape {
 	/** Above 0 on land. */
 	private double shore(double x, double z) {
 		return Noise.at(seed + 1, x / 250, z / 250) + 0.42 * Noise.at(seed + 2, x / 96, z / 96) + 0.12 * Noise.at(seed + 3, x / 31, z / 31) - 0.17;
+	}
+
+	/** Whether a trench may run here at all: a few noises instead of a whole column, to look for one over a wide area. */
+	boolean trenchy(int x, int z) {
+		double crack = Math.abs(Noise.at(seed + 17, x / 230.0, z / 230.0) + 0.05 * Noise.at(seed + 18, x / 26.0, z / 26.0));
+		return crack < 0.05 && Noise.at(seed + 19, x / 420.0, z / 420.0) > 0 && shore(x, z) < -0.18;
 	}
 
 	public Column column(int x, int z) {

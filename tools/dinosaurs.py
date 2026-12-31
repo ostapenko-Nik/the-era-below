@@ -1089,6 +1089,71 @@ def arthropleura():
     return parts
 
 
+def helicoprion():
+    """A slender shark of the open deep. Its lower teeth never fall out: they roll up into a wheel that stands between the jaws."""
+    torso = [(-13, 0, 9, 10.4), (-5, 0.2, 11, 13), (4, 0.2, 10, 12.4), (13, 0, 7, 8.6), (19, 0, 4.6, 6)]
+    # Fins grow in steps that lean back, so that their edges sweep.
+    sail = lambda y, z, n, deep, up=-1, lean=1.5, tall=1.5: [mid(0, y + up * k * tall, z + k * lean, 1.1 - 0.06 * k, tall + 0.5, deep * (1 - 0.8 * (k / n) ** 1.3), "crest") for k in range(n)]
+    back = sail(-6.4, -7, 8, 8.4) + sail(-5.4, 9, 3, 4)
+    gills = [box(s * 5.7 - 0.25, -3.2, z, 0.5, 5.6, 0.7, "accent") for s in (-1, 1) for z in (-11.6, -9.6, -7.6, -5.6)]
+    parts = [("body", None, (0, 15.4, 0), (0, 0, 0), loft(torso, 3, seg=9) + back + gills)]
+    skull = loft([(-10, 0.4, 5, 4.6), (-4, -0.6, 7.6, 7), (1, -0.4, 8.6, 9)], 3, seg=6) + loft([(-17, 0.8, 2, 1.8), (-9.4, 0.2, 4.6, 3.8)], 3, seg=5) + eyes(3.5, -2.6, -5.4, 2) + [mid(0, 2.6, -13, 1.6, 1, 8, "teeth")] + pair(1.5, 1.2, -14.8, 0.7, 0.7, 0.9, "dome")
+    # The whorl: a flat disc with teeth around its rim, half of it above the jaw.
+    whorl = []
+    for i in range(11):
+        a = -0.35 + i * 2 * math.pi / 11
+        y, z = 0.4 + 3.5 * math.sin(a), -9.6 + 3.5 * math.cos(a)
+        whorl.append(mid(0, y, z - 0.9, 0.8, 1.8, 1.8, "bone"))
+    whorl += [mid(0, 0.4, -12.2, 1.2, 5.2, 5.2, "horn"), mid(0, 0.4, -10.9, 1.5, 2.4, 2.4, "bone")]
+    jaw = loft([(-13, 2.6, 2.6, 2), (-6, 2.4, 4.8, 3.2), (0.5, 1.8, 6.6, 4.2)], 3, seg=5) + whorl
+    parts += [("head", "body", (0, 0, -12), (0, 0, 0), skull), ("jaw", "head", (0, 2.2, -0.6), (0.2, 0, 0), jaw)]
+    fluke = {3: sail(-1, 0, 10, 6, -1, 1.1, 1.7) + sail(1, 0.4, 7, 5, 1, 0.9, 1.5)}
+    parts += chain("tail", "body", (0, 0, 18), [0, 0, 0, 0], [7, 6.5, 6, 5], [(4.2, 5.4), (3.2, 4.2), (2.4, 3.2), (1.8, 2.6), (1.2, 1.8)], "z", "skin", fluke)
+    return parts + fins(((4.6, 3.6, -6), 0.7, 0.32, 15, 6.4), ((3, 3.4, 11), 0.75, 0.42, 6.4, 3.8))
+
+
+def basilosaurus():
+    """The king of whales, as long as a bus and as slim as an eel: small sharp head, short flippers, a narrow fluke far behind."""
+    torso = [(-24, 0, 9.4, 9.6), (-15, 0.4, 12.6, 13), (-4, 0.4, 12.8, 13.2), (9, 0.2, 11.6, 12), (22, 0, 9.6, 10)]
+    grooves = [box(x - 0.2, 6.2 - abs(x) * 0.18, -23, 0.4, 0.7, 20, "accent") for x in (-3, -1, 1, 3)]
+    parts = [("body", None, (0, 15, 0), (0, 0, 0), loft(torso, 3, seg=9) + grooves + [mid(0, -6.2, 9, 1, 2, 7, "crest"), mid(0, -7.6, 11, 0.9, 1.6, 4.4, "crest"), mid(0, -8.6, 13, 0.8, 1.2, 2.4, "crest")])]
+    parts.append(("neck1", "body", (0, 0, -22.6), (0, 0, 0), loft([(-6, 0, 7.4, 7.4), (1, 0, 9, 9.2)], 3, seg=7)))
+    head = loft([(-7, -0.4, 6, 5.4), (1, 0, 7.8, 7.6)], 3, seg=4) + loft([(-19, 0.2, 2.6, 2), (-6.4, -0.6, 5, 4)], 3, seg=6) + eyes(3, -0.6, -6, 1.6) + [mid(0, 1.8, -18.4, 2.2, 1.2, 11.6, "teeth"), mid(0, -3.6, -4.6, 1.6, 0.8, 2.2, "dome")]
+    parts.append(("head", "neck1", (0, 0, -5.4), (0, 0, 0), head))
+    parts.append(("jaw", "head", (0, 1.8, -1), (0.05, 0, 0), loft([(-17.4, 0.9, 2.2, 1.4), (-5, 1.2, 4.4, 2.6), (0.6, 1, 6, 3.6)], 3, seg=6) + [mid(0, -0.1, -16.6, 1.8, 1.1, 10.6, "lowteeth")]))
+    flat = lambda w, z, d: [mid(0, 0, z, w, 0.9, d, "crest")]
+    parts += chain("tail", "body", (0, 0, 21), [0] * 5, [9, 9, 8.5, 8, 7], [(9, 9.4), (7.4, 7.8), (5.8, 6.2), (4.2, 4.6), (2.8, 3), (1.4, 1.6)], "z", "skin", {4: flat(9, 1, 4) + flat(17, 3, 3.6) + flat(21, 5.4, 2.8) + pair(7.6, 0, 7.8, 5, 0.8, 2.2, "crest")})
+    return parts + fins(((5.6, 4.2, -17), 0.7, 0.35, 12, 5.6), ((4, 4.6, 15), 0.8, 0.5, 4.4, 2.4))
+
+
+def anomalocaris():
+    """The first great hunter: a flat body with a fringe of swimming lobes, eyes on stalks and two curled, spiny arms before a round mouth."""
+    body, lobes = [], []
+    for i in range(9):
+        z = -7 + i * 2.3
+        t = i / 8
+        wide = 6.6 * math.sqrt(max(0.12, 1 - 0.8 * t ** 2.2))
+        body.append(mid(0, 0, z, wide, 3.2 - 1.3 * t, 2.5, "shell" if i % 2 else "skin"))
+        body.append(mid(0, -1.7 + 0.6 * t, z + 0.3, wide * 0.5, 0.7, 1.7, "accent"))
+        for s in (-1, 1):
+            w = 5.4 * math.sin(min(1, 0.35 + t * 1.1) * math.pi * 0.62) * (1 - 0.55 * t ** 2)
+            lobes.append(box(wide / 2 - 0.3 if s > 0 else -wide / 2 + 0.3 - w, 0.1 + 0.15 * (i % 2), z + 0.2, w, 0.5, 2.6, "frill"))
+    parts = [("body", None, (0, 18, 0), (0, 0, 0), body + lobes)]
+    head = [mid(0, 0, -4.4, 6, 3.2, 5, "shell"), mid(0, -1.9, -3.6, 4, 0.8, 3.2, "accent"), mid(0, 1.6, -4, 2.8, 0.7, 2.8, "horn")] + pair(3.6, -1.2, -3.2, 1.8, 0.9, 0.9, "horn")
+    head += [box(-6.1, -2.2, -4, 1.9, 2, 2, "eye"), box(4.2, -2.2, -4, 1.9, 2, 2, "eye")]
+    parts.append(("head", "body", (0, 0, -6.4), (0, 0, 0), head))
+    for s, n in ((-1, "r"), (1, "l")):
+        parent, pivot = "head", (s * 1.5, 1, -4.2)
+        for k in range(4):
+            g = 1.9 - 0.32 * k
+            spines = [mid(0, g * 0.5 + 0.5, -1.8, 0.5, 1.3, 0.5, "claw")]
+            parts.append((f"arm_{n}{k + 1}", parent, pivot, (0.1 if k == 0 else 0.42, -s * 0.14 if k == 0 else 0, 0), [mid(0, 0, -2.6, g, g, 2.9, "skin")] + spines))
+            parent, pivot = f"arm_{n}{k + 1}", (0, 0, -2.4)
+    fan = {1: [box(0.3, -0.3, 0.6, 5, 0.5, 2.4, "crest"), box(-5.3, -0.3, 0.6, 5, 0.5, 2.4, "crest"), box(0.3, -0.5, 2.2, 3.4, 0.5, 2.6, "crest"), box(-3.7, -0.5, 2.2, 3.4, 0.5, 2.6, "crest")]}
+    parts += chain("tail", "body", (0, 0, 13), [0, 0], [3, 3], [(2.6, 1.6), (1.8, 1.2), (1, 0.8)], "z", "skin", fan)
+    return parts + fins(((2.8, 0.3, -5), 0.35, 0.12, 7.4, 3.4), ((2.2, 0.3, 8), 0.5, 0.12, 5, 2.8))
+
+
 SPECIES = {
     # name: builder, back, side, belly, pattern colour, accent, pattern (kind, scale, threshold)
     "Tyrannosaur": (tyrannosaur, (82, 60, 44), (132, 102, 72), (200, 180, 144), (50, 33, 26), (66, 42, 32), ("stripes", 0.42, 0.45)),
@@ -1131,6 +1196,9 @@ SPECIES = {
     "Quetzalcoatlus": (quetzalcoatlus, (150, 136, 112), (202, 190, 164), (238, 230, 210), (108, 74, 54), (174, 74, 42), ("bands", 0.34, 0.45)),
     "Dimorphodon": (dimorphodon, (44, 50, 42), (82, 92, 70), (206, 198, 160), (28, 32, 30), (226, 146, 40), ("stripes", 0.7, 0.5)),
     "Stormcrest": (stormcrest, (30, 30, 50), (62, 62, 92), (150, 150, 172), (18, 18, 32), (74, 92, 168), ("lights", 0.34, 0.6)),
+    "Helicoprion": (helicoprion, (48, 60, 76), (98, 114, 126), (222, 220, 208), (28, 36, 50), (62, 70, 88), ("bands", 0.36, 0.55)),
+    "Basilosaurus": (basilosaurus, (34, 50, 66), (72, 98, 112), (214, 220, 214), (22, 34, 48), (58, 82, 98), ("spots", 0.24, 0.6)),
+    "Anomalocaris": (anomalocaris, (150, 52, 34), (204, 96, 52), (240, 196, 150), (96, 28, 30), (54, 176, 172), ("bands", 0.8, 0.5)),
     "Rootmaw": (rootmaw, (52, 66, 36), (82, 104, 48), (130, 140, 72), (40, 48, 30), (120, 52, 92), ("stripes", 0.5, 0.5)),
 }
 
@@ -1138,6 +1206,7 @@ SPECIES = {
 # What each animal has in its mouth besides a palate, a tongue and a throat.
 # pegs: blunt teeth of plant eaters, (first, last) as shares of the jaw from its tip; fangs: (pairs, length) of single long teeth.
 MOUTHS = {
+    "Helicoprion": dict(fangs=(2, 1.0)), "Basilosaurus": dict(fangs=(5, 1.5)),
     "Dimorphodon": dict(fangs=(3, 1)), "Smilodon": dict(fangs=(3, 1)), "CaveLion": dict(fangs=(4, 1.7)), "WoollyRhino": dict(pegs=(0.3, 0.85)), "GiantSloth": dict(pegs=(0.35, 0.85)),
     "Cryolophosaurus": dict(fangs=(3, 1.7)), "Rimecrest": dict(fangs=(4, 2.6)),
     "Tyrannosaur": dict(fangs=(5, 2.8)), "Baryonyx": dict(fangs=(4, 1.8)), "Ashfang": dict(fangs=(5, 3.4)), "Mosasaur": dict(fangs=(6, 2.6)), "MossMatriarch": dict(fangs=(3, 2.6)),
@@ -1230,6 +1299,7 @@ def mouth(name, parts):
 
 # Colour of the iris and shape of the pupil: hunters look through a slit, plant eaters through a lying bar, the rest through a round one.
 IRIS = {
+    "Helicoprion": ((190, 226, 120), "slit"), "Basilosaurus": ((150, 190, 186), "round"), "Anomalocaris": ((70, 210, 196), "round"),
     "Quetzalcoatlus": ((236, 176, 52), "round"), "Dimorphodon": ((240, 120, 40), "round"), "Stormcrest": ((150, 236, 255), "slit"), "Smilodon": ((236, 184, 60), "slit"), "CaveLion": ((226, 170, 58), "round"), "WoollyRhino": ((96, 60, 34), "round"), "GiantSloth": ((112, 76, 40), "round"), "Arthropleura": ((40, 30, 30), "round"),
     "Tyrannosaur": ((232, 146, 30), "slit"), "Baryonyx": ((196, 200, 60), "slit"), "Dilophosaurus": ((240, 196, 50), "slit"), "Guanlong": ((226, 92, 36), "slit"), "Dakotaraptor": ((244, 206, 60), "slit"),
     "Troodon": ((128, 214, 96), "slit"), "Ashfang": ((255, 120, 24), "slit"), "Cryolophosaurus": ((120, 196, 226), "slit"), "Rimecrest": ((140, 236, 255), "slit"), "MossMatriarch": ((186, 212, 62), "slit"),
@@ -1691,6 +1761,7 @@ def shade(sp, kind, face, pos, t, gx, gy, w, h, seed, name=None):
 
 
 ALPHAS = {
+    "Helicoprion": ((66, 26, 34), (128, 58, 58), (228, 200, 180), (38, 14, 22), (232, 160, 70)), "Basilosaurus": ((150, 158, 160), (196, 202, 200), (240, 240, 232), (104, 116, 124), (92, 140, 150)),
     "Smilodon": ((44, 38, 44), (92, 82, 88), (196, 186, 178), (20, 18, 24), (120, 60, 40)), "CaveLion": ((206, 200, 190), (228, 222, 212), (246, 242, 234), (160, 150, 140), (150, 120, 90)),
     "WoollyRhino": ((206, 196, 178), (168, 154, 134), (120, 106, 92), (88, 76, 66), (150, 132, 112)), "GiantSloth": ((92, 50, 32), (128, 70, 42), (70, 42, 30), (48, 28, 22), (150, 90, 54)),
     "Arthropleura": ((26, 30, 44), (52, 62, 88), (150, 160, 170), (16, 18, 28), (90, 206, 196)),
@@ -1710,7 +1781,7 @@ ALPHAS = {
 # Blocks per 16 model pixels, as in LostWorldClient.
 SIZES = {"Cryolophosaurus": 2.1, "Tyrannosaur": 3.0, "Baryonyx": 2.5, "Dilophosaurus": 1.8, "Pachycephalosaurus": 1.9, "Triceratops": 2.8, "Ankylosaurus": 2.6, "Pteranodon": 3.6, "Guanlong": 1.35, "Dakotaraptor": 1.7, "Stegosaurus": 2.6,
          "Kentrosaurus": 1.8, "Iguanodon": 2.4, "Mammoth": 3.0, "Plesiosaur": 2.6, "Brachiosaurus": 4.6, "Diplodocus": 4.2, "Archelon": 3.4,
-         "Smilodon": 1.9, "CaveLion": 2.0, "WoollyRhino": 2.6, "GiantSloth": 2.9, "Arthropleura": 2.2}
+         "Basilosaurus": 3.0, "Smilodon": 1.9, "CaveLion": 2.0, "WoollyRhino": 2.6, "GiantSloth": 2.9, "Arthropleura": 2.2}
 # Skeletons that can be dug up and put together.
 BONES = ("Tyrannosaur", "Triceratops", "Stegosaurus", "Brachiosaurus", "Ankylosaurus", "Dakotaraptor", "Pteranodon", "Mammoth", "Plesiosaur", "Mosasaur")
 SOFT = ("quill", "moss", "sprout", "fringe", "tuft", "membrane", "mouth", "palate", "throat", "tongue", "crest", "accent", "cap", "stem", "nail", "trunk", "dome", "petal", "vine", "lid", "brow")
@@ -1857,6 +1928,8 @@ public record Seat(double up, double ahead, float y, float z, float width, float
 
 # Long swimmers: blocks per 16 pixels (as in LostWorldClient), then the groups of parts that make one box each.
 HULLS = {
+    "Helicoprion": (2.4, ("body", "head|jaw", "tail[1-2]", "tail[3-4]")),
+    "Basilosaurus": (3.0, ("body", "neck1|head|jaw", "tail[1-2]", "tail[3-5]", "fin_fr1", "fin_fl1")),
     "Plesiosaur": (2.6, ("body", "neck[1-3]", "neck[4-7]|head|jaw", "tail.", "fin_fr1", "fin_fl1", "fin_br1", "fin_bl1")),
     "Ichthyosaur": (1.2, ("body", "head|jaw", "tail.")),
     "Mosasaur": (4.2, ("body", "neck1|head|jaw", "tail[1-3]", "tail[4-7]", "fin_fr1", "fin_fl1", "fin_br1", "fin_bl1")),

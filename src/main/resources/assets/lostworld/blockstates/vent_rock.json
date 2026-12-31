@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "lostworld:block/vent_rock"
+      },
+      {
+        "model": "lostworld:block/vent_rock",
+        "y": 90
+      },
+      {
+        "model": "lostworld:block/vent_rock",
+        "y": 180
+      },
+      {
+        "model": "lostworld:block/vent_rock",
+        "y": 270
+      }
+    ]
+  }
+}

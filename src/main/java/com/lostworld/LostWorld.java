@@ -446,6 +446,7 @@ public class LostWorld implements ModInitializer {
 		Glacier.register();
 		Expedition.register();
 		Eras.register();
+		Deep.register();
 		Sky.register();
 		com.lostworld.world.Season.RULE = net.fabricmc.fabric.api.gamerule.v1.GameRuleRegistry.register("eraBelowEvents", net.minecraft.world.level.GameRules.Category.UPDATES, net.fabricmc.fabric.api.gamerule.v1.GameRuleFactory.createBooleanRule(true));
 		PayloadTypeRegistry.playS2C().register(com.lostworld.world.SeasonNote.TYPE, com.lostworld.world.SeasonNote.CODEC);
@@ -508,6 +509,8 @@ public class LostWorld implements ModInitializer {
 				Expedition.ITEMS.forEach(output::accept);
 				Eras.BLOCKS.forEach(output::accept);
 				Eras.ITEMS.forEach(output::accept);
+				Deep.BLOCKS.forEach(output::accept);
+				Deep.ITEMS.forEach(output::accept);
 				Sky.BLOCKS.forEach(output::accept);
 				Sky.ITEMS.forEach(output::accept);
 				for (Item item : ITEMS) {

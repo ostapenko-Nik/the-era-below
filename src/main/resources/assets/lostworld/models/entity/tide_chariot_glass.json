@@ -1,0 +1,219 @@
+{
+  "textures": {
+    "0": "lostworld:block/orichalcum_block",
+    "1": "lostworld:block/shell_flame",
+    "7": "lostworld:block/shell_coil",
+    "2": "minecraft:block/dark_prismarine",
+    "3": "lostworld:block/ghost_lantern",
+    "4": "minecraft:block/light_blue_stained_glass",
+    "5": "minecraft:block/cyan_wool",
+    "6": "minecraft:block/stripped_spruce_log",
+    "particle": "lostworld:block/orichalcum_block"
+  },
+  "elements": [
+    {
+      "from": [
+        -1.387,
+        11.947,
+        1.387
+      ],
+      "to": [
+        17.387,
+        19.627,
+        14.613
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            7.68
+          ],
+          "texture": "#4"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            7.68
+          ],
+          "texture": "#4"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            13.23,
+            7.68
+          ],
+          "texture": "#4"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            13.23,
+            7.68
+          ],
+          "texture": "#4"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            13.23
+          ],
+          "texture": "#4"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            13.23
+          ],
+          "texture": "#4"
+        }
+      }
+    },
+    {
+      "from": [
+        0.107,
+        11.947,
+        14.613
+      ],
+      "to": [
+        15.893,
+        17.707,
+        17.813
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            15.79,
+            5.76
+          ],
+          "texture": "#4"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            15.79,
+            5.76
+          ],
+          "texture": "#4"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            3.2,
+            5.76
+          ],
+          "texture": "#4"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            3.2,
+            5.76
+          ],
+          "texture": "#4"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            15.79,
+            3.2
+          ],
+          "texture": "#4"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            15.79,
+            3.2
+          ],
+          "texture": "#4"
+        }
+      }
+    },
+    {
+      "from": [
+        0.96,
+        19.627,
+        2.667
+      ],
+      "to": [
+        15.04,
+        21.547,
+        12.267
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            14.08,
+            1.92
+          ],
+          "texture": "#4"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            14.08,
+            1.92
+          ],
+          "texture": "#4"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            9.6,
+            1.92
+          ],
+          "texture": "#4"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            9.6,
+            1.92
+          ],
+          "texture": "#4"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            14.08,
+            9.6
+          ],
+          "texture": "#4"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            14.08,
+            9.6
+          ],
+          "texture": "#4"
+        }
+      }
+    }
+  ]
+}

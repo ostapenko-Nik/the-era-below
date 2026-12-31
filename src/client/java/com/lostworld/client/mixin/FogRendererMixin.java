@@ -28,6 +28,22 @@ abstract class FogRendererMixin {
 
 	@Inject(method = "setupColor", at = @At("TAIL"))
 	private static void lostworld$color(Camera camera, float partialTick, ClientLevel level, int distance, float darken, CallbackInfo info) {
+		if (Atmosphere.deep(partialTick) > 0 && (camera.getFluidInCamera() == FogType.WATER || Atmosphere.clear(camera))) {
+			float down = (float) Mth.clamp((com.lostworld.world.DeepShape.LEVEL - camera.getPosition().y) / 150, 0, 1);
+			float vents = Atmosphere.vents(partialTick);
+			float wrecks = Atmosphere.wrecks(partialTick);
+			float vault = Atmosphere.vault(partialTick);
+			float dome = Atmosphere.dome(partialTick);
+			fogRed = 0.02F + 0.1F * vents + 0.03F * wrecks + 0.02F * vault + 0.015F * dome;
+			fogGreen = 0.12F - 0.05F * vents + 0.07F * wrecks + 0.07F * vault + 0.04F * dome;
+			fogBlue = 0.2F - 0.15F * vents - 0.035F * wrecks + 0.13F * vault + 0.0F * dome;
+			float dim = 1 - 0.4F * down * (1 - vents);
+			fogRed *= dim;
+			fogGreen *= dim;
+			fogBlue *= dim;
+			RenderSystem.clearColor(fogRed, fogGreen, fogBlue, 0F);
+			return;
+		}
 		if (Atmosphere.sea(partialTick) > 0 && camera.getFluidInCamera() == FogType.WATER) {
 			// No sun reaches this water, however long the eyes get used to it.
 			float down = (float) Mth.clamp((com.lostworld.world.SeaShape.LEVEL - camera.getPosition().y) / 60, 0, 1);

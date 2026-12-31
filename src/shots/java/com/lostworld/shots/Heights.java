@@ -328,7 +328,7 @@ final class Heights {
 	}
 
 	private static int came = -1;
-	private static final String[] LANDS = {"hushed_sea", "eras"};
+	private static final String[] LANDS = {"hushed_sea", "eras", "below_abyss", "below_abyss"};
 
 	private static boolean host(Minecraft client, MinecraftServer server, ServerPlayer player, ServerLevel level, String name, int t) {
 		if (t == 5) {
@@ -392,8 +392,19 @@ final class Heights {
 			server.execute(() -> {
 				ServerLevel to = server.getLevel(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DIMENSION, LostWorld.id(land)));
 				guest.setGameMode(GameType.SPECTATOR);
+				if (land.equals("below_abyss")) {
+					ride(to, guest);
+					return;
+				}
 				guest.teleportTo(to, guest.getX(), 20, guest.getZ(), 0, 10);
 				say("guest sent to %s", to.dimension().location());
+			});
+		} else if (s > 450 + 260 * (LANDS.length - 1) && s < 450 + 260 * LANDS.length && s % 40 == 0) {
+			server.execute(() -> {
+				var one = leviathan(guest);
+				if (one != null) {
+					say("guest on the Leviathan %s, %s, mode %s, health %.1f", one.carries(guest), guest.position(), one.mode(), guest.getHealth());
+				}
 			});
 		} else if (s == 450 + 260 * LANDS.length) {
 			server.execute(() -> {
@@ -420,6 +431,26 @@ final class Heights {
 			return true;
 		}
 		return false;
+	}
+
+	private static com.lostworld.entity.Leviathan leviathan(ServerPlayer guest) {
+		return guest.serverLevel().getEntitiesOfClass(com.lostworld.entity.Leviathan.class, guest.getBoundingBox().inflate(150)).stream().findFirst().orElse(null);
+	}
+
+	/** First to the vault, then onto the back of what lives there; it dives with the guest. */
+	private static void ride(ServerLevel deep, ServerPlayer guest) {
+		var one = guest.serverLevel() == deep ? leviathan(guest) : null;
+		if (one == null) {
+			var vault = ((com.lostworld.world.DeepGenerator) deep.getChunkSource().getGenerator()).shape().vault(0, 0);
+			guest.teleportTo(deep, vault.x(), 126, vault.z(), 0, 30);
+			say("guest sent to the vault");
+			return;
+		}
+		guest.setGameMode(GameType.SURVIVAL);
+		guest.addEffect(new MobEffectInstance(MobEffects.WATER_BREATHING, 9999));
+		Vec3 to = one.out(0, com.lostworld.entity.LeviathanShape.deck(0, 8) + 0.5, 8);
+		guest.teleportTo(deep, to.x, to.y, to.z, one.getYRot(), 15);
+		one.mode(com.lostworld.entity.Leviathan.Mode.DIVE);
 	}
 
 	// ---- the guest ---------------------------------------------------------------------------------------------

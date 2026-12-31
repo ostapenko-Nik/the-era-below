@@ -1,0 +1,9 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "lostworld:block/rift_stone"
+      }
+    ]
+  }
+}

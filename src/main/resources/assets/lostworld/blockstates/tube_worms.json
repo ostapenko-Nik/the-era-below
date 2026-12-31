@@ -1,0 +1,15 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "lostworld:block/tube_worms_0"
+      },
+      {
+        "model": "lostworld:block/tube_worms_1"
+      },
+      {
+        "model": "lostworld:block/tube_worms_2"
+      }
+    ]
+  }
+}

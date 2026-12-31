@@ -165,3 +165,5 @@ def add():
     import sky
     eras.add()
     sky.add()
+    import deep
+    deep.add()

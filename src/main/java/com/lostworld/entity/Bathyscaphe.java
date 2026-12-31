@@ -5,7 +5,6 @@ import java.util.function.IntSupplier;
 import com.lostworld.Expedition;
 import com.lostworld.Homestead;
 import com.lostworld.LostWorld;
-import com.lostworld.world.SeaShape;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -74,7 +73,7 @@ public class Bathyscaphe extends Entity {
 	}
 
 	public void damage(int damage) {
-		entityData.set(DAMAGE, Math.clamp(damage, 0, HULL));
+		entityData.set(DAMAGE, Math.clamp(damage, 0, hull()));
 	}
 
 	public boolean lamp() {
@@ -89,15 +88,24 @@ public class Bathyscaphe extends Entity {
 		damage(damage() + Mth.ceil(amount));
 		playSound(SoundEvents.IRON_GOLEM_HURT, 1, 0.6F);
 		((ServerLevel) level()).sendParticles(ParticleTypes.BUBBLE, getX(), getY() + 1.2, getZ(), 24, 0.9, 0.9, 0.9, 0.1);
-		if (damage() >= HULL) {
+		if (damage() >= hull()) {
 			playSound(SoundEvents.IRON_GOLEM_DEATH, 1.4F, 0.6F);
-			pack(HULL - 1);
+			pack(hull() - 1);
 		}
 	}
 
-	private void pack(int damage) {
+	/** How much it can take. */
+	public int hull() {
+		return HULL;
+	}
+
+	protected ItemStack packed() {
+		return new ItemStack(Expedition.BATHYSCAPHE_ITEM);
+	}
+
+	protected void pack(int damage) {
 		ejectPassengers();
-		ItemStack stack = new ItemStack(Expedition.BATHYSCAPHE_ITEM);
+		ItemStack stack = packed();
 		stack.setDamageValue(damage);
 		if (hasCustomName()) {
 			stack.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME, getCustomName());
@@ -106,12 +114,17 @@ public class Bathyscaphe extends Entity {
 		discard();
 	}
 
+	/** Whether anybody sits in it. */
+	protected boolean manned() {
+		return isVehicle();
+	}
+
 	@Override
 	public boolean hurt(DamageSource source, float amount) {
 		if (level().isClientSide || isRemoved() || isInvulnerableTo(source)) {
 			return false;
 		}
-		if (source.getEntity() instanceof Player player && !isVehicle()) {
+		if (source.getEntity() instanceof Player player && !manned()) {
 			playSound(SoundEvents.IRON_GOLEM_REPAIR, 1, 0.8F);
 			if (player.isCreative()) {
 				discard();
@@ -224,6 +237,11 @@ public class Bathyscaphe extends Entity {
 		}
 	}
 
+	/** What the engine gives, in blocks a tick each tick. */
+	protected double push() {
+		return 0.045;
+	}
+
 	private void steer() {
 		boolean deep = isInWater();
 		Vec3 v = getDeltaMovement();
@@ -233,7 +251,7 @@ public class Bathyscaphe extends Entity {
 			setYRot(Mth.approachDegrees(getYRot(), pilot.getYRot(), 4));
 			setXRot(Mth.approachDegrees(getXRot(), deep ? Mth.clamp(pilot.getXRot(), -50, 50) : 0, 2.5F));
 			if (deep) {
-				double push = (bits & 4) != 0 ? 0.045 : (bits & 8) != 0 ? -0.025 : 0;
+				double push = (bits & 4) != 0 ? push() : (bits & 8) != 0 ? -0.025 : 0;
 				v = v.add(Vec3.directionFromRotation(getXRot(), getYRot()).scale(push));
 				lift = (bits & 1) != 0 ? 0.03 : (bits & 2) != 0 ? -0.03 : 0;
 			}
@@ -249,7 +267,7 @@ public class Bathyscaphe extends Entity {
 	}
 
 	public int depth() {
-		int surface = level().dimension() == LostWorld.SEA_LEVEL ? SeaShape.LEVEL : level().getSeaLevel();
+		int surface = Swim.surface(level());
 		return Math.max(0, surface - blockPosition().getY());
 	}
 
@@ -262,12 +280,12 @@ public class Bathyscaphe extends Entity {
 			player.setAirSupply(player.getMaxAirSupply());
 			player.addEffect(new MobEffectInstance(MobEffects.WATER_BREATHING, 60, 0, true, false, false));
 			int depth = depth();
-			player.displayClientMessage(Component.translatable("gui.lostworld.bathyscaphe", depth, 100 - damage() * 100 / HULL), true);
-			if (level.dimension() == LostWorld.SEA_LEVEL && depth > 60) {
+			player.displayClientMessage(Component.translatable("gui.lostworld.bathyscaphe", depth, 100 - damage() * 100 / hull()), true);
+			if (level.dimension() == LostWorld.SEA_LEVEL && depth > 60 && getClass() == Bathyscaphe.class) {
 				Homestead.award(player, "bathyscaphe", "done");
 			}
 		}
-		if (getFirstPassenger() instanceof ServerPlayer pilot) {
+		if (getControllingPassenger() instanceof ServerPlayer pilot) {
 			for (ItemEntity item : level.getEntitiesOfClass(ItemEntity.class, getBoundingBox().inflate(2.5), ItemEntity::isAlive)) {
 				if (!item.hasPickUpDelay()) {
 					item.playerTouch(pilot);
@@ -379,7 +397,7 @@ public class Bathyscaphe extends Entity {
 
 	@Override
 	public ItemStack getPickResult() {
-		return new ItemStack(Expedition.BATHYSCAPHE_ITEM);
+		return packed();
 	}
 
 	@Override

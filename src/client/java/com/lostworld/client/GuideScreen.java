@@ -54,7 +54,8 @@ public class GuideScreen extends Screen {
 		Map.entry("plesiosaur", new float[] {9, 4}), Map.entry("ichthyosaur", new float[] {3.4F, 2}), Map.entry("mosasaur", new float[] {15, 5}), Map.entry("harker", new float[] {5, 5}),
 		Map.entry("dunkleosteus", new float[] {5.5F, 4}), Map.entry("archelon", new float[] {6.5F, 4}), Map.entry("giant_squid", new float[] {13, 6}), Map.entry("ammonite", new float[] {1.2F, 1.4F}), Map.entry("trilobite", new float[] {1, 0.8F}),
 		Map.entry("smilodon", new float[] {4.2F, 4.2F}), Map.entry("cave_lion", new float[] {5, 4.6F}), Map.entry("woolly_rhino", new float[] {7, 6.4F}), Map.entry("giant_sloth", new float[] {7, 7.4F}), Map.entry("meganeura", new float[] {2.6F, 1.6F}),
-		Map.entry("arthropleura", new float[] {7.5F, 2.6F}), Map.entry("quetzalcoatlus", new float[] {14, 9}), Map.entry("dimorphodon", new float[] {3.4F, 2}), Map.entry("stormcrest", new float[] {16, 10}));
+		Map.entry("arthropleura", new float[] {7.5F, 2.6F}), Map.entry("quetzalcoatlus", new float[] {14, 9}), Map.entry("dimorphodon", new float[] {3.4F, 2}), Map.entry("stormcrest", new float[] {16, 10}),
+		Map.entry("helicoprion", new float[] {6.4F, 5}), Map.entry("basilosaurus", new float[] {15, 4}), Map.entry("anomalocaris", new float[] {2, 1.2F}));
 	private static final int INK = 0xFF3A2A1C;
 	private static final int FADED = 0xFF8A6B45;
 	private static final int ACCENT = 0xFFB4551A;

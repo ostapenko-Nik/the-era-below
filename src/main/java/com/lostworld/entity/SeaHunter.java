@@ -1,6 +1,5 @@
 package com.lostworld.entity;
 
-import com.lostworld.world.SeaShape;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.FluidTags;
@@ -25,6 +24,7 @@ public abstract class SeaHunter extends Dinosaur {
 	/** Where it was last under water, and for how long it has been out of it. */
 	private Vec3 wet;
 	private int dry;
+	private int soothed;
 
 	protected SeaHunter(EntityType<? extends SeaHunter> type, Level level) {
 		super(type, level);
@@ -99,7 +99,27 @@ public abstract class SeaHunter extends Dinosaur {
 		return one.isInWater() || one.getVehicle() instanceof Boat;
 	}
 
+	/** A song that makes it forget people for a while. */
+	public void soothe(int ticks) {
+		soothed = tickCount + ticks;
+		if (getTarget() instanceof Player) {
+			setTarget(null);
+		}
+	}
+
+	/** Pain wakes it from the song. */
+	@Override
+	public boolean hurt(net.minecraft.world.damagesource.DamageSource source, float amount) {
+		if (source.getEntity() instanceof Player) {
+			soothed = 0;
+		}
+		return super.hurt(source, amount);
+	}
+
 	protected boolean huntable(LivingEntity one, double reach) {
+		if (one instanceof Player && tickCount < soothed) {
+			return false;
+		}
 		return one.isAlive() && wet(one) && canAttack(one) && distanceToSqr(one) < reach * reach && !(one instanceof Player player && (player.isCreative() || player.isSpectator()));
 	}
 
@@ -164,8 +184,8 @@ public abstract class SeaHunter extends Dinosaur {
 		}
 	}
 
-	protected static double surface() {
-		return SeaShape.LEVEL + 0.9;
+	protected double surface() {
+		return Swim.surface(level()) + 0.9;
 	}
 
 	@Override

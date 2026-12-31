@@ -1,0 +1,20 @@
+{
+  "parent": "lostworld:below_abyss",
+  "display": {
+    "icon": {
+      "id": "lostworld:ghost_lantern"
+    },
+    "title": {
+      "translate": "advancement.lostworld.flagship"
+    },
+    "description": {
+      "translate": "advancement.lostworld.flagship.text"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

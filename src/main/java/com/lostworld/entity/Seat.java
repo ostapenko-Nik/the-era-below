@@ -29,6 +29,7 @@ public record Seat(double up, double ahead, float y, float z, float width, float
 		Map.entry("brachiosaurus", new Seat(12.55, 1.20, -13.76F, -7.04F, 19.5F, 4.6F)),
 		Map.entry("diplodocus", new Seat(10.58, 1.40, -11.81F, -4.76F, 14.5F, 4.2F)),
 		Map.entry("archelon", new Seat(4.18, 0.72, -10.67F, -3.41F, 28.5F, 3.4F)),
+		Map.entry("basilosaurus", new Seat(2.83, 1.41, -6.12F, -7.51F, 12.5F, 3.0F)),
 		Map.entry("smilodon", new Seat(3.10, 0.45, -9.20F, -3.76F, 9.5F, 1.9F)),
 		Map.entry("cave_lion", new Seat(3.56, 0.48, -8.35F, -3.86F, 8.0F, 2.0F)),
 		Map.entry("woolly_rhino", new Seat(4.60, 0.57, -4.30F, -3.50F, 15.0F, 2.6F)),

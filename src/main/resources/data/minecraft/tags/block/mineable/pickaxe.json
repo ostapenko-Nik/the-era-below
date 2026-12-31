@@ -41,6 +41,13 @@
     "lostworld:amber_block",
     "lostworld:amber_lamp",
     "lostworld:wind_vent",
-    "lostworld:race_bell"
+    "lostworld:race_bell",
+    "lostworld:rift_stone",
+    "lostworld:rift_rune",
+    "lostworld:vent_rock",
+    "lostworld:orichalcum_ore",
+    "lostworld:orichalcum_block",
+    "lostworld:ghost_lantern",
+    "lostworld:leviathan_lamp"
   ]
 }

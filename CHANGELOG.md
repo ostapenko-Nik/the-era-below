@@ -1,5 +1,20 @@
 # Changelog
 
+## 2.4.0 - 2026-12-31
+
+### Added: Below the Abyss
+- **A ring in the deepest trench.** In the hushed sea, down in the Abyss, stands a ring of black stone with night inside it. It leads to a world flooded to the roof. The ring appears in trenches you explored long ago as well, and it is marked on the sea chart.
+- **Domes of air.** Islands under vaults of rock, the only places down there to breathe.
+- **Black smokers** as tall as towers, with orichalcum in their crust, and **a graveyard of ships** with longships, galleons and steamers on their sides.
+- **The Leviathan.** An island in the largest vault that is not on any chart, and it is alive. Leeches the size of a man have driven it mad. Climb onto its back and walk on it while it swims, shakes, dives and blows. Tear off the leeches, then the queen, and it is your friend for ever: an island you can live with.
+- **Three animals:** Helicoprion, the shark with a wheel of teeth; Basilosaurus, a calm whale that can be tamed and ridden; swarms of Anomalocaris.
+- **The tide chariot.** A nautilus shell with a dome of glass for two, drawn by one or two of your tame sea beasts. With a good team it leaves the bathyscaphe far behind. Both can go through the rings.
+- **Gear:** the current spear, which pulls you through the water like a dolphin; the echo sounder, which tells how far it is to air, smokers, ships and the way back; the song shell, whose voice takes the weight of the water off you and makes the hunters of the sea forget you.
+- Nine journal entries and seven advancements.
+
+### Changed
+- The Leviathan counts as a boss for other mods.
+
 ## 2.3.0 - 2026-12-31
 
 ### Added: The Sky under the Vault

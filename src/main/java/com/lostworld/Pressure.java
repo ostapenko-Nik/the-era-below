@@ -26,6 +26,10 @@ public final class Pressure {
 
 	/** 0 where nothing presses, 1 at the bottom of the Abyss. */
 	public static float at(Player player) {
+		if (player.level().dimension() == Deep.LEVEL) {
+			// Easy under the domes, worse the further down.
+			return player.getVehicle() instanceof com.lostworld.entity.Bathyscaphe || !player.isUnderWater() ? 0 : (float) Math.clamp((com.lostworld.world.DeepShape.LEVEL - player.getEyeY() - 24) / 46, 0.0, 1.0);
+		}
 		if (player.level().dimension() != LostWorld.SEA_LEVEL || player.getVehicle() instanceof com.lostworld.entity.Bathyscaphe || !player.isUnderWater() || !player.level().getBiome(player.blockPosition()).is(LostWorld.ABYSS)) {
 			return 0;
 		}

@@ -578,6 +578,48 @@
             "song.1"
           ]
         ]
+      },
+      {
+        "id": "below_abyss",
+        "icon": "lostworld:rift_rune",
+        "pages": [
+          [
+            "text",
+            "below_abyss.1"
+          ],
+          [
+            "recipe",
+            "lostworld:echo_sounder"
+          ],
+          [
+            "text",
+            "below_abyss.2"
+          ]
+        ]
+      },
+      {
+        "id": "smokers",
+        "icon": "lostworld:orichalcum_ore",
+        "pages": [
+          [
+            "text",
+            "smokers.1"
+          ],
+          [
+            "recipe",
+            "lostworld:orichalcum_ingot_smelting,lostworld:orichalcum_block"
+          ]
+        ]
+      },
+      {
+        "id": "graves",
+        "icon": "lostworld:ghost_lantern",
+        "pages": [
+          [
+            "text",
+            "graves.1"
+          ]
+        ]
       }
     ]
   },
@@ -1096,6 +1138,48 @@
             "lostworld:dimorphodon"
           ]
         ]
+      },
+      {
+        "id": "helicoprion",
+        "icon": "lostworld:helicoprion_spawn_egg",
+        "pages": [
+          [
+            "text",
+            "helicoprion.1"
+          ],
+          [
+            "entity",
+            "lostworld:helicoprion"
+          ]
+        ]
+      },
+      {
+        "id": "basilosaurus",
+        "icon": "lostworld:basilosaurus_spawn_egg",
+        "pages": [
+          [
+            "text",
+            "basilosaurus.1"
+          ],
+          [
+            "entity",
+            "lostworld:basilosaurus"
+          ]
+        ]
+      },
+      {
+        "id": "anomalocaris",
+        "icon": "lostworld:anomalocaris_spawn_egg",
+        "pages": [
+          [
+            "text",
+            "anomalocaris.1"
+          ],
+          [
+            "entity",
+            "lostworld:anomalocaris"
+          ]
+        ]
       }
     ]
   },
@@ -1350,6 +1434,28 @@
           [
             "text",
             "stormcrest.3"
+          ]
+        ]
+      },
+      {
+        "id": "leviathan",
+        "icon": "lostworld:song_shell",
+        "pages": [
+          [
+            "text",
+            "leviathan.1"
+          ],
+          [
+            "text",
+            "leviathan.2"
+          ],
+          [
+            "text",
+            "leviathan.3"
+          ],
+          [
+            "recipe",
+            "lostworld:leviathan_lamp"
           ]
         ]
       }
@@ -1684,6 +1790,38 @@
           [
             "recipe",
             "lostworld:storm_lance"
+          ]
+        ]
+      },
+      {
+        "id": "tide_chariot",
+        "icon": "lostworld:tide_chariot",
+        "pages": [
+          [
+            "text",
+            "tide_chariot.1"
+          ],
+          [
+            "recipe",
+            "lostworld:tide_chariot"
+          ],
+          [
+            "text",
+            "tide_chariot.2"
+          ]
+        ]
+      },
+      {
+        "id": "current_spear",
+        "icon": "lostworld:current_spear",
+        "pages": [
+          [
+            "text",
+            "current_spear.1"
+          ],
+          [
+            "recipe",
+            "lostworld:current_spear"
           ]
         ]
       }

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "OOO",
+    "OOO",
+    "OOO"
+  ],
+  "key": {
+    "O": {
+      "item": "lostworld:orichalcum_ingot"
+    }
+  },
+  "result": {
+    "id": "lostworld:orichalcum_block",
+    "count": 1
+  }
+}

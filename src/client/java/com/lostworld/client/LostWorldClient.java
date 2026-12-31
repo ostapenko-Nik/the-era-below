@@ -142,6 +142,9 @@ public class LostWorldClient implements ClientModInitializer {
 		animal(com.lostworld.Sky.DIMORPHODON, "dimorphodon", com.lostworld.client.model.DimorphodonLayer::create, 1.1F, 1F, false);
 		animal(com.lostworld.Sky.STORMCREST, "stormcrest", com.lostworld.client.model.StormcrestLayer::create, 5.6F, 0.6F, true);
 		EntityRendererRegistry.register(com.lostworld.Sky.WIND_RING, WindRingRenderer::new);
+		animal(com.lostworld.Deep.HELICOPRION, "helicoprion", com.lostworld.client.model.HelicoprionLayer::create, 2.4F, 1F, false);
+		animal(com.lostworld.Deep.BASILOSAURUS, "basilosaurus", com.lostworld.client.model.BasilosaurusLayer::create, 3F, 1F, false);
+		animal(com.lostworld.Deep.ANOMALOCARIS, "anomalocaris", com.lostworld.client.model.AnomalocarisLayer::create, 1.1F, 1F, false);
 		BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(), com.lostworld.Sky.ROOT_HAIR, com.lostworld.Sky.RACE_BELL);
 		animal(LostWorld.RIMECREST, "rimecrest", RimecrestLayer::create, 4F, 0.44F, true);
 		animal(LostWorld.ASHFANG, "ashfang", AshfangLayer::create, 3.4F, 0.45F, true);
@@ -206,6 +209,32 @@ public class LostWorldClient implements ClientModInitializer {
 			@Override
 			public boolean isFoggyAt(int x, int z) {
 				return false;
+			}
+		});
+		DimensionRenderingRegistry.registerDimensionEffects(LostWorld.id("below_abyss"), new DimensionSpecialEffects(Float.NaN, true, DimensionSpecialEffects.SkyType.NONE, false, false) {
+			@Override
+			public Vec3 getBrightnessDependentFogColor(Vec3 color, float brightness) {
+				return color;
+			}
+
+			@Override
+			public boolean isFoggyAt(int x, int z) {
+				return false;
+			}
+		});
+		BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(), com.lostworld.Deep.TUBE_WORMS, com.lostworld.Deep.GLOW_POLYP);
+		BlockRenderLayerMap.INSTANCE.putBlock(com.lostworld.Deep.RIFT_GATE, RenderType.translucent());
+		EntityRendererRegistry.register(com.lostworld.Deep.LEVIATHAN, LeviathanRenderer::new);
+		EntityRendererRegistry.register(com.lostworld.Deep.LEECH, LeechRenderer::new);
+		EntityRendererRegistry.register(com.lostworld.Deep.CHARIOT, TideChariotRenderer::new);
+		ClientTickEvents.END_WORLD_TICK.register(world -> {
+			// Everything has moved: whoever stands on a Leviathan goes along with it.
+			var player = Minecraft.getInstance().player;
+			com.lostworld.entity.Leviathan.SEEN.removeIf(beast -> beast.isRemoved() || beast.level() != world);
+			if (player != null) {
+				for (var beast : com.lostworld.entity.Leviathan.SEEN) {
+					com.lostworld.entity.LeviathanDeck.carry(beast, player);
+				}
 			}
 		});
 		DimensionRenderingRegistry.registerDimensionEffects(LostWorld.id("eras"), new DimensionSpecialEffects(Float.NaN, true, DimensionSpecialEffects.SkyType.NONE, false, false) {

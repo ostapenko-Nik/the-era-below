@@ -1,0 +1,20 @@
+{
+  "parent": "lostworld:living_island",
+  "display": {
+    "icon": {
+      "id": "lostworld:song_shell"
+    },
+    "title": {
+      "translate": "advancement.lostworld.leviathan"
+    },
+    "description": {
+      "translate": "advancement.lostworld.leviathan.text"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "parent": "lostworld:below_abyss",
+  "display": {
+    "icon": {
+      "id": "lostworld:tide_chariot"
+    },
+    "title": {
+      "translate": "advancement.lostworld.tide_team"
+    },
+    "description": {
+      "translate": "advancement.lostworld.tide_team.text"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

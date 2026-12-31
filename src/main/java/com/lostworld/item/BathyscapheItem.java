@@ -22,6 +22,10 @@ public class BathyscapheItem extends Item {
 		super(properties);
 	}
 
+	protected Bathyscaphe craft(Level level) {
+		return new Bathyscaphe(Expedition.BATHYSCAPHE, level);
+	}
+
 	@Override
 	public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
 		ItemStack stack = player.getItemInHand(hand);
@@ -29,13 +33,13 @@ public class BathyscapheItem extends Item {
 		if (hit.getType() != HitResult.Type.BLOCK) {
 			return InteractionResultHolder.pass(stack);
 		}
-		if (stack.getDamageValue() > Bathyscaphe.HULL - 30) {
+		if (stack.getDamageValue() > stack.getMaxDamage() - 30) {
 			if (!level.isClientSide) {
 				player.displayClientMessage(Component.translatable("gui.lostworld.bathyscaphe.broken"), true);
 			}
 			return InteractionResultHolder.fail(stack);
 		}
-		Bathyscaphe craft = new Bathyscaphe(Expedition.BATHYSCAPHE, level);
+		Bathyscaphe craft = craft(level);
 		craft.moveTo(hit.getLocation().x, hit.getLocation().y + 0.05, hit.getLocation().z, player.getYRot(), 0);
 		if (!level.noCollision(craft, craft.getBoundingBox())) {
 			if (!level.isClientSide) {

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " G ",
+    "GRG",
+    " G "
+  ],
+  "key": {
+    "R": {
+      "item": "lostworld:rift_stone"
+    },
+    "G": {
+      "item": "lostworld:glow_polyp"
+    }
+  },
+  "result": {
+    "id": "lostworld:rift_rune",
+    "count": 1
+  }
+}

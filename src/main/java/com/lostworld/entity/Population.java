@@ -215,6 +215,71 @@ public final class Population {
 		}
 	}
 
+	/** The waters below the Abyss. */
+	public static void deep(ServerLevel level, com.lostworld.world.DeepShape shape) {
+		RandomSource random = level.random;
+		boolean calm = level.getDifficulty() == net.minecraft.world.Difficulty.PEACEFUL;
+		for (ServerPlayer player : level.players()) {
+			if (player.isSpectator()) {
+				continue;
+			}
+			Map<EntityType<?>, Integer> around = new java.util.HashMap<>();
+			for (Dinosaur one : level.getEntitiesOfClass(Dinosaur.class, player.getBoundingBox().inflate(110, 90, 110), one -> one.isAlive() && one.ownerId() == null)) {
+				around.merge(one.getType(), 1, Integer::sum);
+			}
+			if (around.getOrDefault(com.lostworld.Deep.ANOMALOCARIS, 0) < 10) {
+				sink(level, player, shape, com.lostworld.Deep.ANOMALOCARIS, 3 + random.nextInt(4));
+			}
+			if (around.getOrDefault(com.lostworld.Deep.BASILOSAURUS, 0) < 2 && random.nextInt(2) == 0) {
+				sink(level, player, shape, com.lostworld.Deep.BASILOSAURUS, 1);
+			}
+			if (around.getOrDefault(LostWorld.AMMONITE, 0) < 5) {
+				sink(level, player, shape, LostWorld.AMMONITE, 2);
+			}
+			if (around.getOrDefault(com.lostworld.Deep.HELICOPRION, 0) < 2 && !calm && random.nextInt(2) == 0) {
+				sink(level, player, shape, com.lostworld.Deep.HELICOPRION, 1);
+			}
+			if (around.getOrDefault(LostWorld.GIANT_SQUID, 0) < 1 && !calm && random.nextInt(5) == 0) {
+				sink(level, player, shape, LostWorld.GIANT_SQUID, 1);
+			}
+		}
+	}
+
+	private static void sink(ServerLevel level, ServerPlayer player, com.lostworld.world.DeepShape shape, EntityType<? extends Dinosaur> type, int count) {
+		RandomSource random = level.random;
+		for (int attempt = 0; attempt < 20; attempt++) {
+			double a = random.nextDouble() * Math.PI * 2;
+			double r = 36 + random.nextDouble() * 56;
+			int x = Mth.floor(player.getX() + Math.cos(a) * r);
+			int z = Mth.floor(player.getZ() + Math.sin(a) * r);
+			com.lostworld.world.DeepShape.Column c = shape.column(x, z);
+			int top = Math.min(c.ceil, com.lostworld.world.DeepShape.LEVEL);
+			boolean room = top - c.floor > (type == LostWorld.GIANT_SQUID ? 40 : 12) && c.vault > com.lostworld.world.DeepShape.VAULT_RADIUS + 10
+				&& (type != com.lostworld.Deep.HELICOPRION || c.hollow == null || c.hollow.kind() != 0 || c.dome > 70) && (type != LostWorld.GIANT_SQUID || c.land == com.lostworld.world.DeepShape.Land.GRAVES);
+			if (!room || !level.isPositionEntityTicking(new BlockPos(x, 0, z))) {
+				continue;
+			}
+			int placed = 0;
+			for (int k = 0; k < count * 2 && placed < count; k++) {
+				Dinosaur one = type.create(level);
+				if (one == null) {
+					return;
+				}
+				double y = type == LostWorld.AMMONITE ? c.floor + 2 + random.nextDouble() * 4 : c.floor + 4 + random.nextDouble() * (top - c.floor - 9);
+				one.moveTo(x + 0.5 + (k == 0 ? 0 : random.nextGaussian() * 4), y, z + 0.5 + (k == 0 ? 0 : random.nextGaussian() * 4), random.nextFloat() * 360, 0);
+				if (level.noCollision(one, one.getBoundingBox()) && level.containsAnyLiquid(one.getBoundingBox()) && !seen(level, player, one.getBoundingBox())) {
+					one.finalizeSpawn(level, level.getCurrentDifficultyAt(one.blockPosition()), MobSpawnType.NATURAL, null);
+					one.rollAlpha();
+					level.addFreshEntity(one);
+					placed++;
+				}
+			}
+			if (placed > 0) {
+				return;
+			}
+		}
+	}
+
 	/** Schools of small fish over the corals. */
 	private static void reefFish(ServerLevel level, ServerPlayer player, SeaShape shape) {
 		RandomSource random = level.random;

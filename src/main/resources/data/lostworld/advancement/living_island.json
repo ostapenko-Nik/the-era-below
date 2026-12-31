@@ -1,0 +1,20 @@
+{
+  "parent": "lostworld:below_abyss",
+  "display": {
+    "icon": {
+      "id": "lostworld:orichalcum_block"
+    },
+    "title": {
+      "translate": "advancement.lostworld.living_island"
+    },
+    "description": {
+      "translate": "advancement.lostworld.living_island.text"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

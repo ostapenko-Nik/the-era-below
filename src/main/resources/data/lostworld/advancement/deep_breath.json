@@ -1,0 +1,20 @@
+{
+  "parent": "lostworld:below_abyss",
+  "display": {
+    "icon": {
+      "id": "lostworld:glow_polyp"
+    },
+    "title": {
+      "translate": "advancement.lostworld.deep_breath"
+    },
+    "description": {
+      "translate": "advancement.lostworld.deep_breath.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "DD",
+    "DD"
+  ],
+  "key": {
+    "D": {
+      "item": "minecraft:polished_blackstone"
+    }
+  },
+  "result": {
+    "id": "lostworld:rift_stone",
+    "count": 4
+  }
+}

@@ -11,6 +11,11 @@ final class Swim {
 	private Swim() {
 	}
 
+	/** The highest block of water in this world. */
+	static int surface(Level level) {
+		return level.dimension() == com.lostworld.Deep.LEVEL ? com.lostworld.world.DeepShape.LEVEL : level.dimension() == com.lostworld.LostWorld.SEA_LEVEL ? com.lostworld.world.SeaShape.LEVEL : level.getSeaLevel() - 1;
+	}
+
 	static PathNavigation navigation(Dinosaur one, Level level) {
 		return new WaterBoundPathNavigation(one, level) {
 			@Override

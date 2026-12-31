@@ -162,7 +162,7 @@ public class Mosasaur extends Boss {
 
 	/** Topmost block of the water. */
 	private int sea() {
-		return level().dimension() == LostWorld.SEA_LEVEL ? com.lostworld.world.SeaShape.LEVEL : level().getSeaLevel() - 1;
+		return Swim.surface(level());
 	}
 
 	/** Never stays on land: a lair without water is given up, and whoever cannot slide back is put back. */

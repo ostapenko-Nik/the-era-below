@@ -1,0 +1,20 @@
+{
+  "parent": "lostworld:abyss",
+  "display": {
+    "icon": {
+      "id": "lostworld:rift_rune"
+    },
+    "title": {
+      "translate": "advancement.lostworld.below_abyss"
+    },
+    "description": {
+      "translate": "advancement.lostworld.below_abyss.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

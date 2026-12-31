@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "  O",
+    " P ",
+    "S  "
+  ],
+  "key": {
+    "O": {
+      "item": "lostworld:orichalcum_ingot"
+    },
+    "P": {
+      "item": "lostworld:pearl"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "id": "lostworld:current_spear",
+    "count": 1
+  }
+}

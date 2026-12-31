@@ -17,7 +17,9 @@ import net.minecraft.world.level.saveddata.maps.MapDecorationType;
 public enum SeaMark {
 	SEA_SPRING(12), SEA_CAMP(8), SEA_WRECK(10), SEA_LAIR(4), SEA_GRAVEYARD(1), SEA_THICKET(1), SEA_REEF(3), SEA_ABYSS(2),
 	/** These two are not on ordinary charts: one is found through the pages of the castaways, the other by following a song. */
-	SEA_CITY(1), SEA_COVE(1);
+	SEA_CITY(1), SEA_COVE(1),
+	/** The ring in a trench that leads further down. */
+	SEA_RIFT(1);
 
 	public final String id = name().toLowerCase(java.util.Locale.ROOT);
 	public final Holder<MapDecorationType> icon = Registry.registerForHolder(BuiltInRegistries.MAP_DECORATION_TYPE, LostWorld.id(id),
@@ -45,6 +47,7 @@ public enum SeaMark {
 			case SEA_ABYSS -> apart(land(shape, Land.ABYSS, x, z, reach), x, z);
 			case SEA_CITY -> shape.cities(x, z, reach);
 			case SEA_COVE -> shape.coves(x, z, reach);
+			case SEA_RIFT -> cells(DeepShape.RIFT_CELL, x, z, reach, shape.deep()::rift);
 		});
 		out.removeIf(place -> Math.abs(place.x() - x) > reach || Math.abs(place.z() - z) > reach);
 		out.sort(Comparator.comparingDouble(place -> place.to(x, z)));

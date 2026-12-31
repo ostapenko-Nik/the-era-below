@@ -21,6 +21,9 @@ final class SolidModels {
 	static final ResourceLocation NEEDLE = LostWorld.id("entity/bathyscaphe_needle");
 	static final ResourceLocation LEVER = LostWorld.id("entity/bathyscaphe_lever");
 
+	static final ResourceLocation CHARIOT = LostWorld.id("entity/tide_chariot");
+	static final ResourceLocation CHARIOT_GLASS = LostWorld.id("entity/tide_chariot_glass");
+
 	/** A model may be three blocks wide at most; these are drawn larger than they are written. */
 	private static final float SCALE = 1.5F;
 
@@ -28,7 +31,7 @@ final class SolidModels {
 	}
 
 	static void register() {
-		ModelLoadingPlugin.register(context -> context.addModels(CABIN, CRAFT, GLASS, SCREW, INSIDE, NEEDLE, LEVER));
+		ModelLoadingPlugin.register(context -> context.addModels(CABIN, CRAFT, GLASS, SCREW, INSIDE, NEEDLE, LEVER, CHARIOT, CHARIOT_GLASS));
 	}
 
 	/** The middle of the model block stands at the origin. */
