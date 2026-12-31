@@ -24,22 +24,30 @@ jobs:
       - uses: gradle/actions/setup-gradle@v6
       - run: ./gradlew build --console=plain
       - run: ./gradlew -p neoforge build --console=plain
-      - name: Keep the game that Forge has put together
-        uses: actions/cache@v6
+      - name: Take the game that Forge has put together before
+        id: before
+        uses: actions/cache/restore@v6
         with:
           path: ~/.gradle/caches/minecraftforge
-          key: forge-${{ hashFiles('forge/gradle.properties', 'forge/build.gradle') }}
-          restore-keys: forge-
+          key: forge-${{ hashFiles('forge/gradle.properties') }}-done
+          restore-keys: forge-${{ hashFiles('forge/gradle.properties') }}-
       - name: Build for Forge
+        id: forge
         env:
           JDKS: org.gradle.java.installations.fromEnv=JAVA_HOME_8_X64,JAVA_HOME_21_X64,JAVA_HOME_25_X64
         # It fetches the game piece by piece from slow servers and gives up at the first that keeps it waiting. What it has got stays.
         run: |
-          for try in $(seq 40); do
+          for try in $(seq 150); do
             JAVA_TOOL_OPTIONS="-D$JDKS -Djava.net.preferIPv4Stack=true" forge/gradlew -p forge "-P$JDKS" build --console=plain && exit 0
-            sleep 10
+            sleep 2
           done
           exit 1
+      - name: Keep it, even if it is only a part
+        if: always() && steps.before.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: ~/.gradle/caches/minecraftforge
+          key: forge-${{ hashFiles('forge/gradle.properties') }}-${{ steps.forge.outcome == 'success' && 'done' || github.run_id }}
       - uses: actions/upload-artifact@v7
         with:
           name: the-era-below
