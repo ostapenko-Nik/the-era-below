@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8.5",
+  "package": "com.lostworld.client.platform.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["GuiMixin", "HumanoidArmorLayerMixin", "ItemInHandRendererMixin", "ItemPainterMixin", "NewWorldWarningMixin", "WorldWarningMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

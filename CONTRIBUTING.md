@@ -13,6 +13,7 @@ You need JDK 21.
 ```
 ./gradlew build              # the jar for Fabric appears in build/libs
 ./gradlew -p neoforge build  # the one for NeoForge in neoforge/build/libs
+forge/gradlew -p forge build # the one for Forge in forge/build/libs, also wants JDK 8 and 25
 ./gradlew runClient          # starts the game with the mod
 ```
 

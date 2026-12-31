@@ -19,7 +19,11 @@ jobs:
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
-          java-version: 21
+          # Forge builds with three of them. The last one is the default.
+          java-version: |
+            8
+            25
+            21
       - uses: gradle/actions/setup-gradle@v6
       - name: Check that the tag matches the version
         run: |
@@ -28,6 +32,15 @@ jobs:
           echo "VERSION=$version" >> "$GITHUB_ENV"
       - run: ./gradlew build --console=plain
       - run: ./gradlew -p neoforge build --console=plain
+      - name: Build for Forge
+        env:
+          JDKS: org.gradle.java.installations.fromEnv=JAVA_HOME_8_X64,JAVA_HOME_21_X64,JAVA_HOME_25_X64
+        # It fetches the game piece by piece and gives up at the first that fails.
+        run: |
+          for try in 1 2 3; do
+            JAVA_TOOL_OPTIONS="-D$JDKS" forge/gradlew -p forge "-P$JDKS" build --console=plain && exit 0
+          done
+          exit 1
       - name: Take the notes of this version from the changelog
         run: awk -v v="## $VERSION" 'index($0, v) == 1 {on = 1; next} /^## /{on = 0} on' CHANGELOG.md > notes.md
       - name: GitHub release
@@ -35,7 +48,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1 ||
-            gh release create "$GITHUB_REF_NAME" "build/libs/the-era-below-$VERSION.jar" "neoforge/build/libs/the-era-below-neoforge-$VERSION.jar" --title "The Era Below $VERSION" --notes-file notes.md
+            gh release create "$GITHUB_REF_NAME" "build/libs/the-era-below-$VERSION.jar" "neoforge/build/libs/the-era-below-neoforge-$VERSION.jar" "forge/build/libs/the-era-below-forge-$VERSION.jar" --title "The Era Below $VERSION" --notes-file notes.md
       - name: CurseForge
         if: env.HAS_TOKEN == 'true'
         env:
@@ -43,3 +56,4 @@ jobs:
         run: |
           python3 tools/curseforge.py "build/libs/the-era-below-$VERSION.jar" "$VERSION" notes.md Fabric
           python3 tools/curseforge.py "neoforge/build/libs/the-era-below-neoforge-$VERSION.jar" "$VERSION" notes.md NeoForge
+          python3 tools/curseforge.py "forge/build/libs/the-era-below-forge-$VERSION.jar" "$VERSION" notes.md Forge

@@ -1,6 +1,6 @@
 """Uploads a built jar to CurseForge. Used by the release workflow, needs nothing but Python.
 
-    CURSEFORGE_TOKEN=... python tools/curseforge.py build/libs/the-era-below-1.4.0.jar 1.4.0 notes.md [Fabric|NeoForge]
+    CURSEFORGE_TOKEN=... python tools/curseforge.py build/libs/the-era-below-1.4.0.jar 1.4.0 notes.md [Fabric|NeoForge|Forge]
 
 Add --dry-run to see what would be sent. The token is made on the API Tokens page of the CurseForge account and must never be committed.
 """
@@ -17,7 +17,7 @@ AGENT = "the-era-below-release"
 # {kind of version: names}. The same name can exist for several kinds, plugins for example have a 1.21.1 of their own.
 WANTED = {"minecraft-": ["1.21.1"], "java": ["Java 21"], "environment": ["Client", "Server"]}
 # What each loader needs besides the mod.
-NEEDS = {"Fabric": ["fabric-api"], "NeoForge": []}
+NEEDS = {"Fabric": ["fabric-api"], "NeoForge": [], "Forge": []}
 
 
 def get(path, token):

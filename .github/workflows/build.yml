@@ -16,13 +16,27 @@ jobs:
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
-          java-version: 21
+          # Forge builds with three of them. The last one is the default.
+          java-version: |
+            8
+            25
+            21
       - uses: gradle/actions/setup-gradle@v6
       - run: ./gradlew build --console=plain
       - run: ./gradlew -p neoforge build --console=plain
+      - name: Build for Forge
+        env:
+          JDKS: org.gradle.java.installations.fromEnv=JAVA_HOME_8_X64,JAVA_HOME_21_X64,JAVA_HOME_25_X64
+        # It fetches the game piece by piece and gives up at the first that fails.
+        run: |
+          for try in 1 2 3; do
+            JAVA_TOOL_OPTIONS="-D$JDKS" forge/gradlew -p forge "-P$JDKS" build --console=plain && exit 0
+          done
+          exit 1
       - uses: actions/upload-artifact@v7
         with:
           name: the-era-below
           path: |
             build/libs/*.jar
             neoforge/build/libs/*.jar
+            forge/build/libs/*.jar

@@ -6,7 +6,7 @@
 
 Там, где ледника быть не должно, стоит ледник. Под ним джунгли, и в этих джунглях живут динозавры.
 
-Мод для Fabric и NeoForge. Добавляет в обычный мир огромную каверну около 1300 блоков в поперечнике, освещённую сквозь ледяной свод, и тёмное море под ней. Там живут больше двадцати видов зверей и четыре босса.
+Мод для Fabric, NeoForge и Forge. Добавляет в обычный мир огромную каверну около 1300 блоков в поперечнике, освещённую сквозь ледяной свод, и тёмное море под ней. Там живут больше двадцати видов зверей и четыре босса.
 
 | | |
 | --- | --- |
@@ -22,6 +22,7 @@
 | --- | --- | --- |
 | [Fabric](https://fabricmc.net/use/) 0.16.0 или новее | `the-era-below-<версия>.jar` | [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api) |
 | [NeoForge](https://neoforged.net/) 21.1 | `the-era-below-neoforge-<версия>.jar` | ничего |
+| [Forge](https://files.minecraftforge.net/net/minecraftforge/forge/index_1.21.1.html) 52.1 | `the-era-below-forge-<версия>.jar` | ничего |
 
 Для сетевой игры мод нужен и на сервере, и у каждого игрока.
 
@@ -36,9 +37,10 @@
 ```
 ./gradlew build
 ./gradlew -p neoforge build
+forge/gradlew -p forge build
 ```
 
-Файл для Fabric появится в `build/libs`, для NeoForge в `neoforge/build/libs`. В Windows можно запустить `START.bat`: он найдёт или скачает JDK и откроет игру с модом.
+Файл для Fabric появится в `build/libs`, для NeoForge в `neoforge/build/libs`, для Forge в `forge/build/libs`. Сборке под Forge нужны ещё JDK 8 и 25. В Windows можно запустить `START.bat`: он найдёт или скачает JDK и откроет игру с модом.
 
 ## Лицензия
 

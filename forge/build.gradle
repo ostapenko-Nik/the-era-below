@@ -1,0 +1,166 @@
+// The Era Below for Forge. Everything but the two platform classes comes from the sources of the Fabric version next door:
+//   forge/gradlew -p forge build
+// Needs Gradle 9, hence the wrapper of its own, and finds JDK 8, 21 and 25 on the machine.
+plugins {
+    id 'java'
+    id 'net.minecraftforge.gradle' version '7.0.42'
+}
+
+def shared = new Properties()
+file('../gradle.properties').withInputStream { shared.load(it) }
+
+version = shared.mod_version
+group = 'com.lostworld'
+base { archivesName = 'the-era-below-forge' }
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+// What belongs to Fabric alone.
+def common = file('../src').toPath()
+def fabricOnly = { element ->
+    element.file.toPath().startsWith(common) && (element.path.contains('/platform/') || element.path.startsWith('fabric.mod.json') || element.path.startsWith('lostworld.fabric.mixins.json'))
+}
+def mixins = ['lostworld.mixins.json', 'lostworld.client.mixins.json', 'lostworld.forge.mixins.json']
+
+sourceSets {
+    main {
+        java {
+            srcDirs = ['src/main/java', '../src/main/java', '../src/client/java']
+            exclude fabricOnly
+        }
+        resources {
+            srcDirs = ['src/main/resources', '../src/main/resources', '../src/client/resources']
+            exclude fabricOnly
+        }
+    }
+    // The robot that plays and takes pictures. Never packed into the jar. It shares a package with the mod, so it is built together with it.
+    shots {
+        java {
+            srcDirs = ['src/main/java', '../src/main/java', '../src/client/java', 'src/shots/java', '../src/shots/java']
+            exclude fabricOnly
+        }
+        resources {
+            srcDirs = ['src/main/resources', '../src/main/resources', '../src/client/resources', '../src/shots/resources']
+            exclude fabricOnly
+        }
+    }
+    // Runs the mod where no class of the client exists. Never packed into the jar either.
+    trial {
+        java {
+            srcDirs = ['src/trial/java', '../src/trial/java']
+            exclude fabricOnly
+        }
+        resources { srcDirs = ['src/trial/resources'] }
+        compileClasspath += sourceSets.main.output
+    }
+}
+
+configurations {
+    // Goes into the jar: Forge 1.21.1 does not bring it.
+    bundled
+    implementation.extendsFrom bundled
+    shotsImplementation.extendsFrom implementation
+    trialImplementation.extendsFrom implementation
+    // The trial has to do with what lies in the jar.
+    trialRuntimeClasspath.exclude group: 'io.github.llamalad7'
+    shotsCompileOnly.extendsFrom compileOnly
+}
+
+minecraft {
+    mappings channel: 'official', version: '1.21.1'
+    runs {
+        register('client') {
+            workingDir = file('run')
+            mods { lostworld { source sourceSets.main } }
+            with(sourceSets.main) { mixins.each { args '--mixin.config', it } }
+            // The robot: gradlew runShotsClient
+            with(sourceSets.shots) {
+                workingDir = file("../${findProperty('shotsDir') ?: 'run-forge'}")
+                jvmArgs '-Xmx5G', '-Dmixin.debug.countInjections=true', "-Dshots.seed=${findProperty('shotsSeed') ?: 77}"
+                args '--width', '1280', '--height', '720', '--mixin.config', 'lostworld_shots.mixins.json'
+                mixins.each { args '--mixin.config', it }
+                // -Pjoin=host:port sends a second player over the net into the world of the first.
+                if (findProperty('join')) {
+                    jvmArgs '-Dshots.guest=true'
+                    args '--quickPlayMultiplayer', findProperty('join'), '--username', 'Guest'
+                }
+                mods { lostworld { source sourceSets.shots } }
+            }
+            // The game with nothing but the jars of run-forge-jar/mods: gradlew runTrialClient
+            with(sourceSets.trial) {
+                workingDir = file('../run-forge-jar')
+                jvmArgs "-Dshots.seed=${findProperty('shotsSeed') ?: 77}"
+                mods { lostworld_trial { source sourceSets.trial } }
+            }
+        }
+        // The trial: gradlew trialMods runTrialGameTestServer
+        register('gameTestServer') {
+            workingDir = file('../run-forge-trial')
+            jvmArgs '-Xmx4G'
+            systemProperty 'forge.enabledGameTestNamespaces', 'lostworld,lostworld_trial'
+            mods { lostworld_trial { source sourceSets.trial } }
+        }
+    }
+}
+
+repositories {
+    minecraft.mavenizer(it)
+    maven fg.forgeMaven
+    maven fg.minecraftLibsMaven
+    mavenCentral()
+}
+
+dependencies {
+    implementation minecraft.dependency("net.minecraftforge:forge:${forge_version}")
+    bundled "io.github.llamalad7:mixinextras-forge:${mixinextras_version}"
+    compileOnly "io.github.llamalad7:mixinextras-common:${mixinextras_version}"
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('META-INF/mods.toml') { expand 'version': project.version }
+}
+processShotsResources {
+    filesMatching('META-INF/mods.toml') {
+        expand 'version': project.version
+        filter { it == '[[mods]]' ? '[[mods]]\nmodId = "lostworld_shots"\nversion = "1"\n\n[[mods]]' : it }
+    }
+}
+
+// The list of jars inside the jar, as Forge reads it.
+def bundle = tasks.register('bundle') {
+    def list = layout.buildDirectory.file('bundle/metadata.json')
+    def version = mixinextras_version
+    outputs.file list
+    inputs.property 'version', version
+    doLast {
+        list.get().asFile.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson([jars: [[
+            identifier: [group: 'io.github.llamalad7', artifact: 'mixinextras-forge'],
+            version: [range: "[$version,)".toString(), artifactVersion: version],
+            path: "META-INF/jarjar/mixinextras-forge-${version}.jar".toString(),
+            isObfuscated: false]]]))
+    }
+}
+
+jar {
+    manifest.attributes 'MixinConfigs': mixins.join(',')
+    into('META-INF/jarjar') {
+        from configurations.bundled
+        from bundle
+    }
+    from('../LICENSE') { rename { "${it}_the-era-below" } }
+}
+
+// The trial takes the finished jar, the very file that is published.
+tasks.register('trialMods', Sync) {
+    from tasks.named('jar')
+    into file('../run-forge-trial/mods')
+}
+
+tasks.withType(JavaCompile).configureEach { it.options.release = 21; it.options.encoding = 'UTF-8' }
+
+// Forge looks for the classes and the resources of a mod in one folder.
+sourceSets.configureEach {
+    def folder = layout.buildDirectory.dir("together/$name")
+    output.resourcesDir = folder
+    java.destinationDirectory = folder
+}

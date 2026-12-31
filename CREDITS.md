@@ -13,10 +13,15 @@ Everything in the mod is covered by the [MIT licence](LICENSE). This page says w
 
 No textures, models or sounds of Minecraft or of other mods are included. A few block models point to vanilla textures by name; the game supplies them from the player's own copy.
 
+## Included in the file for Forge
+
+- [MixinExtras](https://github.com/LlamaLad7/MixinExtras) by LlamaLad7, MIT licence, unchanged and with its licence text. Fabric and NeoForge bring it themselves.
+
 ## Used, not included
 
 - [Fabric Loader and Fabric API](https://fabricmc.net/), Apache License 2.0: needed to run the mod, downloaded separately.
-- [Gradle Wrapper](https://gradle.org/), Apache License 2.0: `gradlew`, `gradlew.bat` and `gradle/wrapper/gradle-wrapper.jar` are its files.
+- [NeoForge](https://neoforged.net/) and [Forge](https://minecraftforge.net/), LGPL 2.1: the same for the other two files.
+- [Gradle Wrapper](https://gradle.org/), Apache License 2.0: `gradlew`, `gradlew.bat` and `gradle/wrapper/gradle-wrapper.jar` are its files, here and in `forge`.
 - The rivers follow the [Priority-Flood](https://arxiv.org/abs/1511.04463) method of Barnes, Lehman and Mulla. The code is our own.
 
 ## Trademarks

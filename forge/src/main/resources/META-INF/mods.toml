@@ -1,0 +1,27 @@
+modLoader = "javafml"
+loaderVersion = "[52,)"
+license = "MIT"
+issueTrackerURL = "https://github.com/ostapenko-Nik/the-era-below/issues"
+
+[[mods]]
+modId = "lostworld"
+version = "${version}"
+displayName = "The Era Below"
+displayURL = "https://www.curseforge.com/minecraft/mc-mods/the-era-below"
+logoFile = "assets/lostworld/icon.png"
+authors = "ostapenko-Nik"
+description = "A gigantic dinosaur cavern hidden under an ancient glacier."
+
+[[dependencies.lostworld]]
+modId = "forge"
+mandatory = true
+versionRange = "[52.1,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.lostworld]]
+modId = "minecraft"
+mandatory = true
+versionRange = "[1.21.1]"
+ordering = "NONE"
+side = "BOTH"

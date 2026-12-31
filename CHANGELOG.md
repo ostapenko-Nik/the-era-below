@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.6.0 - 2026-12-31
+
+### Added
+- **Forge.** The mod now comes in three files: Fabric, NeoForge and Forge 52.1 (Minecraft 1.21.1). All three hold the same caverns, seas, animals and gear. The Forge file needs no other mod.
+- On Forge the game does not warn of experimental settings each time you open a world because of this mod.
+
+### Changed
+- Nothing changes in the game on Fabric and NeoForge.
+
+### Known
+- Alex's Caves and shader packs have only been tried with the Fabric file.
+
 ## 2.5.0 - 2026-12-31
 
 ### Added
