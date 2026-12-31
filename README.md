@@ -11,7 +11,7 @@
 
 There is a glacier where there should not be one. Under it is a jungle, and the jungle is full of dinosaurs.
 
-A mod for Fabric, NeoForge and Forge that adds one enormous cavern biome to the Overworld, about 1,300 blocks across and lit through a roof of ice, and a dark sea below it. Twenty-odd species live there, along with four bosses.
+A mod for Fabric, NeoForge and Forge that adds one enormous cavern biome to the Overworld, about 1,300 blocks across and lit through a roof of ice, and a dark sea and a flooded world below it. Nearly forty species live there, along with seven bosses.
 
 | | |
 | --- | --- |
