@@ -1,0 +1,27 @@
+{
+  "parent": "lostworld:under_abyss",
+  "display": {
+    "icon": {
+      "id": "lostworld:orichalcum_ingot"
+    },
+    "title": {
+      "translate": "advancement.lostworld.orichalcum"
+    },
+    "description": {
+      "translate": "advancement.lostworld.orichalcum.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "lostworld:orichalcum_ingot"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "parent": "lostworld:dunkleosteus",
+  "display": {
+    "icon": {
+      "id": "lostworld:shellguard_chestplate"
+    },
+    "title": {
+      "translate": "advancement.lostworld.shellguard"
+    },
+    "description": {
+      "translate": "advancement.lostworld.shellguard.text"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "lostworld:shellguard_helmet"
+          },
+          {
+            "items": "lostworld:shellguard_chestplate"
+          },
+          {
+            "items": "lostworld:shellguard_leggings"
+          },
+          {
+            "items": "lostworld:shellguard_boots"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "parent": "lostworld:deep_breath",
+  "display": {
+    "icon": {
+      "id": "lostworld:echo_sounder"
+    },
+    "title": {
+      "translate": "advancement.lostworld.all_waters"
+    },
+    "description": {
+      "translate": "advancement.lostworld.all_waters.text"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "ink_plain": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "biomes": "lostworld:ink_plain"
+            }
+          }
+        ]
+      }
+    },
+    "smoker_field": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "biomes": "lostworld:smoker_field"
+            }
+          }
+        ]
+      }
+    },
+    "ship_graveyard": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "biomes": "lostworld:ship_graveyard"
+            }
+          }
+        ]
+      }
+    },
+    "air_hollow": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "biomes": "lostworld:air_hollow"
+            }
+          }
+        ]
+      }
+    },
+    "leviathan_vault": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "biomes": "lostworld:leviathan_vault"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

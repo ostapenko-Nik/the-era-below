@@ -1,0 +1,30 @@
+{
+  "parent": "lostworld:silent_sea",
+  "display": {
+    "icon": {
+      "id": "lostworld:rose_glowcoral"
+    },
+    "title": {
+      "translate": "advancement.lostworld.reef"
+    },
+    "description": {
+      "translate": "advancement.lostworld.reef.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "biomes": "lostworld:shining_reef"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

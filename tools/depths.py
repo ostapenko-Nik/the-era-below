@@ -350,8 +350,8 @@ def world():
 ADVANCEMENTS = {
     "sea": ("root", "glowcap", "task", {"trigger": "minecraft:changed_dimension", "conditions": {"to": L + "hushed_sea"}},
             ("Deeper Still", "Go down the Sinkhole to the Hushed Sea"), ("Ещё глубже", "Спуститесь через Провал к Безмолвному морю")),
-    "mosasaur": ("sea", "mosasaur_fang", "challenge", ("mosasaur",), ("Still Waters", "Defeat the Deep Maw"), ("Тихая вода", "Победите Глубинную Пасть")),
-    "harker": ("sea", "silent_membrane", "goal", ("harker",), ("Not a Sound", "Defeat a Harker"), ("Ни звука", "Победите Слухача")),
+    "mosasaur": ("silent_sea", "mosasaur_fang", "challenge", ("mosasaur",), ("Still Waters", "Defeat the Deep Maw"), ("Тихая вода", "Победите Глубинную Пасть")),
+    "harker": ("silent_sea", "silent_membrane", "goal", ("harker",), ("Not a Sound", "Defeat a Harker"), ("Ни звука", "Победите Слухача")),
     "saddle": ("root", "beast_saddle", "goal", {"trigger": "minecraft:started_riding", "conditions": {"player": [{"condition": "minecraft:any_of", "terms": [
         {"condition": "minecraft:entity_properties", "entity": "this", "predicate": {"vehicle": {"type": L + n}}} for n in content.BEASTS if n not in ("pteranodon", "troodon", "archaeopteryx")]}]}},
                ("In the Saddle", "Ride a beast you have raised or won over"), ("В седле", "Прокатитесь на звере, которого вырастили или приручили")),
@@ -364,7 +364,7 @@ def advancements():
     """The two that Naturalist.java hands out."""
     never = {"trigger": "minecraft:impossible"}
     for n, icon, criteria, extra in (("skeleton", "fossil_skull", {"done": never}, {}), ("naturalist", "guide_book", {s: never for s in STUDIED}, {"rewards": {"loot": [L + "grant_charm"], "experience": 300}})):
-        dump(f"{DATA}/lostworld/advancement/{n}.json", {"parent": L + ("sea" if n == "skeleton" else "root"), "display": {"icon": {"id": L + icon}, "title": {"translate": f"advancement.lostworld.{n}"},
+        dump(f"{DATA}/lostworld/advancement/{n}.json", {"parent": L + ("silent_sea" if n == "skeleton" else "root"), "display": {"icon": {"id": L + icon}, "title": {"translate": f"advancement.lostworld.{n}"},
             "description": {"translate": f"advancement.lostworld.{n}.text"}, "frame": "challenge"}, "criteria": criteria, **extra})
 
 

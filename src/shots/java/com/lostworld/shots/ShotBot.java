@@ -33,6 +33,7 @@ import net.minecraft.world.level.levelgen.presets.WorldPresets;
  * {@code name  mob type}                 close-up of the nearest animal of that type
  * {@code name  pose type u v distance [ACTION tick]}  a fresh animal, optionally caught in the middle of a move
  * {@code name  guide chapter entry spread}  the field journal
+ * {@code name  tab advancement}          the advancements, at the tab that grows from this one
  * {@code name  site KIND number distance height}  something on the glacier
  * {@code name  map} the unfolded map, {@code name  hand} the map in hand
  * {@code name  watch seconds}            how far every kind of animal moves in that time
@@ -235,6 +236,13 @@ public class ShotBot {
 		String[] shot = shots.get(index);
 		if (shot[1].equals("guide")) {
 			com.lostworld.client.GuideScreen.openAt(Integer.parseInt(shot[2]), Integer.parseInt(shot[3]), Integer.parseInt(shot[4]));
+			placed = true;
+			return;
+		}
+		if (shot[1].equals("tab")) {
+			var known = client.getConnection().getAdvancements();
+			client.setScreen(new net.minecraft.client.gui.screens.advancements.AdvancementsScreen(known));
+			known.setSelectedTab(known.get(com.lostworld.LostWorld.id(shot[2])), true);
 			placed = true;
 			return;
 		}

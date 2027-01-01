@@ -353,6 +353,8 @@ T = lambda k: ["text", k]
 E = lambda k: ["entity", L + k]
 R = lambda *k: ["recipe", ",".join(L + x for x in k)]
 I = lambda **k: ["items", ",".join(f"{L}{a}={b}" for a, b in k.items())]
+# Articles of a chapter that are listed on a page of their own, under this heading.
+GROUPS = {}
 GUIDE = [
     ("path", "minecraft:compass", [
         ("path_start", "minecraft:iron_pickaxe", [T("path_start.1"), T("path_start.2")]),
@@ -522,8 +524,9 @@ def advancements():
 
 
 def run():
-    import armour, depths, icons, pathfinder, texts
+    import armour, depths, icons, journey, pathfinder, texts
     texts.add()
+    journey.add()
     ADVANCEMENTS.update(depths.ADVANCEMENTS)
     for n in FLAT + HELD:
         model("item", n, {"parent": "minecraft:item/handheld" if n in HELD else "minecraft:item/generated", "textures": {"layer0": f"{L}item/{n}"}})
@@ -537,12 +540,13 @@ def run():
     recipes()
     advancements()
     depths.run()
+    journey.run()
     icons.run()
     armour.run()
     pathfinder.run()
     full = lambda i: i if ":" in i else L + i
-    dump(f"{ASSETS}/guide/guide.json", [{"id": c, "icon": full(icon), "entries": [{"id": e, "icon": full(i), "pages": p} for e, i, p in entries]} for c, icon, entries in GUIDE])
-    used = {c for c, _, _ in GUIDE} | {f"{c}.about" for c, _, _ in GUIDE}
+    dump(f"{ASSETS}/guide/guide.json", [{"id": c, "icon": full(icon), "entries": [{"id": e, "icon": full(i), "pages": p} | ({"group": GROUPS[e]} if e in GROUPS else {}) for e, i, p in entries]} for c, icon, entries in GUIDE])
+    used = set(GROUPS.values()) | {c for c, _, _ in GUIDE} | {f"{c}.about" for c, _, _ in GUIDE}
     for _, _, entries in GUIDE:
         for e, _, pages in entries:
             used.add(e)

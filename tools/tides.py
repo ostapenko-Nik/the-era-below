@@ -336,17 +336,17 @@ BOOK = {
 }
 
 ADVANCEMENTS = {
-    "abyss": ("sea", "smoker", "task", {"trigger": "minecraft:location", "conditions": {"player": [{"condition": "minecraft:location_check", "predicate": {"biomes": L + "abyss", "position": {"y": {"max": -8}}}}]}},
+    "abyss": ("silent_sea", "smoker", "task", {"trigger": "minecraft:location", "conditions": {"player": [{"condition": "minecraft:location_check", "predicate": {"biomes": L + "abyss", "position": {"y": {"max": -8}}}}]}},
               ("It Looks Back", "Go down into the Abyss"), ("Она смотрит в ответ", "Спуститесь в Бездну")),
-    "dunkleosteus": ("sea", "jaw_plate", "goal", ("dunkleosteus",), ("Can Opener", "Defeat a Dunkleosteus"), ("Консервный нож", "Победите дунклеостея")),
+    "dunkleosteus": ("silent_sea", "jaw_plate", "goal", ("dunkleosteus",), ("Can Opener", "Defeat a Dunkleosteus"), ("Консервный нож", "Победите дунклеостея")),
     "giant_squid": ("abyss", "squid_beak", "challenge", ("giant_squid",), ("Hands Off", "Defeat a Giant Squid"), ("Руки прочь", "Победите гигантского кальмара")),
     "tide_heart": ("riddles", "tide_heart", "challenge", {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": L + "tide_heart"}]}},
                    ("Heart of the City", "Take the Heart of the Tide from the treasury"), ("Сердце города", "Заберите Сердце прилива из сокровищницы")),
 }
 HANDED = {
-    "riddles": ("sea", "stone_eye", "goal", ("levers", "light"), (("Eyes and Levers", "Open both gates of the drowned city"), ("Очи и рычаги", "Откройте обои ворота затонувшего города"))),
-    "song": ("sea", "conch", "goal", ("done",), (("Song from the Deep", "Follow the plesiosaurs to their cove"), ("Песнь из глубины", "Доплывите за плезиозаврами до их грота"))),
-    "diary": ("sea", "torn_page", "goal", tuple(f"page{i}" for i in range(1, 7)), (("The Last Expedition", "Read all six pages of the castaways' diary"), ("Последняя экспедиция", "Прочтите все шесть страниц дневника выживших"))),
+    "riddles": ("silent_sea", "stone_eye", "goal", ("levers", "light"), (("Eyes and Levers", "Open both gates of the drowned city"), ("Очи и рычаги", "Откройте обои ворота затонувшего города"))),
+    "song": ("silent_sea", "conch", "goal", ("done",), (("Song from the Deep", "Follow the plesiosaurs to their cove"), ("Песнь из глубины", "Доплывите за плезиозаврами до их грота"))),
+    "diary": ("silent_sea", "torn_page", "goal", tuple(f"page{i}" for i in range(1, 7)), (("The Last Expedition", "Read all six pages of the castaways' diary"), ("Последняя экспедиция", "Прочтите все шесть страниц дневника выживших"))),
 }
 
 MARKS = {

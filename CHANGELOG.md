@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.9.0 - 2027-01-01
+
+### Added
+- **The Progression in the field journal goes on.** After the eight steps of the cavern come two new pages: Under the Water, six steps from the Sinkhole to the Abyss, and Deeper Still, five steps from the ring to the Leviathan. Each tells what to bring, whom to look for and what it gives, with recipes.
+- **Two tabs of their own among the advancements:** The Hushed Sea and Below the Abyss. The ones that belong there have moved over with all progress kept, and nine new ones have joined them.
+
 ## 2.8.0 - 2027-01-01
 
 ### Changed

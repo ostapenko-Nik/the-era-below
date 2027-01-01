@@ -1,0 +1,56 @@
+{
+  "parent": "lostworld:silent_sea",
+  "display": {
+    "icon": {
+      "id": "lostworld:plesiosaur_spawn_egg"
+    },
+    "title": {
+      "translate": "advancement.lostworld.sea_rider"
+    },
+    "description": {
+      "translate": "advancement.lostworld.sea_rider.text"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:started_riding",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:any_of",
+            "terms": [
+              {
+                "condition": "minecraft:entity_properties",
+                "entity": "this",
+                "predicate": {
+                  "vehicle": {
+                    "type": "lostworld:plesiosaur"
+                  }
+                }
+              },
+              {
+                "condition": "minecraft:entity_properties",
+                "entity": "this",
+                "predicate": {
+                  "vehicle": {
+                    "type": "lostworld:archelon"
+                  }
+                }
+              },
+              {
+                "condition": "minecraft:entity_properties",
+                "entity": "this",
+                "predicate": {
+                  "vehicle": {
+                    "type": "lostworld:basilosaurus"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

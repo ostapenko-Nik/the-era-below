@@ -1,0 +1,27 @@
+{
+  "parent": "lostworld:giant_squid",
+  "display": {
+    "icon": {
+      "id": "lostworld:depth_harpoon"
+    },
+    "title": {
+      "translate": "advancement.lostworld.harpoon"
+    },
+    "description": {
+      "translate": "advancement.lostworld.harpoon.text"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "lostworld:depth_harpoon"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -63,10 +63,18 @@ public class GuideScreen extends Screen {
 	private record Page(String type, String value) {
 	}
 
-	private record Entry(String id, ItemStack icon, List<Page> pages) {
+	private record Entry(String id, ItemStack icon, List<Page> pages, String group) {
 	}
 
-	private record Chapter(String id, ItemStack icon, List<Entry> entries) {
+	/** A page of the list of articles: a heading and the articles from one to another. */
+	private record Column(String title, int from, int to) {
+	}
+
+	private record Chapter(String id, ItemStack icon, List<Entry> entries, List<Column> columns) {
+		/** The first spread has room for one column beside the words about the chapter, each further one for two. */
+		int spreads() {
+			return 1 + columns.size() / 2;
+		}
 	}
 
 	private record Spot(int x, int y, int w, int h, Runnable click, Component tip) {
@@ -124,18 +132,16 @@ public class GuideScreen extends Screen {
 						JsonArray pair = p.getAsJsonArray();
 						pages.add(new Page(pair.get(0).getAsString(), pair.get(1).getAsString()));
 					}
-					entries.add(new Entry(article.get("id").getAsString(), stack(article.get("icon").getAsString()), pages));
+					entries.add(new Entry(article.get("id").getAsString(), stack(article.get("icon").getAsString()), pages, article.has("group") ? article.get("group").getAsString() : "articles"));
 				}
-				chapters.add(new Chapter(one.get("id").getAsString(), stack(one.get("icon").getAsString()), entries));
+				chapters.add(new Chapter(one.get("id").getAsString(), stack(one.get("icon").getAsString()), entries, columns(entries)));
 			}
 		} catch (java.io.IOException e) {
 			throw new IllegalStateException("Missing " + CONTENT, e);
 		}
 		order.add(new int[] {-1, -1, 0});
 		for (int c = 0; c < chapters.size(); c++) {
-			// A long list of articles goes on over the next spreads: nine on the first one, then nine on each page.
-			int more = Math.max(0, chapters.get(c).entries().size() - ROWS);
-			for (int s = 0; s <= (more + ROWS * 2 - 1) / (ROWS * 2); s++) {
+			for (int s = 0; s < chapters.get(c).spreads(); s++) {
 				order.add(new int[] {c, -1, s});
 			}
 			for (int e = 0; e < chapters.get(c).entries().size(); e++) {
@@ -148,6 +154,19 @@ public class GuideScreen extends Screen {
 			chapter = entry = -1;
 			spread = 0;
 		}
+	}
+
+	/** Nine articles to a page; a new group begins on a new page. */
+	private static List<Column> columns(List<Entry> entries) {
+		List<Column> columns = new ArrayList<>();
+		int from = 0;
+		for (int i = 1; i <= entries.size(); i++) {
+			if (i == entries.size() || i - from == ROWS || !entries.get(i).group().equals(entries.get(from).group())) {
+				columns.add(new Column(entries.get(from).group(), from, i));
+				from = i;
+			}
+		}
+		return columns;
 	}
 
 	private void go(int newChapter, int newEntry, int newSpread) {
@@ -229,13 +248,10 @@ public class GuideScreen extends Screen {
 			if (spread == 0) {
 				title(g, text(c.id()), leftPage);
 				body(g, text(c.id() + ".about"), leftPage, top + 34);
-				title(g, text("articles"), rightPage);
 				list(g, c, 0, rightPage, mouseX, mouseY);
 			} else {
-				int first = ROWS * (spread * 2 - 1);
-				title(g, text("articles"), leftPage);
-				list(g, c, first, leftPage, mouseX, mouseY);
-				list(g, c, first + ROWS, rightPage, mouseX, mouseY);
+				list(g, c, spread * 2 - 1, leftPage, mouseX, mouseY);
+				list(g, c, spread * 2, rightPage, mouseX, mouseY);
 			}
 		} else {
 			Entry e = chapters.get(chapter).entries().get(entry);
@@ -257,11 +273,16 @@ public class GuideScreen extends Screen {
 		return percent < 20 ? 0 : percent < 50 ? 1 : percent < 85 ? 2 : percent <= 105 ? 3 : 4;
 	}
 
-	private void list(GuiGraphics g, Chapter c, int first, int x, int mouseX, int mouseY) {
-		for (int i = first; i < Math.min(first + ROWS, c.entries().size()); i++) {
+	private void list(GuiGraphics g, Chapter c, int number, int x, int mouseX, int mouseY) {
+		if (number >= c.columns().size()) {
+			return;
+		}
+		Column column = c.columns().get(number);
+		title(g, text(column.title()), x);
+		for (int i = column.from(); i < column.to(); i++) {
 			int target = i;
 			Entry e = c.entries().get(i);
-			row(g, e.icon(), text(e.id()), x, top + 31 + (i - first) * 16, mouseX, mouseY, () -> go(chapter, target, 0));
+			row(g, e.icon(), text(e.id()), x, top + 31 + (i - column.from()) * 16, mouseX, mouseY, () -> go(chapter, target, 0));
 		}
 	}
 

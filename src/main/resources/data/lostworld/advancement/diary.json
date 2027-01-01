@@ -1,5 +1,5 @@
 {
-  "parent": "lostworld:sea",
+  "parent": "lostworld:silent_sea",
   "display": {
     "icon": {
       "id": "lostworld:torn_page"

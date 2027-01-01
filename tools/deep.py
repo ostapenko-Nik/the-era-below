@@ -366,10 +366,10 @@ BOOK = {
 
 HANDED = {
     "below_abyss": ("abyss", "rift_rune", "task", ("done",), (("Below the Bottom", "Go through the ring in the Abyss"), ("Ниже дна", "Пройдите сквозь кольцо в Бездне"))),
-    "deep_breath": ("below_abyss", "glow_polyp", "task", ("done",), (("Deep Breath", "Find an island under a dome of air"), ("Глубокий вдох", "Найдите остров под воздушным куполом"))),
-    "flagship": ("below_abyss", "ghost_lantern", "goal", ("done",), (("Admiral of the Drowned", "Reach the flagship in the ship graveyard"), ("Адмирал утонувших", "Доберитесь до флагмана на кладбище кораблей"))),
-    "tide_team": ("below_abyss", "tide_chariot", "goal", ("done",), (("Two Whale Power", "Harness two beasts to the tide chariot"), ("Две китовые силы", "Запрягите двух зверей в колесницу глубин"))),
-    "living_island": ("below_abyss", "orichalcum_block", "goal", ("done",), (("It Moved", "Stand on the back of the Leviathan"), ("Оно шевелится", "Постойте на спине Левиафана"))),
+    "deep_breath": ("under_abyss", "glow_polyp", "task", ("done",), (("Deep Breath", "Find an island under a dome of air"), ("Глубокий вдох", "Найдите остров под воздушным куполом"))),
+    "flagship": ("under_abyss", "ghost_lantern", "goal", ("done",), (("Admiral of the Drowned", "Reach the flagship in the ship graveyard"), ("Адмирал утонувших", "Доберитесь до флагмана на кладбище кораблей"))),
+    "tide_team": ("orichalcum", "tide_chariot", "goal", ("done",), (("Two Whale Power", "Harness two beasts to the tide chariot"), ("Две китовые силы", "Запрягите двух зверей в колесницу глубин"))),
+    "living_island": ("under_abyss", "orichalcum_block", "goal", ("done",), (("It Moved", "Stand on the back of the Leviathan"), ("Оно шевелится", "Постойте на спине Левиафана"))),
     "hold_fast": ("living_island", "ambergris", "goal", ("done",), (("Hold Fast", "Hold on while the Leviathan shakes itself"), ("Держись крепче", "Удержитесь, пока Левиафан встряхивается"))),
     "leviathan": ("living_island", "song_shell", "challenge", ("done",), (("Free Again", "Free the Leviathan from its leeches"), ("Снова свободен", "Освободите Левиафана от пиявок"))),
 }

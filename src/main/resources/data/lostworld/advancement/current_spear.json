@@ -1,0 +1,27 @@
+{
+  "parent": "lostworld:orichalcum",
+  "display": {
+    "icon": {
+      "id": "lostworld:current_spear"
+    },
+    "title": {
+      "translate": "advancement.lostworld.current_spear"
+    },
+    "description": {
+      "translate": "advancement.lostworld.current_spear.text"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "lostworld:current_spear"
+          }
+        ]
+      }
+    }
+  }
+}

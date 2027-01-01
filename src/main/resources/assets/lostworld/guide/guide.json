@@ -114,6 +114,179 @@
             "lostworld:amberite_block=forge.1,lostworld:smoldering_fang=forge.2,lostworld:rootmaw_bulb=forge.3,lostworld:matriarch_heart=forge.4"
           ]
         ]
+      },
+      {
+        "id": "path_sinkhole",
+        "icon": "minecraft:heart_of_the_sea",
+        "pages": [
+          [
+            "text",
+            "path_sinkhole.1"
+          ],
+          [
+            "recipe",
+            "lostworld:bone_boat,lostworld:sea_chart"
+          ]
+        ],
+        "group": "path_sea"
+      },
+      {
+        "id": "path_reef",
+        "icon": "lostworld:pearl",
+        "pages": [
+          [
+            "text",
+            "path_reef.1"
+          ],
+          [
+            "entity",
+            "lostworld:plesiosaur"
+          ]
+        ],
+        "group": "path_sea"
+      },
+      {
+        "id": "path_shell",
+        "icon": "lostworld:shellguard_chestplate",
+        "pages": [
+          [
+            "text",
+            "path_shell.1"
+          ],
+          [
+            "entity",
+            "lostworld:dunkleosteus"
+          ],
+          [
+            "recipe",
+            "lostworld:shellguard_helmet,lostworld:shellguard_chestplate"
+          ],
+          [
+            "recipe",
+            "lostworld:shellguard_leggings,lostworld:shellguard_boots"
+          ]
+        ],
+        "group": "path_sea"
+      },
+      {
+        "id": "path_maw",
+        "icon": "lostworld:mosasaur_fang",
+        "pages": [
+          [
+            "text",
+            "path_maw.1"
+          ],
+          [
+            "entity",
+            "lostworld:mosasaur"
+          ]
+        ],
+        "group": "path_sea"
+      },
+      {
+        "id": "path_city",
+        "icon": "lostworld:tide_heart",
+        "pages": [
+          [
+            "text",
+            "path_city.1"
+          ],
+          [
+            "text",
+            "path_city.2"
+          ]
+        ],
+        "group": "path_sea"
+      },
+      {
+        "id": "path_abyss",
+        "icon": "lostworld:smoker",
+        "pages": [
+          [
+            "text",
+            "path_abyss.1"
+          ],
+          [
+            "recipe",
+            "lostworld:depth_harpoon"
+          ]
+        ],
+        "group": "path_sea"
+      },
+      {
+        "id": "path_ring",
+        "icon": "lostworld:rift_rune",
+        "pages": [
+          [
+            "text",
+            "path_ring.1"
+          ],
+          [
+            "recipe",
+            "lostworld:echo_sounder"
+          ]
+        ],
+        "group": "path_below"
+      },
+      {
+        "id": "path_smokers",
+        "icon": "lostworld:orichalcum_ingot",
+        "pages": [
+          [
+            "text",
+            "path_smokers.1"
+          ],
+          [
+            "recipe",
+            "lostworld:orichalcum_ingot_smelting,lostworld:current_spear"
+          ]
+        ],
+        "group": "path_below"
+      },
+      {
+        "id": "path_team",
+        "icon": "lostworld:tide_chariot",
+        "pages": [
+          [
+            "text",
+            "path_team.1"
+          ],
+          [
+            "recipe",
+            "lostworld:tide_chariot"
+          ]
+        ],
+        "group": "path_below"
+      },
+      {
+        "id": "path_graves",
+        "icon": "lostworld:ghost_lantern",
+        "pages": [
+          [
+            "text",
+            "path_graves.1"
+          ],
+          [
+            "entity",
+            "lostworld:helicoprion"
+          ]
+        ],
+        "group": "path_below"
+      },
+      {
+        "id": "path_leviathan",
+        "icon": "lostworld:song_shell",
+        "pages": [
+          [
+            "text",
+            "path_leviathan.1"
+          ],
+          [
+            "text",
+            "path_leviathan.2"
+          ]
+        ],
+        "group": "path_below"
       }
     ]
   },

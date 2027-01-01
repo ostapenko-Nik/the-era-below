@@ -1,0 +1,27 @@
+{
+  "parent": "lostworld:reef",
+  "display": {
+    "icon": {
+      "id": "lostworld:pearl"
+    },
+    "title": {
+      "translate": "advancement.lostworld.pearl"
+    },
+    "description": {
+      "translate": "advancement.lostworld.pearl.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "lostworld:pearl"
+          }
+        ]
+      }
+    }
+  }
+}

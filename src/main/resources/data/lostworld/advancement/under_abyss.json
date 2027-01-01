@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "id": "lostworld:rift_rune"
+    },
+    "title": {
+      "translate": "advancement.lostworld.under_abyss"
+    },
+    "description": {
+      "translate": "advancement.lostworld.under_abyss.text"
+    },
+    "frame": "task",
+    "background": "lostworld:textures/block/rift_stone.png",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "dimension": "lostworld:below_abyss"
+            }
+          }
+        ]
+      }
+    }
+  }
+}
