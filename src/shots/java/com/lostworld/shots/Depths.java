@@ -503,7 +503,7 @@ final class Depths {
 					stand.setYRot(180);
 					level.addFreshEntity(stand);
 				}
-				look(player, level, middle.add(1, 2.4, -0.6), middle.add(0, 1, 4));
+				look(player, level, middle.add(0, 1.9, -1.6), middle.add(0, 0.9, 4));
 			}
 			case "museum" -> {
 				String[] types = {"tyrannosaur", "triceratops", "stegosaurus", "mammoth", "plesiosaur", "mosasaur", "brachiosaurus", "ankylosaurus", "dakotaraptor", "pteranodon"};

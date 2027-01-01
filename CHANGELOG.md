@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.7.1 - 2027-01-01
+
+### Changed
+- **The five sets of armour now look on you as they do in their pictures:** the same plain shapes, but with dark outlines, light and shade, folds, buttons and buckles.
+- The amberite sword has a cleaner blade and a golden guard.
+
 ## 2.7.0 - 2027-01-01
 
 ### Changed
