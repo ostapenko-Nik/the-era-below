@@ -374,7 +374,7 @@ final class Below {
 			say("found %s, leeches %d", find(level) ? beast.position() : "nobody", level.getEntitiesOfClass(Leech.class, new AABB(spot, spot).inflate(120)).size());
 			return beast == null;
 		}
-		double[][] views = {{38, 16, 46, 0, 2, 4}, {30, 1, 58, 0, 0, 36}, {-26, -6, 40, 0, -3, 24}, {24, -14, -30, 0, -2, 0}, {-16, 15, -52, 0, 4, -10}, {6, 13, 6, -3, 8, 20}, {34, 0, 30, 9, 0, 31}, {20, -2, 62, 0, -1, 44}};
+		double[][] views = {{38, 16, 46, 0, 2, 4}, {-20, 1, 62, 0, 0, 36}, {-26, -6, 40, 0, -3, 24}, {24, -14, -30, 0, -2, 0}, {-16, 15, -52, 0, 4, -10}, {6, 13, 6, -3, 8, 20}, {34, 0, 30, 9, 0, 31}, {3, -5, 78, 0, -1, 40}, {22, 2, 38, 9, 0, 24}, {-14, -2, 66, 0, -3, 40}};
 		int k = (t - 361) / 50;
 		if (k >= views.length) {
 			return true;
@@ -385,6 +385,9 @@ final class Below {
 			server.execute(() -> {
 				if (k == views.length - 1 && beast.mode() != Leviathan.Mode.INHALE) {
 					beast.mode(Leviathan.Mode.INHALE);
+				}
+				if (k == views.length - 4 && beast.mode() == Leviathan.Mode.ASLEEP) {
+					beast.mode(Leviathan.Mode.CIRCLE);
 				}
 				Depths.look(player, level, beast.out(v[0], v[1], v[2]), beast.out(v[3], v[4], v[5]));
 			});

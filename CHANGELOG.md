@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.8.0 - 2027-01-01
+
+### Changed
+- **The Leviathan is a new animal.** A real head with a mouth that closes, plates of horn and a tongue inside it, eyes that look ahead from under their brows and blink, a grooved throat, knobs, barnacles and scars, long flippers, notched flukes, a ridge of horn along the tail and lights that run down its flank. Its skin is painted whole, so nothing is stretched any more. Fighting, riding and freeing it work as before.
+
 ## 2.7.2 - 2027-01-01
 
 ### Fixed

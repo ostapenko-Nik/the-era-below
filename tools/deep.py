@@ -1,7 +1,7 @@
 """The waters below the Abyss: rift, smokers, sunken ships, domes of air, the shell drawn by beasts and the Leviathan. Lists are merged by add(), files written by run()."""
 import math
 import numpy as np
-import content, depths
+import content, depths, leviathan
 from content import E, L, M, R, T, entry, pool
 from expedition import scaled
 from generate_assets import ASSETS, DATA, blockstate, block_texture, dump, model, noise, ramp, rng, save
@@ -247,67 +247,7 @@ def chariot():
 
 
 def hide():
-    """The skin of the Leviathan: 8 by 8 blocks of it at the size of blocks, grey, tinted where it is drawn. Beside it eye, baleen and leech."""
-    size = 128
-    big, mid, small = noise("levhide", size, size, 32), noise("levhide2", size, size, 8), noise("levhide3", size, size, 3)
-    v = 0.56 + 0.34 * (big - 0.5) + 0.26 * (mid - 0.5) + 0.16 * (small - 0.5)
-    px = np.zeros((size, size, 3))
-    yy, xx = np.mgrid[0:size, 0:size]
-    # Folds run along the body, bending with the large pattern.
-    fold = np.abs(((yy + 9 * big + 3 * np.sin(xx * 2 * math.pi / 64)) % 16) - 8)
-    v = np.where(fold < 0.9, v * 0.72, np.where(fold < 1.8, v * 1.12, v))
-    px[:] = np.clip(v * 1.5, 0.25, 1)[..., None] * 255
-    r = rng("levscars")
-    for _ in range(9):
-        x, y, a = r.random() * size, r.random() * size, r.random() * math.pi
-        for t in range(int(14 + r.random() * 26)):
-            i, j = int(y + t * math.sin(a) * 0.5) % size, int(x + t * math.cos(a)) % size
-            px[i, j] = 236
-            px[(i + 1) % size, j] = px[(i + 1) % size, j] * 0.7
-    for _ in range(30):
-        # Barnacles: pale rings with a dark mouth.
-        x, y, rad = r.random() * size, r.random() * size, 1.6 + r.random() * 2
-        for i in range(-4, 5):
-            for j in range(-4, 5):
-                d = math.hypot(i, j)
-                if d < rad:
-                    px[int(y + i) % size, int(x + j) % size] = (90, 84, 76) if d < rad * 0.4 else (250, 244, 226) if i + j < 0 else (198, 188, 168)
-                elif d < rad + 1:
-                    px[int(y + i) % size, int(x + j) % size] *= 0.62
-    save(f"{ASSETS}/textures/entity/leviathan.png", px)
-    # Lights along the flanks; transparent elsewhere.
-    rgb, al = np.zeros((32, 128, 3)) + (150, 250, 236), np.zeros((32, 128))
-    for k in range(8):
-        cx, cy, rad = 8 + k * 16, 16 + 3 * math.sin(k * 1.7), 3.4 + (k % 3)
-        for y in range(32):
-            for x in range(128):
-                d = math.hypot(x - cx, (y - cy) * 1.1)
-                if d < rad:
-                    al[y, x], rgb[y, x] = 255, (236, 255, 250) if d < rad * 0.45 else (110, 232, 220)
-                elif d < rad + 1.5:
-                    al[y, x], rgb[y, x] = 255, (30, 120, 130)
-    save(f"{ASSETS}/textures/entity/leviathan_lights.png", rgb, al)
-    eye, al = np.zeros((32, 32, 3)), np.full((32, 32), 255.0)
-    n = noise("leveye", 32, 32, 4)
-    for y in range(32):
-        for x in range(32):
-            d, a = math.hypot(x - 15.5, (y - 15.5) * 1.2), math.atan2(y - 15.5, x - 15.5)
-            if d > 15.6:
-                al[y, x] = 0
-            elif d > 12.6:
-                eye[y, x] = np.array((40, 50, 58)) * (0.8 + 0.5 * n[y, x])
-            elif abs(x - 15.5) * 2.6 + abs(y - 15.5) * 0.62 < 7:
-                eye[y, x] = (4, 6, 10)
-            else:
-                eye[y, x] = np.array((236, 170, 60)) * (0.55 + 0.35 * math.sin(a * 14) ** 2 + 0.45 * (1 - d / 12.6)) + (0, 20, 10)
-            if math.hypot(x - 10, y - 9) < 2.4:
-                eye[y, x] = (255, 252, 240)
-    save(f"{ASSETS}/textures/entity/leviathan_eye.png", eye, al)
-    plate = np.zeros((32, 32, 3))
-    for y in range(32):
-        for x in range(32):
-            plate[y, x] = np.array((228, 214, 178)) * (0.55 + 0.45 * (x % 4) / 3) * (1 - 0.35 * y / 32) if x % 4 else (74, 56, 46)
-    save(f"{ASSETS}/textures/entity/leviathan_baleen.png", plate)
+    """The leech that sits on the Leviathan."""
     # The leech: wet, ringed, violet with a glow between the rings.
     n, m = noise("leech", 64, 64, 8), noise("leech2", 64, 64, 3)
     px = np.zeros((64, 64, 3))
@@ -462,6 +402,7 @@ def run():
     items()
     chariot()
     hide()
+    leviathan.run()
     world()
     loot()
     for n, (parent, icon, frame, criteria, _) in HANDED.items():
