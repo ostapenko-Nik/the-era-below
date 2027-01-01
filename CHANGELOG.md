@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.7.2 - 2027-01-01
+
+### Fixed
+- The amberite sword is straight: the point sits in the middle of the blade and the guard crosses it evenly.
+
 ## 2.7.1 - 2027-01-01
 
 ### Changed
