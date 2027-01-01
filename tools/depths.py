@@ -3,56 +3,12 @@ import math, os
 import numpy as np
 from PIL import Image
 import content
-from content import AMBER, BONE, HIDE, IRON, L, M, WOOD, entry, pool
+from content import L, M, entry, pool
 from generate_assets import ASSETS, DATA, Canvas, block_texture, blockstate, dump, model, noise, ramp, rng, save
 
-GOLD = {"G": (120, 76, 18), "H": (204, 146, 44), "J": (250, 214, 110)}
-CLOTH = {"R": (84, 24, 22), "S": (138, 44, 34), "T": (186, 74, 46)}
-SEA = {"A": (14, 40, 58), "B": (28, 82, 102), "C": (64, 150, 160), "D": (170, 236, 226)}
-DUSK = {"V": (34, 28, 48), "W": (66, 54, 88), "X": (112, 96, 142), "Y": (176, 162, 200)}
-SMOKE = {"4": (66, 66, 70), "5": (110, 110, 114), "6": (164, 164, 166), "7": (214, 214, 214)}
-ALL = {**content.ALL, **GOLD, **CLOTH, **SEA, **DUSK, **SMOKE}
 
-SPRITES = {
-    "sea_chart": ["", "  CCCCC  CCCC", " CABBBACCABBBC", " CBBBABBBBCDBC", " CBSSBBBACDDCB", " CBSSSBBBBCCBC", " CABBBBABBBBAC", " CBBABBBBiiBBC", " CBBBBBBiiiiBC", " CBCBCBBBiiBBC", " CBBCBBABBBBAC", " CBCBCBBBBABBC", " CABBBABBBBBBC", " CABBBACCABBAC", "  CCCCC  CCCC"],
-    "beast_saddle": ["", "     qq", "    qssq     qq", "    qsuq    qssq", "    qrsuqqqqsssq", "     qrsuuuussrq", "    RqrsssssrqRR", "   RSTqqqqqqqTSR", "   RSSTTTTTTTSSR", "   RSTJSSTSSJTSR", "    RSSSRRRSSSR", "     RRRq qRRR", "       qs sq", "       HH HH", "       GG GG"],
-    "pack_bags": ["", "", "   qqq    qqq", "  qsuuqqqqsuuq", "  qsssrrrrsssq", " qqqqqqqqqqqqqq", " qsuusq  qsuusq", " qsssrq  qsssrq", " qqHHqq  qqHHqq", " qsJHsq  qsJHsq", " qssssq  qssssq", " qsssrq  qsssrq", " qssrrq  qssrrq", "  qqqq    qqqq"],
-    "barding": ["", "   oo      oo", "  olmoooooomdo", " olwlmmmmmmlmdo", " omlqqqqqqqqmdo", " oqsuussssssrqo", " omllmmmmmmmddo", " oqssussssrsrqo", " omlmmmmmmmmddo", " oqssssusssrrqo", " omlmmmmmmmmddo", "  oqsssssrrrqo", "   ommo  omdo", "    oo    oo"],
-    "lure": ["", "           ttt", "         ttiit", "        tiieet", "       tiit11", "      tiit", "     HJit    3", "     GHt    3 3", "    tiit   3", "   tiitt", "  tiite", "  tiie", "  tHHe", "  eJGe", "   ee"],
-    "smoke_bomb": ["", "      67", "    6 767", "     766 7", "      n67", "      h", "    445544", "   45665544", "  4567665544", "  4567665544", "  hnnnnnnnhb", "  4566655444", "  4556555444", "   45555444", "    444444"],
-    "bone_glider": ["", " ttttttttttttt", " tieeeqqqqeeeit", " tiqsuqssqsuqit", "  tqssusssusqt", "  tiqsssssssit", "   tqssusssqt", "   tiqssssqit", "    tqssssqt", "     tqssqt", "     tiqqit", "      tiit", "      tiit", "       tt"],
-    "bone_boat": ["", "", "", "", " tt          tt", " tit        tit", " tiit tt tt tiit", " qiiittitittiiiq", " qsiiiiiiiiiiisq", "  qsuuussuussrq", "  qssssssssssrq", "   qtsstsstssq", "    qtqqtqqtq", "     q  q  q"],
-    "silent_membrane": ["", "    VVV   VV", "   VWWXVVVWXV", "  VWXXWWWXXYV", "  VXYXWXWWXXV", " VWXXWWXXWWV", " VWWVWXYXWWV", " VWXWWXXWVWWV", "  VXXWWWWWXXV", "  VWXYXWVWXYV", "   VWXXWWXXV", "   VVWWVVWWV", "     VV  VV"],
-    "mosasaur_fang": ["", "          BB", "         BCDB", "        BDiiB", "        Biiit", "       Biiite", "      eiiitte", "      tiiite", "     etiitte", "     eiitte", "    etiite", "    eitte", "    ette", "   ette", "   ee"],
-    "naturalist_charm": ["", "    2     2", "    32   23", "     32 23", "      323", "     ooooo", "    ollmmdo", "   olwkklmdo", "   olkyzkmdo", "   omkzykmdo", "   omlkkmmdo", "    odmmmdo", "     ooooo", "      tet", "      tit", "       e"],
-    "fossil_skull": ["", "", "     eeeeeee", "   eettiiiite", "  ettiiiiiiite", "  etiqqiiiqiite", " etiqqqqiiqqiite", " etiiqqiiiiiiite", " etiiiiiiiiiiite", "  ettiiiteteiete", "   eetie t t t", "    etie  t t", "    ettittitte", "     eeeeeeee"],
-    "fossil_spine": ["", "           ee", "          etie", "         etiie", "       e ette", "      eteie", "      etiie", "    e ettee", "   etetie", "   etiite", " e ettee", " etetie", " etiite", " ettee", "  ee"],
-    "fossil_ribs": ["", "      eiie", "   eeettteee", "  ettteitette", " ette eiie ette", " ete eetee  ete", " et ettitte  te", " et et ii te te", " et et ee te te", " ete e ii  e ete", "  et e ee  e te", "  ete  ii   ete", "   et  ee   te", "    e      e"],
-    "fossil_limbs": ["", "  eee     ee", " etiite  etie", " etiiie  etite", "  etiie   etie", "   etie   etie", "   etie  etite", "   etie  etie", "   ette etite", "  etiite etie", "  ettite  ete", "  eteteteetite", "  e e e etetete", "         e e e"],
-    "fossil_tail": ["", " eee", " etiee", " etiiiee", "  ettiiiee", "   eettiiie", "     eettiie", "       eettie", "         ette", "          etie", "          ettie", "           etie", "            ette", "             ete", "              e"],
-    "trophy": ["", " bbbbbbbbbbbbbb", " bnhhhhhhhhhhnb", " bhqqqqqqhhhhhb", " bhqssuusqqhhhb", " bqsuussusuqqhb", " bqssqyqsssuuqb", " bqsssqqssssusq", " bqrssssssssssq", " bqrsqitqitqitq", " bqrsq t  t  tb", " bqrssqqqqqqqqb", " bhqrrssssssqhb", " bhhqqqqqqqqhhb", " bnhhhhhhhhhhnb", " bbbbbbbbbbbbbb"],
-}
-
-# Three sets painted over the pattern of the Pathfinder one: metal o d m l w, hide q r s u, dark parts.
-SETS = {
-    "shadow": {"o": (20, 18, 30), "d": (40, 34, 58), "m": (66, 56, 92), "l": (104, 90, 138), "w": (166, 150, 204), "q": (16, 18, 24), "r": (32, 36, 46), "s": (48, 54, 68), "u": (72, 80, 98), "1": (14, 14, 20), "b": (24, 20, 34), "t": (96, 92, 116), "e": (50, 46, 66)},
-    "rider": {"o": (52, 28, 18), "d": (104, 60, 34), "m": (142, 88, 50), "l": (206, 152, 66), "w": (246, 210, 116), "q": (54, 24, 22), "r": (104, 38, 32), "s": (142, 54, 42), "u": (180, 82, 58), "1": (60, 44, 34), "b": (46, 26, 18), "t": (226, 208, 166), "e": (150, 124, 84)},
-    "shellguard": {"o": (48, 30, 24), "d": (120, 78, 52), "m": (178, 124, 82), "l": (222, 182, 134), "w": (250, 238, 222), "q": (26, 34, 38), "r": (44, 58, 62), "s": (64, 84, 86), "u": (94, 118, 116), "1": (30, 38, 42), "b": (28, 28, 30), "t": (206, 214, 206), "e": (110, 104, 96)},
-    "firewalker": {"o": (18, 14, 16), "d": (46, 38, 42), "m": (72, 62, 66), "l": (240, 104, 24), "w": (255, 198, 84), "q": (26, 16, 16), "r": (60, 30, 26), "s": (88, 40, 30), "u": (124, 54, 34), "1": (30, 26, 30), "b": (36, 20, 18), "t": (190, 84, 30), "e": (92, 40, 20)},
-}
-
-
-def armour_sets():
-    keep = {id(d): dict(d) for d in (AMBER, HIDE, WOOD, BONE, IRON)}
-    for name, colors in SETS.items():
-        for d in (AMBER, HIDE, WOOD, BONE, IRON):
-            d.update({k: v for k, v in colors.items() if k in d})
-        content.armour_layers(name)
-        for piece, rows in content.A.items():
-            content.sprite(f"{name}_{piece}", rows, {**content.ALL, **colors})
-            model("item", f"{name}_{piece}", {"parent": "minecraft:item/generated", "textures": {"layer0": f"{L}item/{name}_{piece}"}})
-        for d in (AMBER, HIDE, WOOD, BONE, IRON):
-            d.update(keep[id(d)])
+FLAT = ("sea_chart", "beast_saddle", "pack_bags", "barding", "lure", "smoke_bomb", "bone_glider", "bone_boat", "silent_membrane", "mosasaur_fang", "naturalist_charm", "fossil_skull", "fossil_spine", "fossil_ribs", "fossil_limbs", "fossil_tail")
+SETS = ("shadow", "rider", "shellguard", "firewalker")
 
 
 # ---- skins of things ------------------------------------------------------------------------------------------
@@ -455,11 +411,8 @@ def whirl():
 
 
 def run():
-    for n, rows in SPRITES.items():
-        content.sprite(n, rows, ALL)
-        if n != "trophy":
-            model("item", n, {"parent": "minecraft:item/generated", "textures": {"layer0": f"{L}item/{n}"}})
-    armour_sets()
+    for n in FLAT + tuple(f"{s}_{piece}" for s in SETS for piece in content.PIECES):
+        model("item", n, {"parent": "minecraft:item/generated", "textures": {"layer0": f"{L}item/{n}"}})
     skins()
     blocks()
     loot()

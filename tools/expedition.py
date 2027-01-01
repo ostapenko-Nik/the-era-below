@@ -4,7 +4,7 @@ import numpy as np
 import content, depths
 from content import L, M, R, T
 from generate_assets import ASSETS, DATA, blockstate, block_texture, dump, model, noise, ramp, rng, save
-from tides import cube, shape, tone
+from tides import cube, tone
 from lineage import SIDES
 
 DROPS = ("expedition_board",)
@@ -322,42 +322,6 @@ def people():
 
 
 def items():
-    gold = [(120, 70, 20), (186, 116, 34), (232, 166, 62), (252, 214, 120)]
-
-    def mark(x, y):
-        d = math.hypot(x, y)
-        if d > 5.9:
-            return None
-        if d > 4.7:
-            return tone(gold, 0.7 - (x + y) * 0.06)
-        # A mountain under a star.
-        if y > 2.6 - 0 and abs(x) < 4 or y > -1 + abs(x + 0.8) * 1.1 and y < 3:
-            return (236, 244, 250) if y < 0.4 + abs(x + 0.8) * 0.3 else (86, 132, 168)
-        if abs(x - 2) < 0.8 and abs(y + 2.6) < 0.8:
-            return (255, 240, 170)
-        return (34, 58, 88)
-    shape("expedition_mark", mark, (60, 34, 12))
-
-    def spool(x, y):
-        if abs(y) > 4.6 and abs(y) < 6.4 and abs(x) < 5.6:
-            return tone([(96, 66, 40), (130, 92, 56), (164, 120, 76)], 0.6 - x * 0.07)
-        if abs(y) <= 4.6 and abs(x) < 4.6 - 0.05 * y * y * 0.3:
-            return tone([(44, 48, 54), (72, 78, 86), (112, 120, 128), (168, 176, 180)], (0.75 if int(y + 20) % 2 else 0.35) - abs(x) * 0.05)
-        return None
-    shape("cable_spool", spool)
-
-    def craft(x, y):
-        d = math.hypot(x + 0.4, y - 0.2)
-        if d < 5.4:
-            if math.hypot(x + 1.6, y) < 2.7:
-                return (222, 246, 255) if math.hypot(x + 2.4, y + 1) < 0.9 else (96, 182, 226)
-            if math.hypot(x + 1.6, y) < 3.6:
-                return (196, 116, 74)
-            return tone([(140, 66, 18), (188, 96, 26), (224, 128, 42), (244, 164, 74)], 0.7 - (x + y) * 0.06)
-        if abs(y) < 0.8 and 4.5 < x < 6.6 or 5.8 < x < 6.9 and abs(y) < 3 or y > 5 and abs(x) < 5 and y < 6.6:
-            return (108, 118, 126)
-        return None
-    shape("bathyscaphe", craft, (40, 26, 18))
     for n in ("expedition_mark", "cable_spool", "bathyscaphe"):
         model("item", n, {"parent": M + "item/generated", "textures": {"layer0": L + f"item/{n}"}})
 

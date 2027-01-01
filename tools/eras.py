@@ -4,7 +4,7 @@ import numpy as np
 import content, depths
 from content import E, L, M, R, T, entry, pool
 from generate_assets import ASSETS, DATA, blockstate, block_texture, dump, foliage, model, noise, ramp, rings, rng, save
-from tides import cube, shape, tone
+from tides import cube, tone
 
 OLD = [(74, 64, 56), (94, 82, 70), (114, 100, 86), (136, 121, 104)]
 RESIN = [(150, 72, 12), (200, 108, 20), (236, 152, 40), (255, 200, 92), (255, 236, 164)]
@@ -158,91 +158,6 @@ def blocks():
 
 
 def items():
-    ivory = [(136, 112, 78), (184, 160, 118), (222, 204, 164), (246, 236, 208), (255, 252, 240)]
-    grip = [(58, 34, 22), (88, 54, 34), (120, 78, 48)]
-
-    def tooth(x, y, big=1.0, ox=0.0, oy=0.0):
-        """A long curved fang from top right down to the left."""
-        x, y = (x - ox) / big, (y - oy) / big
-        t = (y - x + 9) / 18
-        if not 0 <= t <= 1:
-            return None
-        bow = (x + y) / 1.414 - 3.2 * math.sin(t * math.pi) + 1.4
-        w = 2.5 * (1 - t) ** 0.6 + 0.25
-        return tone(ivory, 0.75 - bow / w * 0.34 - 0.3 * (t < 0.14)) if abs(bow) < w else None
-    shape("sabre_fang", tooth, (62, 44, 30))
-
-    def sabre(x, y):
-        u, v = (x - y) / math.sqrt(2), (x + y) / math.sqrt(2)
-        # u runs from the pommel, bottom left, to the tip.
-        if -9 < u < -3 and abs(v) < 1.1:
-            return tone(grip, 0.5 + 0.3 * (int(u * 1.2) % 2) - v * 0.2)
-        if -3.2 <= u < -1.6 and abs(v) < 3.4:
-            return tone([(150, 92, 20), (214, 146, 40), (250, 206, 104)], 0.6 - v * 0.14)
-        if -1.6 <= u < 9.4:
-            q = (u + 1.6) / 11
-            mid = -1.9 * math.sin(q * 2.6) + 1.2
-            w = 1.9 * (1 - q) ** 0.55 + 0.2
-            if abs(v - mid) < w:
-                return tone(ivory, 0.72 - (v - mid) / w * 0.3)
-        return None
-    shape("sabre", sabre, (54, 38, 28))
-
-    r = rng("pelt")
-    fur = [(66, 40, 24), (92, 58, 34), (124, 82, 48), (158, 112, 70)]
-
-    def pelt(x, y):
-        edge = 5.4 + 0.9 * math.sin(math.atan2(y, x) * 7) + 0.8 * math.cos(math.atan2(y, x) * 4)
-        if math.hypot(x * 0.94, y) > edge:
-            return None
-        return tone(fur, 0.42 + 0.34 * math.sin(x * 1.3 + math.sin(y * 0.9)) - y * 0.035 + (r.random() - 0.5) * 0.3)
-    shape("woolly_pelt", pelt, (38, 22, 14))
-
-    def plate(x, y):
-        d = (x / 6.4) ** 2 + ((y - 4) / 8.4) ** 2
-        if d > 1 or y > 4.6 - 0.03 * x * x:
-            return None
-        band = int((d * 5) % 2)
-        return (232, 140, 48) if d > 0.84 else tone([(62, 30, 20), (94, 48, 28), (132, 72, 38), (176, 104, 54)], 0.62 - 0.3 * d + 0.12 * band - x * 0.03)
-    shape("chitin_plate", plate, (34, 16, 12))
-
-    def wing(x, y):
-        u, v = (x - y) / math.sqrt(2) + 8, (x + y) / math.sqrt(2)
-        if not 0 < u < 16.4:
-            return None
-        w = 3.5 * math.sin(min(1, u / 16.4 * 1.06 + 0.04) * math.pi) ** 0.55 + 0.3
-        if abs(v) > w:
-            return None
-        if abs(v + w * 0.8) < 0.7 or abs(v) < 0.45:
-            return (92, 84, 62)
-        if (int(u * 1.05) + int(v * 0.8 + 9)) % 3 == 0:
-            return (150, 164, 146)
-        return (214, 232, 220) if v < 0 else (186, 214, 208)
-    shape("gauze_wing", wing, (70, 66, 52))
-
-    def drop(x, y):
-        w = 4.9 * math.sqrt(max(0, 1 - ((y - 1.4) / 5) ** 2)) if y > -1.6 else max(0, (y + 6.4)) * 0.86
-        if abs(x) > w or y < -6:
-            return None
-        if (round(x), round(y)) in ((0, 2), (1, 2), (0, 3), (-1, 1), (2, 1), (-1, 4), (1, 4)):
-            return (92, 40, 14)
-        return (255, 250, 214) if x + 2.4 > 0 > x + 0.8 and -1 < y < 1 else tone(RESIN, 0.72 - (x + y) * 0.07)
-    shape("amber", drop, (96, 42, 10))
-
-    # A chart in two halves: snow and coal with roads between their halls.
-    def chart(x, y):
-        edge = max(abs(x), abs(y))
-        if edge > 6.4 + 0.5 * math.sin(x * 2 + y * 3):
-            return None
-        if edge > 5.6:
-            return (168, 128, 82)
-        for i, (cx, cy) in enumerate(((-3, -3), (3, -3), (-3, 3), (3, 3))):
-            if math.hypot(x - cx, y - cy) < 2:
-                return ((206, 226, 238), (92, 116, 62), (92, 116, 62), (206, 226, 238))[i]
-        if abs(abs(x) - 3) < 0.6 or abs(abs(y) - 3) < 0.6:
-            return (188, 104, 40)
-        return (222, 190, 136) if (int(x + 9) * 3 + int(y + 9)) % 5 else (208, 172, 118)
-    shape("era_map", chart, (92, 60, 34))
     for n in ("sabre_fang", "woolly_pelt", "chitin_plate", "gauze_wing", "amber", "era_map"):
         model("item", n, {"parent": M + "item/generated", "textures": {"layer0": L + f"item/{n}"}})
     model("item", "sabre", {"parent": M + "item/handheld", "textures": {"layer0": L + "item/sabre"}})
@@ -372,7 +287,6 @@ MARKS = {
     "era_camp": ["...11...", "..1gg1..", "..1gg1..", ".1g11g1.", ".1g11g1.", "1gg11gg1", "1gg11gg1", "11111111"],
     "era_cross": ["........", ".11..11.", "1oo11oo1", ".1o11o1.", ".1o11o1.", "1oo11oo1", ".11..11.", "........"],
 }
-SHELL = {"o": (30, 14, 10), "d": (74, 36, 22), "m": (112, 58, 32), "l": (214, 124, 40), "w": (250, 190, 92), "q": (28, 20, 16), "r": (62, 42, 30), "s": (92, 62, 42), "u": (134, 96, 64), "1": (24, 16, 14), "b": (30, 20, 16), "t": (190, 160, 116), "e": (104, 84, 62)}
 
 
 def add():
@@ -384,7 +298,7 @@ def add():
     content.MARKS.update(MARKS)
     content.EGGS.update(BEASTS)
     content.BOOK.update(BOOK)
-    depths.SETS["chitin"] = SHELL
+    depths.SETS += ("chitin",)
     depths.FOLIAGE += ("scale_leaves", "calamite")
     for path, ids in {"block/mineable/pickaxe": STONES + ("amber_block", "amber_lamp"), "block/mineable/axe": ("scale_log", "calamite"), "block/leaves": ("scale_leaves",), "item/leaves": ("scale_leaves",),
                       "block/jungle_logs": ("scale_log",), "item/jungle_logs": ("scale_log",), "item/swords": ("sabre",), "item/head_armor": ("chitin_helmet",), "item/chest_armor": ("chitin_chestplate",),

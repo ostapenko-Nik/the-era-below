@@ -5,7 +5,7 @@ import content, depths
 from content import E, L, M, R, T, entry, pool
 from expedition import scaled
 from generate_assets import ASSETS, DATA, blockstate, block_texture, dump, model, noise, ramp, rng, save
-from tides import shape, tone
+from tides import tone
 
 BEASTS = ("helicoprion", "basilosaurus", "anomalocaris")
 SOLID = ("rift_stone", "rift_rune", "vent_rock", "orichalcum_ore", "orichalcum_block", "wreck_planks", "ghost_lantern", "leviathan_lamp")
@@ -169,75 +169,6 @@ def blocks():
 
 
 def items():
-    def lump(x, y):
-        d = math.hypot(x * 0.9 + 0.6 * math.sin(y), y * 1.1) + 0.5 * math.sin(x * 2 + y)
-        return tone(GOLD, 0.62 - (x + y) * 0.06 + 0.12 * math.sin(x * 1.7 - y)) if d < 5 else None
-    shape("raw_orichalcum", lump, (52, 26, 22))
-
-    def ingot(x, y):
-        u, v = x + y * 0.5, y
-        if -6.4 < u < 6.4 and -2.6 < v < 3.4:
-            return tone(GOLD, 0.95 if v < -1.6 else 0.72 - v * 0.09 - (0.14 if u > 4.4 else 0) + (0.12 if int(u + 20) % 5 == 0 else 0))
-        return None
-    shape("orichalcum_ingot", ingot, (66, 32, 24))
-
-    amber = [(104, 98, 92), (146, 140, 130), (186, 182, 170), (220, 218, 206), (244, 244, 236)]
-
-    def ambergris(x, y):
-        d = math.hypot(x * 0.85, y * 1.15 - 0.4) - 0.6 * math.cos(3 * math.atan2(y, x))
-        if d > 5:
-            return None
-        return (120, 220, 226) if abs(math.sin(x * 1.1 + y * 0.6)) < 0.16 else tone(amber, 0.62 - (x + y) * 0.055)
-    shape("ambergris", ambergris, (54, 50, 52))
-
-    def sounder(x, y):
-        d = math.hypot(x, y - 0.6)
-        if y < -4.4:
-            return tone(GOLD, 0.6 - x * 0.1) if abs(x) < 1.6 else None
-        if d > 5.6:
-            return None
-        if d > 4.2:
-            return tone(GOLD, 0.62 - (x + y) * 0.07)
-        return (190, 255, 236) if d < 0.9 or abs(d - 2.4) < 0.4 and x > -0.5 and y < 1.4 else (28, 98, 104) if abs(d - 3.9) < 0.4 else (10, 44, 54)
-    shape("echo_sounder", sounder, (40, 24, 22))
-
-    def chariot(x, y):
-        # A nautilus of red gold with a dome of glass, seen from the side.
-        d, a = math.hypot(x - 1.6, y - 0.6), math.atan2(y - 0.6, x - 1.6)
-        if math.hypot(x + 2.6, y + 1) < 3.2 and x < 0.6:
-            return (226, 250, 255) if math.hypot(x + 3.6, y + 2) < 0.9 else (112, 196, 222)
-        if d < 5.1:
-            coil = (d / 2.2 - a / (2 * math.pi)) % 1
-            return (96, 46, 28) if coil < 0.2 else tone(GOLD, 0.7 - (x + y) * 0.045)
-        if y > 1.6 and y < 3.6 and -6.6 < x < 2:
-            return tone(GOLD, 0.45)
-        if abs(y - 2.4) < 0.7 and x < -6:
-            return (196, 178, 140)
-        return None
-    shape("tide_chariot", chariot, (46, 24, 22))
-
-    def spear(x, y):
-        u, v = (x - y) / math.sqrt(2), (x + y) / math.sqrt(2)
-        if -9.6 < u < 2.8 and abs(v) < 0.8:
-            return tone([(40, 62, 70), (62, 92, 98), (92, 128, 130)], 0.6 - v * 0.3) if int(u + 20) % 4 else (212, 160, 80)
-        if 2.4 <= u < 9.4:
-            w = 2.7 * math.sin(min(1, (u - 2.4) / 2.4) * math.pi / 2) * (1 - max(0, u - 4.6) / 5)
-            if abs(v) < w:
-                return (255, 238, 184) if abs(v) < 0.45 else tone(GOLD, 0.62 - v * 0.16)
-        if 1.2 <= u < 3 and 1.2 < abs(v) < 2.9 and abs(abs(v) - 1.2 - (3 - u) * 0.9) < 0.9:
-            return GOLD[3]
-        return None
-    shape("current_spear", spear, (30, 22, 26))
-
-    pearl = [(70, 96, 128), (108, 142, 172), (158, 190, 208), (206, 228, 234), (244, 252, 250)]
-
-    def shell(x, y):
-        d, a = math.hypot(x + 0.6, y + 0.4), math.atan2(y + 0.4, x + 0.6)
-        if d > 5.4 + 0.9 * a / math.pi:
-            return None
-        coil = (d / 2.6 - a / (2 * math.pi)) % 1
-        return (30, 52, 84) if coil < 0.16 else (130, 255, 232) if abs(coil - 0.55) < 0.07 else tone(pearl, 0.55 + 0.2 * math.sin(a * 9) - (x + y) * 0.04)
-    shape("song_shell", shell, (24, 34, 58))
     for n in ("raw_orichalcum", "orichalcum_ingot", "ambergris", "echo_sounder", "tide_chariot", "song_shell"):
         model("item", n, {"parent": M + "item/generated", "textures": {"layer0": L + f"item/{n}"}})
     model("item", "current_spear", {"parent": M + "item/handheld", "textures": {"layer0": L + "item/current_spear"}, "display": {

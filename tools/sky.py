@@ -4,7 +4,7 @@ import numpy as np
 import content, depths
 from content import E, L, M, R, T, entry, pool
 from generate_assets import ASSETS, DATA, blockstate, block_texture, dump, model, noise, ramp, rng, save
-from tides import cube, shape, tone
+from tides import cube, tone
 
 BEASTS = ("quetzalcoatlus", "dimorphodon")
 BARK = [(44, 34, 28), (64, 49, 38), (86, 67, 50), (110, 88, 64), (134, 110, 80)]
@@ -97,46 +97,6 @@ def pictures():
             rgb[y, x] = 255 - 40 * (1 - streak)
     save(f"{ASSETS}/textures/entity/wind_ring.png", rgb, a)
 
-    def crest(x, y):
-        # A torn sail between two spines, with lightning caught in it.
-        u, v = (x - y) / math.sqrt(2), (x + y) / math.sqrt(2)
-        w = 4.6 * math.sin(max(0, min(1, (u + 7.6) / 14)) * 2.5) + 0.4
-        if not -7.4 < u < 7.6 or not -w * 0.9 < v < 1.6:
-            return None
-        if v > 0.7 or v < -w * 0.9 + 0.8:
-            return (40, 38, 66)
-        zig = -1.4 + 1.3 * (1 if int(u + 20) % 4 < 2 else -1) * (0.5 + 0.5 * math.sin(u))
-        return (214, 246, 255) if abs(v - zig) < 0.75 else tone([(52, 62, 122), (74, 92, 168), (104, 128, 204)], 0.6 - v * 0.1)
-    shape("storm_crest", crest, (22, 20, 38))
-
-    ivory = [(150, 122, 82), (190, 162, 114), (224, 202, 154), (246, 232, 196)]
-
-    def horn(x, y):
-        # Curved, wide at the mouth top right.
-        t = (x - y + 11) / 21
-        if not 0 <= t <= 1:
-            return None
-        off = (x + y) / 1.414 - 3.4 * math.sin(t * math.pi) + 1.6
-        w = 0.8 + 2.7 * t ** 1.6
-        if abs(off) > w:
-            return None
-        if t > 0.93 or 0.3 < t < 0.38 or 0.6 < t < 0.67:
-            return (110, 196, 200) if abs(off) < w * 0.6 else (74, 150, 160)
-        return tone(ivory, 0.62 - off / w * 0.3)
-    shape("wind_horn", horn, (62, 46, 30))
-
-    def lance(x, y):
-        u, v = (x - y) / math.sqrt(2), (x + y) / math.sqrt(2)
-        if -9.6 < u < 2.4 and abs(v) < 0.95:
-            return tone([(66, 48, 38), (92, 68, 50), (120, 92, 66)], 0.6 - v * 0.3 + (0.25 if int(u * 0.8 + 20) % 3 == 0 else 0))
-        if 1.6 <= u < 3 and abs(v) < 2.4:
-            return (206, 168, 84)
-        if 3 <= u < 9.6:
-            w = 2.1 * (1 - (u - 3) / 6.8) + 0.25
-            if abs(v) < w:
-                return (222, 248, 255) if abs(v) < 0.5 else (86, 112, 196) if v > 0 else (118, 150, 224)
-        return None
-    shape("storm_lance", lance, (26, 22, 34))
     for n in ("storm_crest", "wind_horn"):
         model("item", n, {"parent": M + "item/generated", "textures": {"layer0": L + f"item/{n}"}})
     model("item", "storm_lance", {"parent": M + "item/handheld", "textures": {"layer0": L + "item/storm_lance"}, "display": {

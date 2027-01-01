@@ -4,7 +4,7 @@ import numpy as np
 import content, depths
 from content import E, L, M, R, T, entry, pool
 from generate_assets import ASSETS, DATA, blockstate, block_texture, dump, model, noise, ramp, rng, save
-from tides import cube, shape, tone
+from tides import cube, tone
 from lineage import turned
 
 SIGNS = {
@@ -179,54 +179,15 @@ def blocks():
 
 
 def items():
-    ice = [(48, 92, 142), (84, 148, 200), (136, 200, 236), (204, 238, 252)]
-
     def flat(name):
         model("item", name, {"parent": M + "item/generated", "textures": {"layer0": L + f"item/{name}"}})
 
-    # Quarters of one disc: put together they make the key.
-    for k, (n, (colour, _)) in enumerate(SIGNS.items()):
-        sx, sy = (-1, -1, 1, 1)[k], (-1, 1, -1, 1)[k]
-
-        def shard(x, y):
-            u, v = x * sx + 5.4, y * sy + 5.4
-            d = math.hypot(u, v)
-            if u < 0.4 or v < 0.4 or d > 11.2 or d < 2.6:
-                return None
-            if abs(d - 7.2) < 1 and 0.25 < math.atan2(v, u) < 1.3:
-                return tuple(int(c * (0.8 + 0.03 * u)) for c in colour)
-            return tone(ice, 0.4 + 0.3 * (d > 10.2) - 0.02 * (x + y) + 0.18 * (int(u * 1.3 + v) % 5 == 0))
-        shape(f"{n}_shard", shard, (26, 40, 66))
+    for n in SIGNS:
         flat(f"{n}_shard")
 
-    colours = [c for c, _ in SIGNS.values()]
-
-    def key(x, y):
-        u, v = (x - y) / math.sqrt(2), (x + y) / math.sqrt(2)
-        d = math.hypot(u, v + 3.4)
-        if d < 4.4:
-            if d < 1.3:
-                return (255, 190, 84)
-            if 2 < d < 3.3:
-                return colours[int((math.atan2(v + 3.4, u) + math.pi) / (math.pi / 2)) % 4]
-            return tone(ice, 0.62 - 0.06 * (x + y))
-        if abs(u) < 1.1 and 0 < v < 8.6 or 5.4 < v < 7 and 0 < u < 3.6 or 7.4 < v < 8.6 and 0 < u < 2.8:
-            return tone(ice, 0.66 - 0.2 * u)
-        return None
-    shape("glacier_key", key, (22, 36, 60))
     flat("glacier_key")
 
-    def heart(cols, core):
-        def paint(x, y):
-            q = (x / 6.2) ** 2 + ((0.6 - y - 1.05 * math.sqrt(abs(x))) / 5.6) ** 2
-            if q > 1:
-                return None
-            d = math.hypot(x, y - 0.5)
-            return core if d < 1.6 else tone(cols, 0.95 - d * 0.13 - 0.03 * (x + y) + 0.14 * (int(x * 1.7 - y * 1.1) % 4 == 0))
-        return paint
-    shape("winter_heart", heart([(34, 78, 140), (70, 136, 200), (126, 196, 238), (206, 240, 255)], (255, 255, 255)), (18, 34, 66))
     flat("winter_heart")
-    shape("living_ember", heart([(120, 30, 16), (196, 62, 20), (246, 132, 36), (255, 206, 96)], (255, 250, 210)), (56, 16, 12))
     flat("living_ember")
 
 

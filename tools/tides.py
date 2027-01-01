@@ -8,117 +8,12 @@ from generate_assets import ASSETS, DATA, Canvas, block_texture, blockstate, dum
 
 # ---- pictures of things ----------------------------------------------------------------------------------------
 
-def shape(name, paint, edge=(34, 26, 30)):
-    """paint(x, y) gives a colour or None, x and y from the middle of the picture. The outline comes by itself."""
-    c = Canvas()
-    for y in range(1, 15):
-        for x in range(1, 15):
-            got = paint(x - 7.5, y - 7.5)
-            if got is not None:
-                c.put(x, y, got)
-    full = c.a > 0
-    for y in range(16):
-        for x in range(16):
-            if not full[y, x] and any(0 <= x + i < 16 and 0 <= y + j < 16 and full[y + j, x + i] for i, j in ((1, 0), (-1, 0), (0, 1), (0, -1))):
-                c.put(x, y, edge)
-    save(f"{ASSETS}/textures/item/{name}.png", c.rgb, c.a)
-
-
 def tone(colors, v):
     return colors[int(np.clip(v, 0, 0.999) * len(colors))]
 
 
 def items():
-    pearly = [(126, 120, 150), (176, 172, 196), (214, 214, 228), (240, 240, 246), (255, 255, 255)]
-    shape("pearl", lambda x, y: tone(pearly, 0.62 - (x + y) * 0.085) if math.hypot(x, y) < 4.6 else None, (70, 62, 88))
-
-    shell = [(104, 54, 36), (150, 86, 54), (196, 134, 84), (226, 178, 122), (246, 216, 168)]
-
-    def ammonite(x, y):
-        r, a = math.hypot(x, y), math.atan2(y, x)
-        if r > 6.4 + 0.5 * a / math.pi:
-            return None
-        coil = (r / 2.5 - a / (2 * math.pi)) % 1
-        if coil < 0.24:
-            return shell[0]
-        return tone(shell, 0.42 + 0.3 * math.sin(a * 13) - (x + y) * 0.035)
-    shape("ammonite_shell", ammonite)
-
-    plate = [(48, 40, 38), (78, 64, 54), (112, 90, 70), (148, 122, 92), (184, 158, 122)]
-
-    def trilobite(x, y):
-        w = 4.9 * math.sqrt(max(0, 1 - (y / 7.2) ** 2)) + (0.9 if y < -2.5 else 0)
-        if abs(x) > w or abs(y) > 6.5:
-            return None
-        if y < -3.2:
-            return (214, 170, 70) if abs(abs(x) - 2.5) < 0.6 and abs(y + 4.5) < 0.6 else tone(plate, 0.66 - x * 0.05)
-        return tone(plate, (0.72 if int(y + 20) % 2 else 0.34) - x * 0.04 + (0.16 if abs(x) < 1.6 else 0))
-    shape("trilobite_plate", trilobite)
-
-    steel = [(52, 60, 62), (78, 90, 92), (110, 124, 124), (152, 166, 162), (200, 210, 202)]
-
-    def jaw(x, y):
-        # A curved blade of bone with two points.
-        r = math.hypot(x + 3.5, y - 5.5)
-        if 6.2 < r < 10.6 - (0.9 if x > 3 else 0) and x > -5 and y < 5.5:
-            return (222, 206, 170) if r < 7.4 else tone(steel, 0.5 + (r - 8.6) * 0.2 - x * 0.03)
-        if -5.6 < x < -2.5 and -5 < y < 1.5 + x * 0.6 + 3:
-            return (236, 224, 194)
-        return None
-    shape("jaw_plate", jaw)
-
-    horn = [(20, 14, 18), (42, 26, 28), (74, 42, 38), (116, 66, 48), (170, 112, 76)]
-
-    def beak(x, y):
-        upper = y > 0.09 * (x + 1) ** 2 - 5.5 and y < 0.22 * (x - 1) ** 2 - 1.5 + (4 if x > 3 else 0) and x < 5.5
-        return tone(horn, 0.55 - y * 0.08 - x * 0.03) if upper and x > -6 else None
-    shape("squid_beak", beak, (12, 8, 10))
-
-    def harpoon(x, y):
-        along, off = (x - y) / 1.414, (x + y) / 1.414
-        if along > 2.6 and abs(off) < (8.8 - along) * 0.42:
-            return tone(horn, 0.75 - off * 0.2)
-        if 1.2 < along <= 2.6 and abs(off) < 1.5:
-            return (214, 160, 60)
-        if -8.4 < along <= 1.2 and abs(off) < 0.75:
-            return (128, 92, 58) if int(along + 20) % 3 else (90, 62, 40)
-        if -5 < along < -3 and abs(off) < 1.5:
-            return (222, 208, 176)
-        return None
-    shape("depth_harpoon", harpoon)
-
-    pink = [(140, 74, 74), (190, 112, 98), (226, 160, 128), (246, 204, 168), (255, 234, 210)]
-
-    def conch(x, y):
-        along, off = (x - y) / 1.414, (x + y) / 1.414
-        w = 4.7 * max(0, 1 - ((along + 1) / 7.6) ** 2)
-        if abs(off) > w or abs(along) > 7.6:
-            return None
-        if off > 0.4 and -5 < along < 3 and off < w - 1:
-            return (238, 124, 116) if off < 2 else (250, 176, 156)
-        return tone(pink, 0.6 + (0.22 if int(along * 0.9 + off * 0.5 + 20) % 2 else -0.1) - off * 0.06)
-    shape("conch", conch)
-
     glow = [(14, 70, 96), (22, 122, 146), (50, 184, 192), (130, 236, 222), (230, 255, 248)]
-
-    def heart(x, y):
-        X, Y = x / 5.9, -(y - 0.6) / 5.6
-        if (X * X + Y * Y - 1) ** 3 - X * X * Y ** 3 > 0.02:
-            return None
-        swirl = math.sin(math.hypot(x + 1, y) * 1.5 - math.atan2(y, x + 1) * 2)
-        return tone(glow, 0.55 + 0.26 * swirl - (x + y) * 0.03)
-    shape("tide_heart", heart, (8, 34, 54))
-
-    r = rng("page")
-
-    def torn(x, y):
-        ragged = 5.4 + 0.7 * math.sin(y * 2.3) if x > 0 else 5.0
-        if abs(x) > ragged or y < -6.4 or y > 5.7 + 0.8 * math.sin(x * 1.9):
-            return None
-        if y > -4.6 and y < 4 and int(y + 20) % 2 == 0 and -3.6 < x < 3.4 - (2.5 if y > 2 else 0) and r.random() < 0.88:
-            return (92, 68, 50)
-        return tone([(186, 160, 112), (210, 186, 138), (226, 206, 160)], 0.4 + 0.5 * r.random())
-    shape("torn_page", torn, (84, 62, 40))
 
     for n in ("pearl", "ammonite_shell", "trilobite_plate", "jaw_plate", "squid_beak", "conch", "tide_heart", "torn_page"):
         model("item", n, {"parent": "minecraft:item/generated", "textures": {"layer0": f"{L}item/{n}"}})

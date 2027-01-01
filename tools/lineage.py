@@ -4,7 +4,7 @@ import numpy as np
 import content, depths
 from content import I, L, M, R, T, entry, pool
 from generate_assets import ASSETS, DATA, blockstate, block_texture, dump, model, noise, ramp, rng
-from tides import cube, shape, tone
+from tides import cube, tone
 
 BLOCKS = ("nest", "trough", "arena_gong")
 SIDES = (("north", 0), ("east", 90), ("south", 180), ("west", 270))
@@ -21,16 +21,6 @@ def turned(name, states):
 
 
 def items():
-    egg = [(92, 74, 58), (142, 118, 88), (186, 160, 122), (220, 200, 160), (244, 232, 204)]
-
-    def bred(x, y):
-        w = 4.6 * math.sqrt(max(0, 1 - (y / 6.6) ** 2)) * (1 + 0.12 * y / 6.6)
-        if abs(x) > w or abs(y) > 6.4:
-            return None
-        if (x * 1.9 + y * 0.8) % 4.4 < 1.2 and abs(y) < 5:
-            return (188, 92, 48)
-        return tone(egg, 0.66 - (x + y) * 0.075)
-    shape("bred_egg", bred, (52, 38, 30))
     model("item", "bred_egg", {"parent": "minecraft:item/generated", "textures": {"layer0": L + "item/bred_egg"}})
 
 

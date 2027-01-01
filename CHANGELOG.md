@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.7.0 - 2027-01-01
+
+### Changed
+- **New pictures for the items.** All tools, weapons, ingots, shells, fossils, maps, hearts and other things were drawn anew by hand. Each has a clear outline, clean light from one side and a shape of its own, so you can tell them apart at a glance. They keep the 16x16 grid of the game.
+- **Five sets of armour look different when worn.** They used to be one suit in five colours. Now the chitin set has smooth rings and feelers, the firewalker a closed helmet with burning eyes, horns and a fire in the chest, the rider goggles, a feather and a scarf, the shadow a hood and a cloak, the shellguard scallops and pearls. All are plain and light, like the armour of the game.
+- The amber Pathfinder set stays as it was.
+
 ## 2.6.0 - 2026-12-31
 
 ### Added

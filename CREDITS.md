@@ -6,7 +6,8 @@ Everything in the mod is covered by the [MIT licence](LICENSE). This page says w
 | --- | --- |
 | Code (`src/`) | Written for this mod. |
 | Models, animal skins, glow maps | Computed by [`tools/dinosaurs.py`](tools/dinosaurs.py). |
-| Block, item, armour and map textures | Computed by [`tools/generate_assets.py`](tools/generate_assets.py), [`content.py`](tools/content.py), [`depths.py`](tools/depths.py) and [`tides.py`](tools/tides.py). |
+| Item pictures | Drawn pixel by pixel in [`tools/icons.py`](tools/icons.py). |
+| Block, armour and map textures | Computed by [`tools/generate_assets.py`](tools/generate_assets.py), [`armour.py`](tools/armour.py), [`content.py`](tools/content.py), [`depths.py`](tools/depths.py) and [`tides.py`](tools/tides.py). |
 | Sounds and music | Synthesised by [`tools/sounds.py`](tools/sounds.py). Nothing is recorded or sampled. |
 | Icon | Supplied by the author of the mod. `tools/icon.py` draws the older one. |
 | Screenshots | Taken in the game by the robot in `src/shots`. Some use the Complementary Reimagined shader pack, which is not part of this repository. |

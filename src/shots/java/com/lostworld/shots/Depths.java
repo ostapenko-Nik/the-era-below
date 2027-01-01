@@ -491,11 +491,14 @@ final class Depths {
 				look(player, level, middle.add(0, 24, -10), middle.add(0, 20, 20));
 			}
 			case "sets" -> {
-				for (int i = 0; i < 4; i++) {
-					var stand = new net.minecraft.world.entity.decoration.ArmorStand(level, middle.x - 3 + i * 2, middle.y, middle.z + 4);
+				List<net.minecraft.world.item.Item> held = List.of(LostWorld.GRAPPLE, LostWorld.AMBERITE_SWORD, LostWorld.ABYSS_CLEAVER, LostWorld.AMBERITE_AXE, LostWorld.AMBERITE_PICKAXE, LostWorld.ROPE_HOOK);
+				for (int i = 0; i < 6; i++) {
+					var stand = new net.minecraft.world.entity.decoration.ArmorStand(level, middle.x - 4.5 + i * 1.8, middle.y, middle.z + 4);
+					stand.setShowArms(true);
+					stand.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(held.get(i)));
 					for (int k = 0; k < 4; k++) {
 						stand.setItemSlot(List.of(net.minecraft.world.entity.EquipmentSlot.HEAD, net.minecraft.world.entity.EquipmentSlot.CHEST, net.minecraft.world.entity.EquipmentSlot.LEGS, net.minecraft.world.entity.EquipmentSlot.FEET).get(k),
-							new ItemStack(i == 3 ? List.of(LostWorld.PATHFINDER_HELMET, LostWorld.PATHFINDER_CHESTPLATE, LostWorld.PATHFINDER_LEGGINGS, LostWorld.PATHFINDER_BOOTS).get(k) : ArmorSets.values()[i].items[k]));
+							new ItemStack(i == 5 ? List.of(LostWorld.PATHFINDER_HELMET, LostWorld.PATHFINDER_CHESTPLATE, LostWorld.PATHFINDER_LEGGINGS, LostWorld.PATHFINDER_BOOTS).get(k) : ArmorSets.values()[i].items[k]));
 					}
 					stand.setYRot(180);
 					level.addFreshEntity(stand);
@@ -613,6 +616,19 @@ final class Depths {
 		}
 		if (t == 140 && scene.equals("pets")) {
 			client.level.getEntitiesOfClass(Dinosaur.class, new AABB(middle, middle).inflate(30)).stream().filter(one -> one.getType() == LostWorld.TRICERATOPS).findFirst().ifPresent(Dinosaur.petScreen);
+		}
+		if (scene.equals("sets") && (t == 130 || t == 150)) {
+			// Every picture of an item that is not a block, in the slots of a chest.
+			List<ItemStack> all = net.minecraft.core.registries.BuiltInRegistries.ITEM.stream().filter(i -> net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(i).getNamespace().equals("lostworld")
+				&& !(i instanceof net.minecraft.world.item.BlockItem) && !(i instanceof net.minecraft.world.item.SpawnEggItem)).map(ItemStack::new).toList();
+			var chest = new net.minecraft.world.SimpleContainer(54);
+			for (int i = 0; i < 54 && i + (t - 130) / 20 * 54 < all.size(); i++) {
+				chest.setItem(i, all.get(i + (t - 130) / 20 * 54));
+			}
+			client.setScreen(new net.minecraft.client.gui.screens.inventory.ContainerScreen(net.minecraft.world.inventory.ChestMenu.sixRows(0, client.player.getInventory(), chest), client.player.getInventory(), net.minecraft.network.chat.Component.literal(all.size() + " items")));
+		}
+		if (scene.equals("sets") && t == 148) {
+			photo(client, name + "_items");
 		}
 		if (t == 170) {
 			photo(client, name + "_c");
